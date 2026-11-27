@@ -10,14 +10,23 @@ const compat = new FlatCompat({
 })
 
 const eslintConfig = [
-	...compat.extends('next/core-web-vitals', 'next/typescript'),
 	{
 		ignores: ['node_modules/**', '.next/**', 'out/**', 'build/**', 'next-env.d.ts'],
+	},
+	...compat.extends('next/core-web-vitals', 'next/typescript'),
+	{
 		rules: {
 			'@next/next/no-img-element': 'off',
 			'jsx-a11y/alt-text': 'off',
 			'@typescript-eslint/no-unused-vars': 'off',
 			'@typescript-eslint/no-explicit-any': 'off',
+		},
+	},
+	{
+		files: ['tests/**/*.cjs'],
+		rules: {
+			'@typescript-eslint/no-require-imports': 'off',
+			'@next/next/no-assign-module-variable': 'off',
 		},
 	},
 ]
