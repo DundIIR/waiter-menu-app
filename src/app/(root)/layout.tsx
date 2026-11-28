@@ -12,7 +12,7 @@ export default function RootLayout({
 	children: React.ReactNode
 }>) {
 	return (
-		<main className="min-h-screen">
+		<main className="min-h-screen bg-[var(--catalog-muted)]">
 			<Header />
 			{children}
 			<DishModal />

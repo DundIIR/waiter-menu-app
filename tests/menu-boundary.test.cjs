@@ -69,11 +69,16 @@ test('dish modal opens the selected dish and closes', () => {
 test('catalog card opens the modal with its dish', () => {
 	const { useDishModalStore } = load('src/modules/catalog/store/dishModal.ts')
 	const store = selector => selector ? selector(useDishModalStore.getState()) : useDishModalStore.getState()
-	const ProductCard = load('src/modules/catalog/components/productCard.tsx', {
-		'@/lib/utils': { cn: () => '' },
-		'next/image': { default: () => null },
-		'@/components/ui/title': { Title: () => null },
-		'@/modules/catalog/store/dishModal': { useDishModalStore: store },
+	const { toCatalogView } = load('src/modules/catalog/catalogAdapter.ts')
+	const { ProductCard, CatalogScreen } = load('src/modules/catalog/components/catalogScreen.tsx', {
+		react: { useState: value => [value, () => {}] },
+		'@/components/ui/button': { Button: () => null },
+		'@/components/ui/chip': { Chip: () => null },
+	})
+	const CatalogBridge = load('src/modules/catalog/components/catalogBridge.tsx', {
+		'../catalogAdapter': { toCatalogView },
+		'../store/dishModal': { useDishModalStore: store },
+		'./catalogScreen': { CatalogScreen },
 	}).default
 	const DishView = () => null
 	const DishModal = load('src/modules/catalog/components/dishModal.tsx', {
@@ -84,7 +89,14 @@ test('catalog card opens the modal with its dish', () => {
 		'./dishView': { default: DishView },
 	}).default
 	const dish = { id: 42, name: 'Test dish', price: 100, weight: 100, imageUrl: '/test', ingredients: [], allergens: [] }
-	ProductCard({ dish }).props.onClick()
+	const bridge = CatalogBridge({ categories: [{ id: 1, name: 'Test', dishes: [dish] }] })
+	assert.deepEqual(bridge.props.categories[0].dishes[0], {
+		id: 42, name: 'Test dish', price: 100, portion: '100 г', imageUrl: '/test',
+	})
+	const screen = CatalogScreen(bridge.props)
+	const section = screen.props.children[0].props.children[1].props.children[0]
+	const card = section.props.children[1].props.children[0]
+	ProductCard(card.props).props.onClick()
 	const modal = DishModal()
 	assert.equal(modal.props.open, true)
 	assert.equal(modal.props.children.props.children[2].props.dish, dish)

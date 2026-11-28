@@ -6,7 +6,7 @@
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-	--font-sans: var(--font-nunito), sans-serif;
+	--font-sans: var(--font-inter), sans-serif;
 	--color-ring: var(--ring);
 	--color-input: var(--input);
 	--color-border: var(--border);
@@ -29,6 +29,13 @@
 }
 
 :root {
+	--background: #ffffff;
+	--catalog-ink: #242424;
+	--catalog-muted: #f7f7f0;
+	--catalog-orange: #f8af03;
+	--catalog-width: 354px;
+	--catalog-gap: 9px;
+	--catalog-radius: 12px;
 	--foreground: hsl(20 14.3% 4.1%);
 
 	--card: hsl(0 0% 100%);
@@ -60,7 +67,10 @@
 
 html {
 	scroll-behavior: smooth;
+	overflow-x: clip;
 }
+
+body { min-width: 0; overflow-x: clip; }
 
 @media screen and (prefers-reduced-motion: reduce) {
 	html {

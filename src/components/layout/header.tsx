@@ -1,26 +1,17 @@
-'use client'
-
 import Image from 'next/image'
-import Link from 'next/link'
-import { Container } from '@/components/layout/container'
-import { cn } from '@/lib/utils'
-import SearchInput from '@/modules/catalog/components/searchInput'
+import { LogIn } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
-interface IProps {
-	hasSearch?: boolean
-	className?: string
-}
-
-export default function Header({ hasSearch = true, className }: IProps) {
+export default function Header() {
 	return (
-		<header className={cn('border-b bg-white', className)}>
-			<Container className="flex-row gap-6 py-8">
-				<Link href="/" className="flex items-center gap-2">
-					<Image src="/logo.ico" alt="" width={44} height={44} />
-					<span className="text-2xl font-black">Waiter — меню</span>
-				</Link>
-				{hasSearch && <div className="flex-1 relative"><SearchInput /></div>}
-			</Container>
+		<header className="bg-[var(--catalog-muted)] pt-[env(safe-area-inset-top)]">
+			<div className="mx-auto flex h-[63px] w-[min(354px,calc(100%-21px))] items-center justify-between">
+				<div className="flex items-center gap-[10px]">
+					<Image src="/logo.svg" alt="" width={36} height={36} className="rounded-[7px]" />
+					<span className="text-[21px] font-extrabold tracking-[-0.4px]">Waiter ЮГ</span>
+				</div>
+				<Button type="button" variant="catalogWhite" size="catalog44" aria-label="Аккаунт" aria-disabled="true"><LogIn size={20} /></Button>
+			</div>
 		</header>
 	)
 }

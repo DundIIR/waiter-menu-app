@@ -1,4 +1,4 @@
-import HomeClient from '@/modules/catalog/components/homeClient'
+import CatalogBridge from '@/modules/catalog/components/catalogBridge'
 import { findDishes } from '@/modules/catalog/server/findDishes'
 
 // Меню тянем из базы на каждый запрос: страница больше не зависит от searchParams,
@@ -9,5 +9,5 @@ export default async function Home() {
 	// Загружаем опубликованное меню для отображения по категориям.
 	const categories = await findDishes()
 
-	return <HomeClient categories={categories} />
+	return <CatalogBridge categories={categories} />
 }

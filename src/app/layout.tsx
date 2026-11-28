@@ -1,11 +1,12 @@
-import { Nunito } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import './globals.css'
 import { Providers } from '@/components/layout/providers'
 
-const nunito = Nunito({
-	variable: '--font-nunito',
-	subsets: ['cyrillic'],
-	weight: ['400', '500', '600', '700', '800', '900'],
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' as const }
+
+const inter = Inter({
+	variable: '--font-inter',
+	subsets: ['latin', 'cyrillic'],
 })
 
 export default function Layout({
@@ -16,9 +17,9 @@ export default function Layout({
 	return (
 		<html lang="ru">
 			<head>
-				<link rel="icon" href="/logo.ico" />
+				<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 			</head>
-			<body className={`${nunito.className} antialiased scrollbar`}>
+			<body className={`${inter.className} antialiased scrollbar`}>
 				<Providers>{children}</Providers>
 			</body>
 		</html>
