@@ -10,7 +10,9 @@
 		"prisma:push": "prisma db push",
 		"prisma:studio": "prisma studio",
 		"prisma:seed": "prisma db seed",
-		"seed:menu": "ts-node --compiler-options \"{\\\"module\\\":\\\"CommonJS\\\",\\\"moduleResolution\\\":\\\"node\\\"}\" -r dotenv/config prisma/seed-menu.ts"
+		"seed:menu": "ts-node --compiler-options \"{\\\"module\\\":\\\"CommonJS\\\",\\\"moduleResolution\\\":\\\"node\\\"}\" -r dotenv/config prisma/seed-menu.ts",
+		"seed:reset": "ts-node --compiler-options \"{\\\"module\\\":\\\"CommonJS\\\",\\\"moduleResolution\\\":\\\"node\\\"}\" -r dotenv/config prisma/seed-menu.ts --reset",
+		"dev:seed": "npm run seed:reset && npm run dev"
 	},
 	"prisma": {
 		"seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"

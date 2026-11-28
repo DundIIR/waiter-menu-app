@@ -1,14 +1,48 @@
 import { PrismaClient } from '@prisma/client'
+import { execFileSync } from 'node:child_process'
+import { resolve } from 'node:path'
 import fixtures from './waiter-menu-fixtures.json'
 
-// Only the documented local Docker database is allowed, even if NODE_ENV is unset.
-function assertLocalDatabase() {
+// Verify both the requested URL and the Docker Compose service that owns it.
+function assertLocalDockerTarget() {
 	if (process.env.NODE_ENV === 'production') throw new Error('Production mode is forbidden')
+	if (process.env.DOCKER_HOST !== undefined || process.env.DOCKER_CONTEXT !== undefined) throw new Error('Docker endpoint overrides are forbidden for menu seed')
 	let url: URL
 	try { url = new URL(process.env.POSTGRES_URL ?? '') } catch { throw new Error('Invalid POSTGRES_URL') }
 	if (!['postgres:', 'postgresql:'].includes(url.protocol) || url.hostname !== '127.0.0.1' || url.port !== '55432' || url.pathname !== '/waiter_local' || url.username !== 'waiter_local' || [...url.searchParams].some(([key, value]) => key !== 'schema' || value !== 'public')) {
 		throw new Error('Menu seed is restricted to the documented local Waiter database')
 	}
+	const dockerContext = 'default'
+	const dockerArgs = (args: string[]) => execFileSync('docker', ['--context', dockerContext, ...args], { encoding: 'utf8' })
+	const dockerEndpoint = dockerArgs(['context', 'inspect', dockerContext, '--format', '{{.Endpoints.docker.Host}}']).trim()
+	const localDockerEndpoint = /^(npipe:\/\/|unix:\/\/|tcp:\/\/(localhost|127(?:\.\d{1,3}){3}|\[::1\])(?::|\/))/i.test(dockerEndpoint)
+	if (!localDockerEndpoint) throw new Error('Menu seed requires a local Docker context')
+
+	const containerId = dockerArgs(['compose', '-p', 'waiter-local', '-f', resolve('compose.yaml'), 'ps', '-q', 'postgres']).trim()
+	if (!containerId) throw new Error('Waiter local PostgreSQL container is not running')
+	const [container] = JSON.parse(dockerArgs(['inspect', containerId])) as Array<{
+		State: { Running: boolean }
+		Config: { Env: string[]; Labels: Record<string, string> }
+		NetworkSettings: {
+			Ports: Record<string, Array<{ HostIp: string; HostPort: string }> | null>
+			Networks: Record<string, { IPAddress: string }>
+		}
+	}>
+	const labels = container.Config.Labels
+	const env = new Map(container.Config.Env.map(entry => {
+		const separator = entry.indexOf('=')
+		return [entry.slice(0, separator), entry.slice(separator + 1)] as const
+	}))
+	const binding = container.NetworkSettings.Ports['5432/tcp']?.[0]
+	const containerAddresses = Object.values(container.NetworkSettings.Networks).map(network => network.IPAddress).filter(Boolean)
+	const composeFile = resolve('compose.yaml').replaceAll('\\', '/').toLowerCase()
+	const configuredFiles = (labels['com.docker.compose.project.config_files'] ?? '').replaceAll('\\', '/').toLowerCase().split(',')
+	if (!container.State.Running || labels['com.docker.compose.project'] !== 'waiter-local' || labels['com.docker.compose.service'] !== 'postgres' || !configuredFiles.includes(composeFile) || env.get('POSTGRES_DB') !== 'waiter_local' || env.get('POSTGRES_USER') !== 'waiter_local' || binding?.HostIp !== '127.0.0.1' || binding.HostPort !== '55432') {
+		throw new Error('The database endpoint is not the confirmed Waiter Docker Compose PostgreSQL')
+	}
+	const containerSystemIdentifier = dockerArgs(['exec', containerId, 'psql', '-U', 'waiter_local', '-d', 'waiter_local', '-Atqc', 'SELECT system_identifier FROM pg_control_system()']).trim()
+	if (!containerSystemIdentifier) throw new Error('Could not verify local PostgreSQL cluster identity')
+	return { containerAddresses, containerSystemIdentifier }
 }
 
 // Long, unpunctuated source compositions require explicit interpretation.
@@ -48,12 +82,24 @@ const demoAllergens: Record<string, string[]> = {
 }
 
 async function main() {
-	assertLocalDatabase()
+	const reset = process.argv.includes('--reset')
+	const { containerAddresses, containerSystemIdentifier } = assertLocalDockerTarget()
 	const prisma = new PrismaClient()
 	try {
+		await prisma.$connect()
+		const [identity] = await prisma.$queryRaw<Array<{ db: string; usr: string; port: number; address: string; systemIdentifier: string; version: string }>>`
+			SELECT current_database() AS db, current_user AS usr, inet_server_port() AS port,
+				inet_server_addr()::text AS address, (pg_control_system()).system_identifier::text AS "systemIdentifier",
+				version() AS version
+		`
+		const connectedAddress = identity.address?.split('/')[0]
+		if (identity.db !== 'waiter_local' || identity.usr !== 'waiter_local' || identity.port !== 5432 || !identity.version.startsWith('PostgreSQL ') || !connectedAddress || !containerAddresses.includes(connectedAddress) || identity.systemIdentifier !== containerSystemIdentifier) {
+			throw new Error('The active database connection does not match Waiter local PostgreSQL')
+		}
 		await prisma.$transaction(async tx => {
-			// Serializes concurrent runs of this seed without changing existing records.
+			// Serialize both seed modes and keep reset plus repopulation atomic.
 			await tx.$queryRaw`SELECT 1 AS locked FROM (SELECT pg_advisory_xact_lock(741927306)) AS seed_lock`
+			if (reset) await tx.dish.deleteMany({})
 			for (const [categoryIndex, sourceCategory] of fixtures.categories.entries()) {
 				let category = await tx.category.findFirst({ where: { name: { equals: sourceCategory.name, mode: 'insensitive' } }, orderBy: { id: 'asc' } })
 				category ??= await tx.category.create({ data: { name: sourceCategory.name } })
@@ -76,13 +122,13 @@ async function main() {
 					const description = sourceDescription ?? (categoryIndex % 2 === 0 && itemIndex === 0 ? 'Демонстрационный пример: насыщенный вкус, нежная текстура. Приготовлено и подано порционно; основные продукты указаны в составе.' : null)
 					await tx.dish.create({ data: {
 						name: item.name, categoryId: category.id, description, imageUrl: '',
-						price: 350 + categoryIndex * 30 + itemIndex * 20, weight: 200 + itemIndex * 50,
+						price: 35000 + categoryIndex * 3000 + itemIndex * 2000, weight: 200 + itemIndex * 50,
 						isPublished: true, ingredients: { connect: ingredientIds }, allergens: { connect: allergenIds },
 					} })
 				}
 			}
 		}, { timeout: 120000 })
-		console.log('Demonstration menu seed completed; existing dishes were skipped.')
+		console.log(reset ? 'Demonstration menu reset completed.' : 'Demonstration menu seed completed; existing dishes were skipped.')
 	} finally { await prisma.$disconnect() }
 }
 
