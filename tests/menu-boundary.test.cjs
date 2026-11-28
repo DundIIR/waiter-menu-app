@@ -37,7 +37,7 @@ test('dish endpoint only returns published dishes', async () => {
 	const prisma = { dish: { findMany: async args => { query = args; return [] } } }
 	const NextResponse = { json: body => body }
 	const api = load('src/app/api/dishes/route.ts', {
-		'@/../prisma/prisma-client': { prisma }, 'next/server': { NextResponse },
+		'../../../../prisma/prisma-client': { prisma }, 'next/server': { NextResponse },
 	})
 	await api.GET({ nextUrl: new URL('http://localhost/api/dishes?query=test') })
 	assert.equal(query.where.isPublished, true)
