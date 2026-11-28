@@ -1,6 +1,6 @@
 import { Nunito } from 'next/font/google'
 import './globals.css'
-import { Providers } from '@/components/shared/providers'
+import { Providers } from '@/components/layout/providers'
 
 const nunito = Nunito({
 	variable: '--font-nunito',
@@ -16,7 +16,7 @@ export default function Layout({
 	return (
 		<html lang="ru">
 			<head>
-				<link rel="icon" href="https://dodopizza.ru/favicon-48x48.png" />
+				<link rel="icon" href="/logo.ico" />
 			</head>
 			<body className={`${nunito.className} antialiased scrollbar`}>
 				<Providers>{children}</Providers>

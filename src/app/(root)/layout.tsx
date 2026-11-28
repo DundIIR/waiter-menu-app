@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Header from '@/components/shared/header'
-import DishModal from '@/components/shared/modals/dishModal'
+import Header from '@/components/layout/header'
+import DishModal from '@/modules/catalog/components/dishModal'
 
 export const metadata: Metadata = {
 	title: 'Waiter — меню',
@@ -8,16 +8,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
 	children,
-	modal,
 }: Readonly<{
 	children: React.ReactNode
-	modal: React.ReactNode
 }>) {
 	return (
 		<main className="min-h-screen">
 			<Header />
 			{children}
-			{modal}
 			<DishModal />
 		</main>
 	)

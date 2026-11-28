@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { prisma } from '@/../prisma/prisma-client'
-import { GetServerSession } from '@/lib/getServerSession'
+import { prisma } from '@/server/prisma'
+import { GetServerSession } from '@/server/getServerSession'
 import { hash } from 'bcrypt'
 import { z } from 'zod'
 
