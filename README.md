@@ -70,9 +70,12 @@ railway ssh --project d8dc8ed5-66fd-475c-a529-b78d09942d4a --environment cd68fab
 В открытой оболочке `waiter-menu-app` сначала выполните проверку без записи, затем при успешном результате запустите заполнение вручную:
 
 ```bash
+export PATH="/mise/shims:/app/node_modules/.bin:$PATH"
 npm run seed:dev -- --check
 npm run seed:dev
 ```
+
+Railway Console или login shell может сбросить `PATH`, из-за чего появляется `npm: command not found`. Первая строка возвращает установленный Railpack инструментарий в путь поиска только текущей оболочки; устанавливать npm заново не нужно.
 
 Нужны авторизация Railway CLI и зарегистрированный SSH-ключ. `railway run` выполняет команды локально и для этой процедуры не используется. Не задавайте другую строку подключения и не меняйте `NODE_ENV`: в Railway Dev допустимо штатное `production` для Node.js. `.env` облачная точка входа не загружает.
 
