@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client'
+import { Prisma, PrismaClient } from '@prisma/client'
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import fixtures from './waiter-menu-fixtures.json'
@@ -82,6 +82,7 @@ const demoAllergens: Record<string, string[]> = {
 }
 
 async function main() {
+	if (process.argv.slice(2).some(argument => argument !== '--reset')) throw new Error('Unsupported local seed argument')
 	const reset = process.argv.includes('--reset')
 	const { containerAddresses, containerSystemIdentifier } = assertLocalDockerTarget()
 	const prisma = new PrismaClient()
@@ -96,40 +97,45 @@ async function main() {
 		if (identity.db !== 'waiter_local' || identity.usr !== 'waiter_local' || identity.port !== 5432 || !identity.version.startsWith('PostgreSQL ') || !connectedAddress || !containerAddresses.includes(connectedAddress) || identity.systemIdentifier !== containerSystemIdentifier) {
 			throw new Error('The active database connection does not match Waiter local PostgreSQL')
 		}
-		await prisma.$transaction(async tx => {
-			// Serialize both seed modes and keep reset plus repopulation atomic.
-			await tx.$queryRaw`SELECT 1 AS locked FROM (SELECT pg_advisory_xact_lock(741927306)) AS seed_lock`
-			if (reset) await tx.dish.deleteMany({})
-			for (const [categoryIndex, sourceCategory] of fixtures.categories.entries()) {
-				let category = await tx.category.findFirst({ where: { name: { equals: sourceCategory.name, mode: 'insensitive' } }, orderBy: { id: 'asc' } })
-				category ??= await tx.category.create({ data: { name: sourceCategory.name } })
-				for (const [itemIndex, item] of sourceCategory.items.entries()) {
-					// Existing dishes are never changed, including publication and relations.
-					if (await tx.dish.findFirst({ where: { categoryId: category.id, name: { equals: item.name, mode: 'insensitive' } } })) continue
-					const ingredientIds: { id: number }[] = []
-					for (const name of ingredientsFor(item.name, 'compositionText' in item ? item.compositionText : undefined)) {
-						let ingredient = await tx.ingredient.findFirst({ where: { name: { equals: name, mode: 'insensitive' } }, orderBy: { id: 'asc' } })
-						ingredient ??= await tx.ingredient.create({ data: { name, price: 0, imageUrl: '' } })
-						ingredientIds.push({ id: ingredient.id })
-					}
-					const allergenIds: { id: number }[] = []
-					for (const name of demoAllergens[item.name] ?? []) {
-						let allergen = await tx.allergen.findFirst({ where: { name }, orderBy: { id: 'asc' } })
-						allergen ??= await tx.allergen.create({ data: { name } })
-						allergenIds.push({ id: allergen.id })
-					}
-					const sourceDescription = 'description' in item ? item.description : undefined
-					const description = sourceDescription ?? (categoryIndex % 2 === 0 && itemIndex === 0 ? 'Демонстрационный пример: насыщенный вкус, нежная текстура. Приготовлено и подано порционно; основные продукты указаны в составе.' : null)
-					await tx.dish.create({ data: {
-						name: item.name, categoryId: category.id, description, imageUrl: '',
-						price: 35000 + categoryIndex * 3000 + itemIndex * 2000, weight: 200 + itemIndex * 50,
-						isPublished: true, ingredients: { connect: ingredientIds }, allergens: { connect: allergenIds },
-					} })
-				}
-			}
-		}, { timeout: 120000 })
+		await prisma.$transaction(tx => seedMenu(tx, reset), { timeout: 120000 })
 		console.log(reset ? 'Demonstration menu reset completed.' : 'Demonstration menu seed completed; existing dishes were skipped.')
 	} finally { await prisma.$disconnect() }
 }
 
-main().catch(() => { console.error('Menu seed failed. Check the local database and configuration.'); process.exitCode = 1 })
+// Both entry points use this transaction; only the local entry point can request reset.
+export async function seedMenu(tx: Prisma.TransactionClient, reset: boolean) {
+	// Serialize both seed modes and keep reset plus repopulation atomic.
+	await tx.$queryRaw`SELECT 1 AS locked FROM (SELECT pg_advisory_xact_lock(741927306)) AS seed_lock`
+	if (reset) await tx.dish.deleteMany({})
+	for (const [categoryIndex, sourceCategory] of fixtures.categories.entries()) {
+		let category = await tx.category.findFirst({ where: { name: { equals: sourceCategory.name, mode: 'insensitive' } }, orderBy: { id: 'asc' } })
+		category ??= await tx.category.create({ data: { name: sourceCategory.name } })
+		for (const [itemIndex, item] of sourceCategory.items.entries()) {
+			// Existing dishes are never changed, including publication and relations.
+			if (await tx.dish.findFirst({ where: { categoryId: category.id, name: { equals: item.name, mode: 'insensitive' } } })) continue
+			const ingredientIds: { id: number }[] = []
+			for (const name of ingredientsFor(item.name, 'compositionText' in item ? item.compositionText : undefined)) {
+				let ingredient = await tx.ingredient.findFirst({ where: { name: { equals: name, mode: 'insensitive' } }, orderBy: { id: 'asc' } })
+				ingredient ??= await tx.ingredient.create({ data: { name, price: 0, imageUrl: '' } })
+				ingredientIds.push({ id: ingredient.id })
+			}
+			const allergenIds: { id: number }[] = []
+			for (const name of demoAllergens[item.name] ?? []) {
+				let allergen = await tx.allergen.findFirst({ where: { name }, orderBy: { id: 'asc' } })
+				allergen ??= await tx.allergen.create({ data: { name } })
+				allergenIds.push({ id: allergen.id })
+			}
+			const sourceDescription = 'description' in item ? item.description : undefined
+			const description = sourceDescription ?? (categoryIndex % 2 === 0 && itemIndex === 0 ? 'Демонстрационный пример: насыщенный вкус, нежная текстура. Приготовлено и подано порционно; основные продукты указаны в составе.' : null)
+			await tx.dish.create({ data: {
+				name: item.name, categoryId: category.id, description, imageUrl: '',
+				price: 35000 + categoryIndex * 3000 + itemIndex * 2000, weight: 200 + itemIndex * 50,
+				isPublished: true, ingredients: { connect: ingredientIds }, allergens: { connect: allergenIds },
+			} })
+		}
+	}
+}
+
+if (require.main === module) {
+	main().catch(() => { console.error('Menu seed failed. Check the local database and configuration.'); process.exitCode = 1 })
+}
