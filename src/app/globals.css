@@ -83,6 +83,20 @@ body {
 	min-width: 0;
 }
 
+@supports (-webkit-touch-callout: none) {
+	/* Safari iOS 26 extends fixed edge colors into its browser chrome.
+	   Keep this outside the internal scroll root; 3px also covers a zero safe inset. */
+	body::after {
+		content: '';
+		position: fixed;
+		inset: auto 0 0;
+		height: max(3px, env(safe-area-inset-bottom, 0px));
+		z-index: 1;
+		background: var(--card);
+		pointer-events: none;
+	}
+}
+
 .app-shell {
 	/* Safe areas belong to the viewport; subtract the centered outer gutters. */
 	--app-outer-gutter: max(0px, calc((100vw - var(--app-max-width)) / 2));
