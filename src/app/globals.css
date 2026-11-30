@@ -23,26 +23,31 @@
 	--color-popover: var(--popover);
 	--color-card-foreground: var(--card-foreground);
 	--color-card: var(--card);
+	--color-action-accent: var(--action-accent);
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
 }
 
 :root {
-	--background: #ffffff;
-	--catalog-ink: #242424;
-	--catalog-muted: #f7f7f0;
-	--catalog-orange: #f8af03;
-	--catalog-width: 354px;
+	/* Shared colors are supplied on html from src/lib/theme.ts, including Safari theme-color. */
+	--shadow-soft: #201a121a;
+	--shadow-strong: #201a1224;
+	--scrollbar-thumb: #dbdadd;
+	--app-min-width: 350px;
+	--app-max-width: 440px;
+	--catalog-padding: 18px;
+	--catalog-section-gap: 27px;
+	--catalog-panel-radius: 32px;
+	--catalog-panel-bottom: 70px;
+	--catalog-actions-bottom: 36px;
+	--catalog-actions-size: 54px;
 	--catalog-gap: 9px;
 	--catalog-radius: 12px;
-	--foreground: hsl(20 14.3% 4.1%);
+	--card-foreground: var(--foreground);
 
-	--card: hsl(0 0% 100%);
-	--card-foreground: hsl(20 14.3% 4.1%);
-
-	--popover: hsl(0 0% 100%);
-	--popover-foreground: hsl(20 14.3% 4.1%);
+	--popover: var(--card);
+	--popover-foreground: var(--foreground);
 
 	--primary: hsl(22 100% 50%);
 	--primary-foreground: hsl(60 9.1% 97.8%);
@@ -50,10 +55,10 @@
 	--secondary: hsl(32 100% 98%);
 	--secondary-foreground: hsl(24 9.8% 10%);
 
-	--muted: hsl(60 4.8% 95.9%);
-	--muted-foreground: hsl(25 5.3% 44.7%);
+	--muted: var(--background);
+	--muted-foreground: color-mix(in srgb, var(--foreground) 80%, transparent);
 
-	--accent: hsl(60 4.8% 95.9%);
+	--accent: var(--muted);
 	--accent-foreground: hsl(24 9.8% 10%);
 
 	--destructive: hsl(0 84.2% 60.2%);
@@ -65,15 +70,90 @@
 	--radius: 1rem;
 }
 
-html {
-	scroll-behavior: smooth;
-	overflow-x: clip;
+html,
+body {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background: var(--background);
 }
 
-body { min-width: 0; overflow-x: clip; }
+body {
+	min-width: 0;
+}
+
+.app-shell {
+	/* Safe areas belong to the viewport; subtract the centered outer gutters. */
+	--app-outer-gutter: max(0px, calc((100vw - var(--app-max-width)) / 2));
+	--app-safe-left: max(0px, calc(env(safe-area-inset-left, 0px) - var(--app-outer-gutter)));
+	--app-safe-right: max(0px, calc(env(safe-area-inset-right, 0px) - var(--app-outer-gutter)));
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: var(--app-min-width);
+	max-width: var(--app-max-width);
+	height: 100vh;
+	height: 100svh;
+	height: 100dvh;
+	margin-inline: auto;
+	padding-top: env(safe-area-inset-top, 0px);
+	overflow: hidden;
+	background: var(--background);
+	color: var(--foreground);
+}
+
+.app-scroll {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	min-width: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+	-webkit-overflow-scrolling: touch;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+}
+
+.app-scroll::-webkit-scrollbar {
+	display: none;
+}
+
+.app-content-insets {
+	padding-left: max(var(--catalog-padding), var(--app-safe-left));
+	padding-right: max(var(--catalog-padding), var(--app-safe-right));
+}
+
+.catalog-panel {
+	flex: 1 0 auto;
+	padding-top: var(--catalog-padding);
+	padding-bottom: calc(var(--catalog-panel-bottom) + env(safe-area-inset-bottom, 0px));
+	border-radius: var(--catalog-panel-radius) var(--catalog-panel-radius) 0 0;
+	background: var(--card);
+}
+
+/* Preserve the design's 70px panel inset while making the last card clear the 90px overlay. */
+.app-scroll::after {
+	content: '';
+	flex: 0 0 max(0px, calc(var(--catalog-actions-bottom) + var(--catalog-actions-size) - var(--catalog-panel-bottom)));
+	background: var(--card);
+}
+
+.catalog-actions {
+	position: absolute;
+	right: max(var(--catalog-padding), var(--app-safe-right));
+	bottom: calc(var(--catalog-actions-bottom) + env(safe-area-inset-bottom, 0px));
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: var(--catalog-gap);
+}
 
 @media screen and (prefers-reduced-motion: reduce) {
-	html {
+	.app-scroll {
 		scroll-behavior: auto;
 	}
 }
@@ -83,14 +163,14 @@ body { min-width: 0; overflow-x: clip; }
 }
 .scrollbar::-webkit-scrollbar-track {
 	border-radius: 6px;
-	background: #fff;
+	background: var(--card);
 }
 .scrollbar::-webkit-scrollbar-thumb {
-	background: #dbdadd;
+	background: var(--scrollbar-thumb);
 	border-radius: 6px;
 }
 .scrollbar::-webkit-scrollbar-thumb:hover {
-	background: #dbdadd;
+	background: var(--scrollbar-thumb);
 }
 
 .flex-row {

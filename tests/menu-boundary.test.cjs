@@ -15,6 +15,18 @@ function load(file, mocks = {}) {
 	return module.exports
 }
 
+function findElementByType(node, type) {
+	if (Array.isArray(node)) {
+		for (const child of node) {
+			const found = findElementByType(child, type)
+			if (found) return found
+		}
+		return undefined
+	}
+	if (!node || typeof node !== 'object') return undefined
+	return node.type === type ? node : findElementByType(node.props?.children, type)
+}
+
 test('only GET requests for dishes pass the API boundary', () => {
 	const NextResponse = { next: () => ({ status: 200 }), json: (_, options) => ({ status: options.status }) }
 	const { middleware } = load('src/middleware.ts', { 'next/server': { NextResponse } })
@@ -94,8 +106,8 @@ test('catalog card opens the modal with its dish', () => {
 		id: 42, name: 'Test dish', price: 100, portion: '100 г', imageUrl: '/test',
 	})
 	const screen = CatalogScreen(bridge.props)
-	const section = screen.props.children[0].props.children[1].props.children[0]
-	const card = section.props.children[1].props.children[0]
+	const card = findElementByType(screen, ProductCard)
+	assert.ok(card, 'catalog renders a selectable dish card')
 	ProductCard(card.props).props.onClick()
 	const modal = DishModal()
 	assert.equal(modal.props.open, true)
