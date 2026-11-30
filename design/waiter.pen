@@ -19,878 +19,294 @@
           "children": [
             {
               "type": "frame",
-              "id": "pFiq5",
-              "x": 1020,
-              "y": 258,
-              "name": "Компонент · ингредиент",
-              "reusable": true,
-              "width": 112,
-              "height": 115,
-              "fill": "$background-muted",
-              "cornerRadius": 12,
-              "layout": "vertical",
-              "padding": 9,
-              "justifyContent": "space_between",
-              "alignItems": "center",
+              "id": "zfZQG",
+              "x": 781,
+              "y": 175,
+              "name": "Frame 5",
+              "gap": 17,
+              "alignItems": "end",
               "children": [
                 {
                   "type": "frame",
-                  "id": "f2Ulb",
-                  "layoutPosition": "absolute",
-                  "x": 85,
-                  "y": 9,
-                  "name": "Индикатор дополнительной информации",
-                  "width": 18,
-                  "height": 18,
-                  "cornerRadius": 11,
-                  "justifyContent": "end",
-                  "children": [
-                    {
-                      "type": "path",
-                      "id": "Vv89h",
-                      "geometry": "M9 18c4.97056 0 9-4.02944 9-9 0-4.97056-4.02944-9-9-9-4.97056 0-9 4.02944-9 9 0 4.97056 4.02944 9 9 9m2.5-12.5c0 0.82843-0.67157 1.5-1.5 1.5-0.82843 0-1.5-0.67157-1.5-1.5 0-0.82843 0.67157-1.5 1.5-1.5 0.82843 0 1.5 0.67157 1.5 1.5m-4.9 2.6c0-0.27614 0.22386-0.5 0.5-0.5l2.265 0c0.31605-0.00002 0.61351 0.14937 0.80223 0.4029 0.18872 0.25353 0.24648 0.58135 0.15577 0.8841l-1.576 5.254c-0.03794 0.12725-0.12494 0.23418-0.24181 0.29721-0.11687 0.06303-0.25402 0.07699-0.38119 0.03879l-0.766-0.23c-0.12707-0.03815-0.23376-0.12524-0.29659-0.24208-0.06283-0.11685-0.07665-0.25388-0.03841-0.38092l1.267-4.224-1.19 0c-0.27614 0-0.5-0.22386-0.5-0.5l0-0.8z",
-                      "fillRule": "evenodd",
-                      "fill": "$ingredient-info-color",
-                      "width": 12,
-                      "height": 12
-                    },
-                    {
-                      "type": "icon",
-                      "id": "uEdCl",
-                      "x": 1,
-                      "y": 1,
-                      "name": "Значок информации",
-                      "enabled": false,
-                      "width": 16,
-                      "height": 16,
-                      "icon": "info",
-                      "library": "Material Symbols Rounded",
-                      "weight": 500,
-                      "fill": "#24242480"
-                    }
-                  ]
-                },
-                {
-                  "type": "rectangle",
-                  "id": "O1T29",
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
-                    "mode": "cover"
-                  },
-                  "width": 70,
-                  "height": 70
-                },
-                {
-                  "type": "text",
-                  "id": "c9iAHI",
-                  "name": "Название ингредиента",
-                  "fill": "$text-dark",
-                  "textGrowth": "fixed-width",
-                  "width": "fill_container",
-                  "content": "Томаты черри",
-                  "textAlign": "center",
-                  "fontFamily": "$base-family",
-                  "fontSize": 13,
-                  "fontWeight": "600"
-                }
-              ]
-            },
-            {
-              "id": "utym2",
-              "type": "ref",
-              "ref": "pFiq5",
-              "x": 1014,
-              "y": 69,
-              "name": "Компонент · ингредиент без фото",
-              "descendants": {
-                "O1T29": {
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "waiter-assets/gOOcY.png",
-                    "mode": "contain"
-                  }
-                },
-                "c9iAHI": {
-                  "fontFamily": "$base-family"
-                }
-              }
-            },
-            {
-              "type": "frame",
-              "id": "U2adJQ",
-              "x": 1149,
-              "y": 206,
-              "name": "Компонент · мобильная карточка",
-              "context": "Нажатие на любую область карточки открывает детали блюда в нижней панели.",
-              "reusable": true,
-              "width": "fit_content(112)",
-              "height": 167,
-              "fill": "#FFFFFF00",
-              "layout": "vertical",
-              "justifyContent": "end",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "IZFeQ",
-                  "name": "Белая подложка",
-                  "width": "fill_container",
-                  "height": 133,
-                  "fill": "$background-muted",
-                  "cornerRadius": 12,
-                  "stroke": {
-                    "type": "color",
-                    "color": "#E5E8E1",
-                    "enabled": false
-                  },
-                  "strokeWidth": 1,
-                  "strokeAlignment": "inner",
-                  "alignItems": "end",
-                  "children": [
-                    {
-                      "type": "rectangle",
-                      "id": "K0u6by",
-                      "layoutPosition": "absolute",
-                      "x": 0,
-                      "y": 38,
-                      "fill": "$background-white",
-                      "width": "fill_container(112)",
-                      "height": 2
-                    }
-                  ]
-                },
-                {
-                  "type": "rectangle",
-                  "cornerRadius": 41,
-                  "id": "QYqUl",
-                  "layoutPosition": "absolute",
-                  "x": 10,
-                  "y": 0,
-                  "name": "Выступающее фото блюда",
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "waiter-assets/%D0%9A%D1%80%D0%B5%D0%BC%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%20%D1%81%20%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B0%D0%BC%D0%B8%20%D0%BD%D0%B0%20%D0%BE%D0%B2%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D1%82%D0%B0%D1%80%D0%B5%D0%BB%D0%BA%D0%B5.png",
-                    "mode": "contain",
-                    "transform": [
-                      1.249661,
-                      0,
-                      0,
-                      1.249661,
-                      -0.124831,
-                      -0.157123
-                    ]
-                  },
-                  "width": "fill_container(92)",
-                  "height": 82
-                },
-                {
-                  "type": "frame",
-                  "id": "f1CJUu",
-                  "layoutPosition": "absolute",
-                  "x": 0,
-                  "y": 74,
-                  "name": "Frame 2",
-                  "width": "fill_container(112)",
-                  "height": 93,
+                  "id": "U2adJQ",
+                  "name": "Компонент · мобильная карточка",
+                  "context": "Нажатие на любую область карточки открывает детали блюда в нижней панели.",
+                  "reusable": true,
+                  "width": "fit_content(112)",
+                  "height": 167,
+                  "fill": "#FFFFFF00",
                   "layout": "vertical",
-                  "gap": 9,
-                  "padding": 9,
+                  "justifyContent": "end",
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "text",
-                      "id": "bjf2W",
-                      "name": "Название блюда",
-                      "fill": "$text-dark",
-                      "textGrowth": "fixed-width-height",
+                      "type": "frame",
+                      "id": "IZFeQ",
+                      "name": "Белая подложка",
                       "width": "fill_container",
-                      "height": "fill_container",
-                      "content": "Маринованные черри с кремо мацони",
-                      "lineHeight": 1.16,
-                      "fontFamily": "$base-family",
-                      "fontSize": 12,
-                      "fontWeight": "600"
+                      "height": 133,
+                      "fill": "$background-muted",
+                      "cornerRadius": 12,
+                      "stroke": {
+                        "type": "color",
+                        "color": "#E5E8E1",
+                        "enabled": false
+                      },
+                      "strokeWidth": 1,
+                      "strokeAlignment": "inner",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "rectangle",
+                          "id": "K0u6by",
+                          "layoutPosition": "absolute",
+                          "x": 0,
+                          "y": 38,
+                          "fill": "$background-white",
+                          "width": "fill_container(112)",
+                          "height": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "cornerRadius": 41,
+                      "id": "QYqUl",
+                      "layoutPosition": "absolute",
+                      "x": 10,
+                      "y": 0,
+                      "name": "Выступающее фото блюда",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "waiter-assets/%D0%9A%D1%80%D0%B5%D0%BC%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%BA%D1%83%D1%81%D0%BA%D0%B0%20%D1%81%20%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B0%D0%BC%D0%B8%20%D0%BD%D0%B0%20%D0%BE%D0%B2%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D1%82%D0%B0%D1%80%D0%B5%D0%BB%D0%BA%D0%B5.png",
+                        "mode": "contain",
+                        "transform": [
+                          1.249661,
+                          0,
+                          0,
+                          1.249661,
+                          -0.124831,
+                          -0.157123
+                        ]
+                      },
+                      "width": "fill_container(92)",
+                      "height": 82
                     },
                     {
                       "type": "frame",
-                      "id": "IuFyf",
-                      "name": "Порция и цена",
-                      "width": "fill_container",
-                      "justifyContent": "space_between",
+                      "id": "f1CJUu",
+                      "layoutPosition": "absolute",
+                      "x": 0,
+                      "y": 74,
+                      "name": "Frame 2",
+                      "width": "fill_container(112)",
+                      "height": 93,
+                      "layout": "vertical",
+                      "gap": 9,
+                      "padding": 9,
                       "alignItems": "center",
                       "children": [
                         {
                           "type": "text",
-                          "id": "R9MNnN",
-                          "name": "Порция",
-                          "fill": "$text-dark-80",
-                          "textGrowth": "fixed-width",
-                          "width": 30,
-                          "content": "180 г",
+                          "id": "bjf2W",
+                          "name": "Название блюда",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width-height",
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "content": "Маринованные черри с кремо мацони",
+                          "lineHeight": 1.16,
                           "fontFamily": "$base-family",
-                          "fontSize": 10,
-                          "fontWeight": "normal"
+                          "fontSize": 12,
+                          "fontWeight": "600"
                         },
                         {
                           "type": "frame",
-                          "id": "xOtr8",
-                          "name": "Плашка цены · мобильная",
-                          "width": 44,
-                          "height": 18,
-                          "fill": "$background-white",
-                          "cornerRadius": 50,
-                          "padding": [
-                            4,
-                            8
-                          ],
-                          "justifyContent": "center",
+                          "id": "IuFyf",
+                          "name": "Порция и цена",
+                          "width": "fill_container",
+                          "justifyContent": "space_between",
                           "alignItems": "center",
                           "children": [
                             {
                               "type": "text",
-                              "id": "R0Eugu",
-                              "name": "Цена",
-                              "fill": "#242424cd",
-                              "content": "490 ₽",
+                              "id": "R9MNnN",
+                              "name": "Порция",
+                              "fill": "$text-dark-80",
+                              "textGrowth": "fixed-width",
+                              "width": 30,
+                              "content": "180 г",
                               "fontFamily": "$base-family",
                               "fontSize": 10,
-                              "fontWeight": "600"
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xOtr8",
+                              "name": "Плашка цены · мобильная",
+                              "width": 44,
+                              "height": 18,
+                              "fill": "$background-white",
+                              "cornerRadius": 50,
+                              "padding": [
+                                3,
+                                9
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "R0Eugu",
+                                  "name": "Цена",
+                                  "fill": "#242424cd",
+                                  "content": "490 ₽",
+                                  "fontFamily": "$base-family",
+                                  "fontSize": 10,
+                                  "fontWeight": "600"
+                                }
+                              ]
                             }
                           ]
                         }
                       ]
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "id": "i4Y8Bp",
-              "type": "ref",
-              "ref": "U2adJQ",
-              "x": 1149,
-              "y": 17,
-              "name": "Компонент · мобильная карточка без фото",
-              "descendants": {
-                "QYqUl": {
-                  "fill": {
-                    "type": "image",
-                    "enabled": true,
-                    "url": "waiter-assets/dvkg2.png",
-                    "mode": "contain"
+                },
+                {
+                  "type": "frame",
+                  "id": "pFiq5",
+                  "name": "Компонент · ингредиент",
+                  "reusable": true,
+                  "width": 112,
+                  "height": 115,
+                  "fill": "$background-muted",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "padding": 9,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "f2Ulb",
+                      "layoutPosition": "absolute",
+                      "x": 85,
+                      "y": 9,
+                      "name": "Индикатор дополнительной информации",
+                      "width": 18,
+                      "height": 18,
+                      "cornerRadius": 11,
+                      "justifyContent": "end",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "Vv89h",
+                          "geometry": "M9 18c4.97056 0 9-4.02944 9-9 0-4.97056-4.02944-9-9-9-4.97056 0-9 4.02944-9 9 0 4.97056 4.02944 9 9 9m2.5-12.5c0 0.82843-0.67157 1.5-1.5 1.5-0.82843 0-1.5-0.67157-1.5-1.5 0-0.82843 0.67157-1.5 1.5-1.5 0.82843 0 1.5 0.67157 1.5 1.5m-4.9 2.6c0-0.27614 0.22386-0.5 0.5-0.5l2.265 0c0.31605-0.00002 0.61351 0.14937 0.80223 0.4029 0.18872 0.25353 0.24648 0.58135 0.15577 0.8841l-1.576 5.254c-0.03794 0.12725-0.12494 0.23418-0.24181 0.29721-0.11687 0.06303-0.25402 0.07699-0.38119 0.03879l-0.766-0.23c-0.12707-0.03815-0.23376-0.12524-0.29659-0.24208-0.06283-0.11685-0.07665-0.25388-0.03841-0.38092l1.267-4.224-1.19 0c-0.27614 0-0.5-0.22386-0.5-0.5l0-0.8z",
+                          "fillRule": "evenodd",
+                          "fill": "$ingredient-info-color",
+                          "width": 12,
+                          "height": 12
+                        },
+                        {
+                          "type": "icon",
+                          "id": "uEdCl",
+                          "x": 1,
+                          "y": 1,
+                          "name": "Значок информации",
+                          "enabled": false,
+                          "width": 16,
+                          "height": 16,
+                          "icon": "info",
+                          "library": "Material Symbols Rounded",
+                          "weight": 500,
+                          "fill": "#24242480"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "O1T29",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
+                        "mode": "cover"
+                      },
+                      "width": 70,
+                      "height": 70
+                    },
+                    {
+                      "type": "text",
+                      "id": "c9iAHI",
+                      "name": "Название ингредиента",
+                      "fill": "$text-dark",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Томаты черри",
+                      "textAlign": "center",
+                      "fontFamily": "$base-family",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "id": "i4Y8Bp",
+                  "type": "ref",
+                  "ref": "U2adJQ",
+                  "x": 258,
+                  "y": 0,
+                  "name": "Компонент · мобильная карточка без фото",
+                  "descendants": {
+                    "QYqUl": {
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "waiter-assets/dvkg2.png",
+                        "mode": "contain"
+                      }
+                    },
+                    "bjf2W": {
+                      "fontFamily": "$base-family"
+                    },
+                    "R9MNnN": {
+                      "fontFamily": "$base-family"
+                    },
+                    "R0Eugu": {
+                      "fontFamily": "$base-family"
+                    }
                   }
                 },
-                "bjf2W": {
-                  "fontFamily": "$base-family"
-                },
-                "R9MNnN": {
-                  "fontFamily": "$base-family"
-                },
-                "R0Eugu": {
-                  "fontFamily": "$base-family"
-                }
-              }
-            },
-            {
-              "type": "frame",
-              "id": "w22SK",
-              "x": 19,
-              "y": 712,
-              "name": "Компонент · плашка",
-              "reusable": true,
-              "fill": "$background-muted",
-              "cornerRadius": 16,
-              "padding": [
-                6,
-                9
-              ],
-              "children": [
                 {
-                  "type": "text",
-                  "id": "Dndcs",
-                  "name": "Текст метки",
-                  "fill": "$text-dark",
-                  "content": "Овощи",
-                  "fontFamily": "$base-family",
-                  "fontSize": 12,
-                  "fontWeight": "600"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "CUbfN",
-              "x": 19,
-              "y": 662,
-              "name": "Компонент · панель категорий",
-              "context": "Горизонтальная прокрутка категорий. Лента закреплена под системной строкой при вертикальной прокрутке каталога. Нажатие на категорию ведёт к её разделу.",
-              "reusable": true,
-              "clip": true,
-              "width": 354,
-              "height": 34,
-              "gap": 18,
-              "children": [
-                {
-                  "id": "dDM9a",
+                  "id": "utym2",
                   "type": "ref",
-                  "ref": "kq6bK",
-                  "width": "fit_content(34)",
-                  "height": "fit_content(34)",
-                  "x": 0,
-                  "y": 0,
-                  "flipX": false,
-                  "flipY": false,
-                  "enabled": false
-                },
-                {
-                  "type": "frame",
-                  "id": "MMVUh",
-                  "name": "Лента категорий",
-                  "height": 34,
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "Z6pAu",
-                      "name": "Категория · Закуски",
-                      "height": 34,
-                      "fill": "$background-muted",
-                      "cornerRadius": 72,
-                      "padding": [
-                        0,
-                        13
-                      ],
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "J8i1C",
-                          "name": "Название категории",
-                          "fill": "$text-dark",
-                          "content": "Закуски",
-                          "fontFamily": "$base-family",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
+                  "ref": "pFiq5",
+                  "x": 387,
+                  "y": 52,
+                  "name": "Компонент · ингредиент без фото",
+                  "descendants": {
+                    "O1T29": {
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "waiter-assets/gOOcY.png",
+                        "mode": "contain"
+                      }
                     },
-                    {
-                      "type": "frame",
-                      "id": "HBzn6",
-                      "name": "Категория · Салаты",
-                      "height": 15,
-                      "fill": "#00000000",
-                      "cornerRadius": 17,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "E5ey9m",
-                          "name": "Название категории",
-                          "fill": "$text-dark",
-                          "content": "Салаты",
-                          "fontFamily": "$base-family",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "vEoWh",
-                      "name": "Категория · Горячее",
-                      "height": 20,
-                      "fill": "#00000000",
-                      "cornerRadius": 17,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "OPCj0",
-                          "name": "Название категории",
-                          "fill": "$text-dark",
-                          "textGrowth": "fixed-width",
-                          "width": 53,
-                          "content": "Горячее",
-                          "textAlignVertical": "middle",
-                          "fontFamily": "$base-family",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "fkGd7",
-                      "name": "Категория · Гарниры",
-                      "height": 15,
-                      "fill": "#00000000",
-                      "cornerRadius": 17,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "jQFDz",
-                          "name": "Название категории",
-                          "fill": "$text-dark",
-                          "content": "Гарниры",
-                          "fontFamily": "$base-family",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "g1HaL5",
-                      "name": "Категория · Соусы",
-                      "height": 15,
-                      "fill": "#00000000",
-                      "cornerRadius": 17,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "x5AET",
-                          "name": "Название категории",
-                          "fill": "$text-dark",
-                          "content": "Соусы",
-                          "fontFamily": "$base-family",
-                          "fontSize": 13,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "vz14O",
-                      "name": "Категория · Десерты",
-                      "height": 34,
-                      "fill": "#00000000",
-                      "cornerRadius": 17,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "pPzRj",
-                          "name": "Название категории",
-                          "fill": "$text-dark",
-                          "content": "Десерты",
-                          "fontFamily": "$base-family",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "gXxaH",
-                      "name": "Категория · Бар",
-                      "height": 34,
-                      "fill": "#00000000",
-                      "cornerRadius": 17,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "FUPeH",
-                          "name": "Название категории",
-                          "fill": "$text-dark",
-                          "content": "Бар",
-                          "fontFamily": "$base-family",
-                          "fontSize": 13,
-                          "fontWeight": "600"
-                        }
-                      ]
+                    "c9iAHI": {
+                      "fontFamily": "$base-family"
                     }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "variants",
-              "id": "BrCPr",
-              "x": 19,
-              "y": 825,
-              "name": "Компонент · кнопка",
-              "reusable": {
-                "type": [
-                  "icon",
-                  "text"
-                ],
-                "size": [
-                  "44",
-                  "35",
-                  "48"
-                ],
-                "shadow": [
-                  "off",
-                  "on"
-                ]
-              },
-              "gap": 12,
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "P9WMd",
-                  "name": "Размер · 44",
-                  "reusable": {
-                    "type": "icon",
-                    "size": "44",
-                    "shadow": "off"
-                  },
-                  "width": 44,
-                  "height": 44,
-                  "fill": "$background-white",
-                  "cornerRadius": 22,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "P7XRiT",
-                      "name": "Иконка",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "log-in",
-                      "library": "lucide",
-                      "fill": "$text-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "h3SC6",
-                  "name": "Размер · 35",
-                  "reusable": {
-                    "type": "icon",
-                    "size": "35",
-                    "shadow": "off"
-                  },
-                  "width": 34,
-                  "height": 34,
-                  "fill": "$background-muted",
-                  "cornerRadius": 17,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "d6IDo",
-                      "name": "Иконка",
-                      "width": 14.14,
-                      "height": 14.14,
-                      "icon": "sliders-horizontal",
-                      "library": "lucide",
-                      "fill": "$text-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "koGoJ",
-                  "name": "Текст · 44",
-                  "reusable": {
-                    "type": "text",
-                    "size": "44",
-                    "shadow": "off"
-                  },
-                  "height": 44,
-                  "fill": "$orange",
-                  "cornerRadius": 22,
-                  "padding": [
-                    0,
-                    18
-                  ],
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "o6F3Y",
-                      "name": "Текст кнопки",
-                      "fill": "$text-dark",
-                      "content": "Продолжить",
-                      "fontFamily": "$base-family",
-                      "fontSize": 14,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "VoJD1",
-                  "name": "Текст · 35",
-                  "reusable": {
-                    "type": "text",
-                    "size": "35",
-                    "shadow": "off"
-                  },
-                  "height": 34,
-                  "fill": "$background-muted",
-                  "cornerRadius": 17,
-                  "padding": [
-                    0,
-                    14
-                  ],
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "Lq8wv",
-                      "name": "Текст кнопки",
-                      "fill": "$text-dark",
-                      "content": "Готово",
-                      "fontFamily": "$base-family",
-                      "fontSize": 13,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "g5FAW",
-                  "name": "Размер · 44 · тень",
-                  "reusable": {
-                    "type": "icon",
-                    "size": "44",
-                    "shadow": "on"
-                  },
-                  "width": 44,
-                  "height": 44,
-                  "fill": "$background-white",
-                  "cornerRadius": 22,
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "#201A1224",
-                    "offset": {
-                      "x": 0,
-                      "y": 3
-                    },
-                    "blur": 10
-                  },
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "Bts3O",
-                      "name": "Иконка",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "log-in",
-                      "library": "lucide",
-                      "fill": "$text-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Hk71H",
-                  "name": "Размер · 35 · тень",
-                  "reusable": {
-                    "type": "icon",
-                    "size": "35",
-                    "shadow": "on"
-                  },
-                  "width": 34,
-                  "height": 34,
-                  "fill": "$background-muted",
-                  "cornerRadius": 17,
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "#201a121a",
-                    "offset": {
-                      "x": 0,
-                      "y": 3
-                    },
-                    "blur": 10
-                  },
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "AfH5E",
-                      "name": "Иконка",
-                      "width": 14.14,
-                      "height": 14.14,
-                      "icon": "sliders-horizontal",
-                      "library": "lucide",
-                      "fill": "$text-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "LYNCt",
-                  "name": "Текст · 44 · тень",
-                  "reusable": {
-                    "type": "text",
-                    "size": "44",
-                    "shadow": "on"
-                  },
-                  "height": 44,
-                  "fill": "$orange",
-                  "cornerRadius": 22,
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "#201a121a",
-                    "offset": {
-                      "x": 0,
-                      "y": 3
-                    },
-                    "blur": 10
-                  },
-                  "padding": [
-                    0,
-                    18
-                  ],
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "PHdvl",
-                      "name": "Текст кнопки",
-                      "fill": "$text-dark",
-                      "content": "Продолжить",
-                      "fontFamily": "$base-family",
-                      "fontSize": 14,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Wl4Qf",
-                  "name": "Текст · 35 · тень",
-                  "reusable": {
-                    "type": "text",
-                    "size": "35",
-                    "shadow": "on"
-                  },
-                  "height": 34,
-                  "fill": "$background-muted",
-                  "cornerRadius": 17,
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "#201A1224",
-                    "offset": {
-                      "x": 0,
-                      "y": 3
-                    },
-                    "blur": 10
-                  },
-                  "padding": [
-                    0,
-                    14
-                  ],
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "YW1rj",
-                      "name": "Текст кнопки",
-                      "fill": "$text-dark",
-                      "content": "Готово",
-                      "fontFamily": "$base-family",
-                      "fontSize": 13,
-                      "fontWeight": "600"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Db35x",
-                  "name": "Размер · 48",
-                  "reusable": {
-                    "type": "icon",
-                    "size": "48",
-                    "shadow": "off"
-                  },
-                  "width": 48,
-                  "height": 48,
-                  "fill": "$background-white",
-                  "cornerRadius": 24,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "HtboB",
-                      "name": "Иконка",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "log-in",
-                      "library": "lucide",
-                      "fill": "$text-dark"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "zRQx7",
-                  "name": "Размер · 48 · тень",
-                  "reusable": {
-                    "type": "icon",
-                    "size": "48",
-                    "shadow": "on"
-                  },
-                  "width": 48,
-                  "height": 48,
-                  "fill": "$background-white",
-                  "cornerRadius": 24,
-                  "effect": {
-                    "type": "shadow",
-                    "shadowType": "outer",
-                    "color": "#201A1224",
-                    "offset": {
-                      "x": 0,
-                      "y": 3
-                    },
-                    "blur": 10
-                  },
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "TbODi",
-                      "name": "Иконка",
-                      "width": 21,
-                      "height": 21,
-                      "icon": "log-in",
-                      "library": "lucide",
-                      "fill": "$text-dark"
-                    }
-                  ]
+                  }
                 }
               ]
             },
             {
               "type": "group",
               "id": "dvkg2",
-              "x": 506,
-              "y": 9,
+              "x": 516,
+              "y": -1,
               "name": "Нет фото блюдо",
               "children": [
                 {
@@ -924,8 +340,8 @@
             {
               "type": "group",
               "id": "gOOcY",
-              "x": 824,
-              "y": 18,
+              "x": 424,
+              "y": 10,
               "name": "Нет фото ингредиент",
               "children": [
                 {
@@ -953,88 +369,6 @@
                   "fontFamily": "$base-family",
                   "fontSize": 16,
                   "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "variants",
-              "id": "rViK1",
-              "x": 307,
-              "y": 485,
-              "name": "Компонент · кнопка аккаунта",
-              "reusable": {
-                "state": [
-                  "sign-in",
-                  "profile"
-                ]
-              },
-              "gap": 12,
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "jaSgb",
-                  "name": "Состояние · вход",
-                  "reusable": {
-                    "state": "sign-in"
-                  },
-                  "width": 44,
-                  "height": 44,
-                  "children": [
-                    {
-                      "id": "MJAvJ",
-                      "type": "ref",
-                      "ref": "BrCPr",
-                      "name": "Кнопка · вход",
-                      "variant": {
-                        "type": "icon",
-                        "size": "44"
-                      },
-                      "fill": "$background-white",
-                      "descendants": {
-                        "P7XRiT": {
-                          "icon": "log-in",
-                          "width": 21,
-                          "height": 21,
-                          "fill": "$text-dark"
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "R9WrH",
-                  "name": "Состояние · профиль",
-                  "reusable": {
-                    "state": "profile"
-                  },
-                  "width": 44,
-                  "height": 44,
-                  "children": [
-                    {
-                      "id": "oQHtJ",
-                      "type": "ref",
-                      "ref": "BrCPr",
-                      "name": "Кнопка · профиль",
-                      "variant": {
-                        "type": "text",
-                        "size": "44"
-                      },
-                      "width": 44,
-                      "height": 44,
-                      "fill": "$background-white",
-                      "padding": 0,
-                      "descendants": {
-                        "o6F3Y": {
-                          "content": "АБ",
-                          "fontSize": 13,
-                          "fontWeight": "700",
-                          "fill": "$text-dark",
-                          "fontFamily": "$base-family"
-                        }
-                      }
-                    }
-                  ]
                 }
               ]
             },
@@ -1084,61 +418,103 @@
             {
               "type": "frame",
               "id": "BseIT",
-              "x": 17,
-              "y": 558,
+              "x": 19,
+              "y": 336,
               "name": "Компонент · мобильный заголовок",
               "reusable": true,
-              "width": 390,
+              "width": "fill_container(390)",
               "fill": "$background-muted",
               "layout": "vertical",
               "children": [
                 {
                   "type": "frame",
-                  "id": "XmCO9",
-                  "name": "Шапка Waiter ЮГ",
+                  "id": "EWVlb",
+                  "name": "Frame 4",
                   "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 18,
                   "padding": 18,
-                  "justifyContent": "space_between",
-                  "alignItems": "center",
                   "children": [
                     {
                       "type": "frame",
-                      "id": "Ujr0r",
-                      "name": "Логотип и название",
-                      "gap": 10,
+                      "id": "XmCO9",
+                      "name": "Шапка Waiter ЮГ",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
                       "alignItems": "center",
                       "children": [
                         {
-                          "id": "DXKro",
-                          "type": "ref",
-                          "ref": "kq6bK",
-                          "x": 0,
-                          "y": 0,
-                          "width": "fit_content(48)",
-                          "height": "fit_content(48)"
+                          "type": "frame",
+                          "id": "Ujr0r",
+                          "name": "Логотип и название",
+                          "gap": 9,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "DXKro",
+                              "type": "ref",
+                              "ref": "kq6bK",
+                              "x": 0,
+                              "y": 0,
+                              "width": "fit_content(45)",
+                              "height": "fit_content(45)",
+                              "flipX": false,
+                              "flipY": false
+                            },
+                            {
+                              "type": "text",
+                              "id": "i51lZZ",
+                              "name": "Название приложения",
+                              "fill": "$text-dark",
+                              "content": "Waiter ЮГ",
+                              "fontFamily": "$base-family",
+                              "fontSize": 24,
+                              "fontWeight": "800",
+                              "letterSpacing": -0.4
+                            }
+                          ]
                         },
                         {
-                          "type": "text",
-                          "id": "i51lZZ",
-                          "name": "Название приложения",
-                          "fill": "$text-dark",
-                          "content": "Waiter ЮГ",
-                          "fontFamily": "$base-family",
-                          "fontSize": 24,
-                          "fontWeight": "800",
-                          "letterSpacing": -0.4
+                          "id": "gkMHV",
+                          "type": "ref",
+                          "ref": "rViK1",
+                          "variant": {
+                            "state": "sign-in"
+                          },
+                          "name": "Войти · вход администратора",
+                          "context": "Вход администратора. После авторизации здесь отображается иконка профиля."
                         }
                       ]
                     },
                     {
-                      "id": "gkMHV",
+                      "id": "tomf4",
                       "type": "ref",
-                      "ref": "rViK1",
-                      "variant": {
-                        "state": "sign-in"
-                      },
-                      "name": "Войти · вход администратора",
-                      "context": "Вход администратора. После авторизации здесь отображается иконка профиля."
+                      "ref": "uTeBq",
+                      "name": "Поиск · поле с введённым запросом",
+                      "width": "fill_container",
+                      "height": 45,
+                      "x": 18,
+                      "y": 81,
+                      "fill": "$background-white",
+                      "effect": [],
+                      "descendants": {
+                        "lw9mS": {
+                          "enabled": true,
+                          "icon": "search",
+                          "width": 18,
+                          "height": 18
+                        },
+                        "ZojA2": {
+                          "fill": "$text-dark",
+                          "content": "мацони"
+                        },
+                        "q9WlsH": {
+                          "enabled": true
+                        },
+                        "V85M8": {
+                          "enabled": true
+                        }
+                      }
                     }
                   ]
                 }
@@ -1146,78 +522,933 @@
             },
             {
               "type": "frame",
-              "id": "kuCzO",
+              "id": "YMJyK",
               "x": 19,
-              "y": 759,
-              "name": "Компонент · плавающие действия",
+              "y": 603,
+              "name": "Компоненты",
+              "layout": "vertical",
+              "gap": 14,
+              "children": [
+                {
+                  "type": "variants",
+                  "id": "rViK1",
+                  "name": "Компонент · кнопка аккаунта",
+                  "reusable": {
+                    "state": [
+                      "sign-in",
+                      "profile"
+                    ]
+                  },
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jaSgb",
+                      "name": "Состояние · вход",
+                      "reusable": {
+                        "state": "sign-in"
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "children": [
+                        {
+                          "id": "MJAvJ",
+                          "type": "ref",
+                          "ref": "BrCPr",
+                          "name": "Кнопка · вход",
+                          "variant": {
+                            "type": "icon",
+                            "size": "44"
+                          },
+                          "fill": "$background-white",
+                          "descendants": {
+                            "P7XRiT": {
+                              "icon": "log-in",
+                              "width": 21,
+                              "height": 21,
+                              "fill": "$text-dark"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R9WrH",
+                      "name": "Состояние · профиль",
+                      "reusable": {
+                        "state": "profile"
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "children": [
+                        {
+                          "id": "oQHtJ",
+                          "type": "ref",
+                          "ref": "BrCPr",
+                          "name": "Кнопка · профиль",
+                          "variant": {
+                            "type": "text",
+                            "size": "44"
+                          },
+                          "width": 45,
+                          "height": 45,
+                          "fill": "$background-white",
+                          "padding": 0,
+                          "descendants": {
+                            "o6F3Y": {
+                              "content": "АБ",
+                              "fontSize": 13,
+                              "fontWeight": "700",
+                              "fill": "$text-dark",
+                              "fontFamily": "$base-family"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "CUbfN",
+                  "name": "Компонент · панель категорий",
+                  "context": "Горизонтальная прокрутка категорий. Лента закреплена под системной строкой при вертикальной прокрутке каталога. Нажатие на категорию ведёт к её разделу.",
+                  "reusable": true,
+                  "clip": true,
+                  "width": 354,
+                  "height": 36,
+                  "gap": 18,
+                  "children": [
+                    {
+                      "id": "dDM9a",
+                      "type": "ref",
+                      "ref": "kq6bK",
+                      "width": "fit_content(36)",
+                      "height": "fit_content(36)",
+                      "x": 0,
+                      "y": 0,
+                      "flipX": false,
+                      "flipY": false,
+                      "enabled": false
+                    },
+                    {
+                      "type": "frame",
+                      "id": "MMVUh",
+                      "name": "Лента категорий",
+                      "height": 36,
+                      "gap": 18,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Z6pAu",
+                          "name": "Категория · Закуски",
+                          "height": 36,
+                          "fill": "$background-muted",
+                          "cornerRadius": 72,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "J8i1C",
+                              "name": "Название категории",
+                              "fill": "$text-dark",
+                              "content": "Закуски",
+                              "fontFamily": "$base-family",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HBzn6",
+                          "name": "Категория · Салаты",
+                          "height": 36,
+                          "fill": "#00000000",
+                          "cornerRadius": 17,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "E5ey9m",
+                              "name": "Название категории",
+                              "fill": "$text-dark",
+                              "content": "Салаты",
+                              "fontFamily": "$base-family",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vEoWh",
+                          "name": "Категория · Горячее",
+                          "height": 36,
+                          "fill": "#00000000",
+                          "cornerRadius": 17,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "OPCj0",
+                              "name": "Название категории",
+                              "fill": "$text-dark",
+                              "textGrowth": "fixed-width",
+                              "width": 53,
+                              "content": "Горячее",
+                              "textAlignVertical": "middle",
+                              "fontFamily": "$base-family",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "fkGd7",
+                          "name": "Категория · Гарниры",
+                          "height": 36,
+                          "fill": "#00000000",
+                          "cornerRadius": 17,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "jQFDz",
+                              "name": "Название категории",
+                              "fill": "$text-dark",
+                              "content": "Гарниры",
+                              "fontFamily": "$base-family",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "g1HaL5",
+                          "name": "Категория · Соусы",
+                          "height": 36,
+                          "fill": "#00000000",
+                          "cornerRadius": 17,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "x5AET",
+                              "name": "Название категории",
+                              "fill": "$text-dark",
+                              "content": "Соусы",
+                              "fontFamily": "$base-family",
+                              "fontSize": 13,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vz14O",
+                          "name": "Категория · Десерты",
+                          "height": 36,
+                          "fill": "#00000000",
+                          "cornerRadius": 17,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "pPzRj",
+                              "name": "Название категории",
+                              "fill": "$text-dark",
+                              "content": "Десерты",
+                              "fontFamily": "$base-family",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "gXxaH",
+                          "name": "Категория · Бар",
+                          "height": 36,
+                          "fill": "#00000000",
+                          "cornerRadius": 17,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FUPeH",
+                              "name": "Название категории",
+                              "fill": "$text-dark",
+                              "content": "Бар",
+                              "fontFamily": "$base-family",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Td6QN",
+                          "type": "ref",
+                          "ref": "BrCPr",
+                          "name": "Добавить категорию",
+                          "variant": {
+                            "type": "icon",
+                            "size": "35",
+                            "shadow": "off"
+                          },
+                          "fill": "$orange",
+                          "enabled": false,
+                          "descendants": {
+                            "d6IDo": {
+                              "icon": "plus",
+                              "width": 18,
+                              "height": 18
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "w22SK",
+                  "name": "Компонент · плашка",
+                  "reusable": true,
+                  "height": 27,
+                  "fill": "$background-muted",
+                  "cornerRadius": 16,
+                  "padding": [
+                    6,
+                    9
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Dndcs",
+                      "name": "Текст метки",
+                      "fill": "$text-dark",
+                      "content": "Овощи",
+                      "fontFamily": "$base-family",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "kuCzO",
+                  "name": "Компонент · плавающие действия",
+                  "reusable": true,
+                  "width": 164,
+                  "height": 54,
+                  "gap": 9,
+                  "justifyContent": "end",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "nYdqu",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Фильтры · заглушка",
+                      "variant": {
+                        "type": "icon",
+                        "size": "35",
+                        "shadow": "on"
+                      },
+                      "flipX": false,
+                      "flipY": false,
+                      "width": 36,
+                      "height": 36,
+                      "x": 20,
+                      "y": 9,
+                      "cornerRadius": 18
+                    },
+                    {
+                      "id": "gC8Hj",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Поиск",
+                      "variant": {
+                        "type": "icon",
+                        "size": "35",
+                        "shadow": "on"
+                      },
+                      "fill": "$background-muted",
+                      "flipX": false,
+                      "flipY": false,
+                      "width": 36,
+                      "height": 36,
+                      "x": 65,
+                      "y": 9,
+                      "cornerRadius": 18,
+                      "descendants": {
+                        "AfH5E": {
+                          "icon": "search",
+                          "width": 15,
+                          "height": 15
+                        }
+                      }
+                    },
+                    {
+                      "id": "r5Ovs4",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Добавить блюдо",
+                      "variant": {
+                        "type": "icon",
+                        "size": "48",
+                        "shadow": "on"
+                      },
+                      "fill": "$orange",
+                      "descendants": {
+                        "TbODi": {
+                          "icon": "plus",
+                          "width": 21,
+                          "height": 21,
+                          "fill": "$text-dark"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "variants",
+                  "id": "BrCPr",
+                  "name": "Компонент · кнопка",
+                  "reusable": {
+                    "type": [
+                      "icon",
+                      "text"
+                    ],
+                    "size": [
+                      "44",
+                      "35",
+                      "48"
+                    ],
+                    "shadow": [
+                      "off",
+                      "on"
+                    ]
+                  },
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "P9WMd",
+                      "name": "Размер · 44",
+                      "reusable": {
+                        "type": "icon",
+                        "size": "44",
+                        "shadow": "off"
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "fill": "$background-white",
+                      "cornerRadius": 22.5,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "P7XRiT",
+                          "name": "Иконка",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "log-in",
+                          "library": "lucide",
+                          "fill": "$text-dark"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "h3SC6",
+                      "name": "Размер · 35",
+                      "reusable": {
+                        "type": "icon",
+                        "size": "35",
+                        "shadow": "off"
+                      },
+                      "width": 36,
+                      "height": 36,
+                      "fill": "$background-muted",
+                      "cornerRadius": 18,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "d6IDo",
+                          "name": "Иконка",
+                          "width": 14.14,
+                          "height": 14.14,
+                          "icon": "sliders-horizontal",
+                          "library": "lucide",
+                          "fill": "$text-dark"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "koGoJ",
+                      "name": "Текст · 44",
+                      "reusable": {
+                        "type": "text",
+                        "size": "44",
+                        "shadow": "off"
+                      },
+                      "height": 45,
+                      "fill": "$orange",
+                      "cornerRadius": 22.5,
+                      "padding": [
+                        0,
+                        18
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "o6F3Y",
+                          "name": "Текст кнопки",
+                          "fill": "$text-dark",
+                          "content": "Продолжить",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VoJD1",
+                      "name": "Текст · 35",
+                      "reusable": {
+                        "type": "text",
+                        "size": "35",
+                        "shadow": "off"
+                      },
+                      "height": 36,
+                      "fill": "$background-muted",
+                      "cornerRadius": 18,
+                      "padding": [
+                        0,
+                        15
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Lq8wv",
+                          "name": "Текст кнопки",
+                          "fill": "$text-dark",
+                          "content": "Готово",
+                          "fontFamily": "$base-family",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g5FAW",
+                      "name": "Размер · 44 · тень",
+                      "reusable": {
+                        "type": "icon",
+                        "size": "44",
+                        "shadow": "on"
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "fill": "$background-white",
+                      "cornerRadius": 22.5,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#201A1224",
+                        "offset": {
+                          "x": 0,
+                          "y": 3
+                        },
+                        "blur": 10
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Bts3O",
+                          "name": "Иконка",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "log-in",
+                          "library": "lucide",
+                          "fill": "$text-dark"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Hk71H",
+                      "name": "Размер · 35 · тень",
+                      "reusable": {
+                        "type": "icon",
+                        "size": "35",
+                        "shadow": "on"
+                      },
+                      "width": 36,
+                      "height": 36,
+                      "fill": "$background-muted",
+                      "cornerRadius": 18,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#201a121a",
+                        "offset": {
+                          "x": 0,
+                          "y": 3
+                        },
+                        "blur": 10
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "AfH5E",
+                          "name": "Иконка",
+                          "width": 14.14,
+                          "height": 14.14,
+                          "icon": "sliders-horizontal",
+                          "library": "lucide",
+                          "fill": "$text-dark"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LYNCt",
+                      "name": "Текст · 44 · тень",
+                      "reusable": {
+                        "type": "text",
+                        "size": "44",
+                        "shadow": "on"
+                      },
+                      "height": 45,
+                      "fill": "$orange",
+                      "cornerRadius": 22.5,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#201a121a",
+                        "offset": {
+                          "x": 0,
+                          "y": 3
+                        },
+                        "blur": 10
+                      },
+                      "padding": [
+                        0,
+                        18
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "PHdvl",
+                          "name": "Текст кнопки",
+                          "fill": "$text-dark",
+                          "content": "Продолжить",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Wl4Qf",
+                      "name": "Текст · 35 · тень",
+                      "reusable": {
+                        "type": "text",
+                        "size": "35",
+                        "shadow": "on"
+                      },
+                      "height": 36,
+                      "fill": "$background-muted",
+                      "cornerRadius": 18,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#201A1224",
+                        "offset": {
+                          "x": 0,
+                          "y": 3
+                        },
+                        "blur": 10
+                      },
+                      "padding": [
+                        0,
+                        14
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YW1rj",
+                          "name": "Текст кнопки",
+                          "fill": "$text-dark",
+                          "content": "Готово",
+                          "fontFamily": "$base-family",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Db35x",
+                      "name": "Размер · 48",
+                      "reusable": {
+                        "type": "icon",
+                        "size": "48",
+                        "shadow": "off"
+                      },
+                      "width": 54,
+                      "height": 54,
+                      "fill": "$background-white",
+                      "cornerRadius": 27,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "HtboB",
+                          "name": "Иконка",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "log-in",
+                          "library": "lucide",
+                          "fill": "$text-dark"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "zRQx7",
+                      "name": "Размер · 48 · тень",
+                      "reusable": {
+                        "type": "icon",
+                        "size": "48",
+                        "shadow": "on"
+                      },
+                      "width": 54,
+                      "height": 54,
+                      "fill": "$background-white",
+                      "cornerRadius": 27,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#201A1224",
+                        "offset": {
+                          "x": 0,
+                          "y": 3
+                        },
+                        "blur": 10
+                      },
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "TbODi",
+                          "name": "Иконка",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "log-in",
+                          "library": "lucide",
+                          "fill": "$text-dark"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "amUak",
+              "x": 19,
+              "y": 259,
+              "name": "Компонент · текстовое поле",
+              "context": "Универсальное текстовое поле. Слои «Начальная иконка» и «Очистить поле» включаются независимо через enabled в экземпляре. Иконка, текст и оформление переопределяются в экземпляре. Макет не реализует ввод и очистку.",
               "reusable": true,
-              "width": 158,
-              "height": 48,
+              "width": 354,
+              "height": 36,
+              "fill": "$background-muted",
+              "cornerRadius": 50,
               "gap": 9,
-              "justifyContent": "end",
+              "padding": [
+                0,
+                12
+              ],
               "alignItems": "center",
               "children": [
                 {
-                  "id": "nYdqu",
-                  "type": "ref",
-                  "ref": "BrCPr",
-                  "name": "Фильтры · заглушка",
-                  "variant": {
-                    "type": "icon",
-                    "size": "35",
-                    "shadow": "on"
-                  },
-                  "flipX": false,
-                  "flipY": false,
-                  "width": 38,
-                  "height": 38,
-                  "x": 16,
-                  "y": 5
+                  "type": "icon",
+                  "id": "WUefr",
+                  "x": 14,
+                  "y": 9,
+                  "name": "Начальная иконка",
+                  "enabled": false,
+                  "width": 18,
+                  "height": 18,
+                  "icon": "search",
+                  "library": "lucide",
+                  "fill": "$text-dark-80"
                 },
                 {
-                  "id": "gC8Hj",
-                  "type": "ref",
-                  "ref": "BrCPr",
-                  "name": "Поиск",
-                  "variant": {
-                    "type": "icon",
-                    "size": "35",
-                    "shadow": "on"
-                  },
-                  "fill": "$background-muted",
-                  "flipX": false,
-                  "flipY": false,
-                  "width": 38,
-                  "height": 38,
-                  "x": 63,
-                  "y": 5,
-                  "descendants": {
-                    "AfH5E": {
-                      "icon": "search",
-                      "width": 15,
-                      "height": 15
+                  "type": "frame",
+                  "id": "s72KT9",
+                  "name": "Область текста",
+                  "width": "fill_container",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "G1tiR2",
+                      "name": "Текст поля",
+                      "fill": "$text-dark-80",
+                      "content": "Введите текст",
+                      "fontFamily": "$base-family",
+                      "fontSize": 15,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "j27jhf",
+                      "x": 108,
+                      "y": 1,
+                      "name": "Курсор ввода",
+                      "enabled": false,
+                      "fill": "$orange",
+                      "width": 1,
+                      "height": 20
                     }
-                  }
+                  ]
                 },
                 {
-                  "id": "r5Ovs4",
-                  "type": "ref",
-                  "ref": "BrCPr",
-                  "name": "Добавить блюдо",
-                  "variant": {
-                    "type": "icon",
-                    "size": "48",
-                    "shadow": "on"
-                  },
-                  "fill": "$orange",
-                  "descendants": {
-                    "TbODi": {
-                      "icon": "plus",
-                      "width": 21,
-                      "height": 21,
-                      "fill": "$text-dark"
+                  "type": "icon",
+                  "id": "OVwmP",
+                  "x": 322,
+                  "y": 15,
+                  "name": "Очистить поле",
+                  "enabled": false,
+                  "width": 18,
+                  "height": 18,
+                  "icon": "x",
+                  "library": "lucide",
+                  "fill": "$text-dark-80"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "uTeBq",
+              "x": 390,
+              "y": 259,
+              "name": "Компонент · текстовое поле · 45",
+              "context": "Универсальное текстовое поле. Слои «Начальная иконка» и «Очистить поле» включаются независимо через enabled в экземпляре. Иконка, текст и оформление переопределяются в экземпляре. Макет не реализует ввод и очистку.",
+              "reusable": true,
+              "width": 354,
+              "height": 45,
+              "fill": "$background-muted",
+              "cornerRadius": 50,
+              "gap": 9,
+              "padding": [
+                0,
+                12
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "lw9mS",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Начальная иконка",
+                  "enabled": false,
+                  "width": 18,
+                  "height": 18,
+                  "icon": "search",
+                  "library": "lucide",
+                  "fill": "$text-dark-80"
+                },
+                {
+                  "type": "frame",
+                  "id": "cANgA",
+                  "name": "Область текста",
+                  "width": "fill_container",
+                  "gap": 3,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZojA2",
+                      "name": "Текст поля",
+                      "fill": "$text-dark-80",
+                      "content": "Введите текст",
+                      "fontFamily": "$base-family",
+                      "fontSize": 16,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "q9WlsH",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Курсор ввода",
+                      "enabled": false,
+                      "fill": "$orange",
+                      "width": 1,
+                      "height": 20
                     }
-                  }
+                  ]
+                },
+                {
+                  "type": "icon",
+                  "id": "V85M8",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Очистить поле",
+                  "enabled": false,
+                  "width": 18,
+                  "height": 18,
+                  "icon": "x",
+                  "library": "lucide",
+                  "fill": "$text-dark-80"
                 }
               ]
             }
@@ -1231,6 +1462,7 @@
           "name": "Mobile Home / Catalog List",
           "clip": true,
           "width": 390,
+          "height": 897,
           "fill": "$background-muted",
           "layout": "vertical",
           "children": [
@@ -1242,10 +1474,34 @@
               "width": "fill_container"
             },
             {
+              "id": "fiV4d",
+              "type": "ref",
+              "ref": "kuCzO",
+              "name": "Плавающие действия · каталог",
+              "layoutPosition": "absolute",
+              "x": 244,
+              "y": 807,
+              "width": 128,
+              "descendants": {
+                "gC8Hj": {
+                  "enabled": false
+                },
+                "r5Ovs4": {
+                  "name": "Поиск · основное действие"
+                },
+                "r5Ovs4/TbODi": {
+                  "icon": "search",
+                  "width": 18.86,
+                  "height": 18.86
+                }
+              }
+            },
+            {
               "type": "frame",
               "id": "HgakD",
               "name": "Разделы меню",
               "width": 390,
+              "height": "fill_container",
               "fill": "$background-white",
               "cornerRadius": [
                 32,
@@ -1301,7 +1557,7 @@
                   "name": "Список разделов каталога",
                   "width": "fill_container",
                   "layout": "vertical",
-                  "gap": 26,
+                  "gap": 27,
                   "children": [
                     {
                       "type": "frame",
@@ -1547,29 +1803,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "id": "fiV4d",
-              "type": "ref",
-              "ref": "kuCzO",
-              "name": "Плавающие действия · каталог",
-              "layoutPosition": "absolute",
-              "x": 250,
-              "y": 813,
-              "width": 122,
-              "descendants": {
-                "gC8Hj": {
-                  "enabled": false
-                },
-                "r5Ovs4": {
-                  "name": "Поиск · основное действие"
-                },
-                "r5Ovs4/TbODi": {
-                  "icon": "search",
-                  "width": 18.86,
-                  "height": 18.86
-                }
-              }
             }
           ]
         },
@@ -1581,6 +1814,7 @@
           "name": "Mobile Home / Min Width",
           "clip": true,
           "width": 350,
+          "height": 897,
           "fill": "$background-muted",
           "layout": "vertical",
           "children": [
@@ -1596,6 +1830,7 @@
               "id": "ITpSC",
               "name": "Разделы меню",
               "width": "fill_container",
+              "height": "fill_container",
               "fill": "$background-white",
               "cornerRadius": [
                 32,
@@ -2020,9 +2255,9 @@
               "type": "ref",
               "ref": "kuCzO",
               "name": "Плавающие действия · каталог",
-              "width": 122,
-              "x": 210,
-              "y": 813,
+              "width": 128,
+              "x": 204,
+              "y": 807,
               "layoutPosition": "absolute",
               "descendants": {
                 "gC8Hj": {
@@ -2048,6 +2283,7 @@
           "name": "Mobile Home / Admin Catalog",
           "clip": true,
           "width": 390,
+          "height": 897,
           "fill": "$background-muted",
           "layout": "vertical",
           "children": [
@@ -2070,6 +2306,7 @@
               "id": "CgnfR",
               "name": "Разделы меню",
               "width": 390,
+              "height": "fill_container",
               "fill": "$background-white",
               "cornerRadius": [
                 32,
@@ -2087,7 +2324,7 @@
               ],
               "children": [
                 {
-                  "id": "TkIgX",
+                  "id": "ETCKu",
                   "type": "ref",
                   "ref": "CUbfN",
                   "name": "Категории · горизонтальная область прокрутки",
@@ -2095,198 +2332,8 @@
                   "justifyContent": "end",
                   "alignItems": "start",
                   "descendants": {
-                    "MMVUh": {
-                      "type": "frame",
-                      "id": "Z2AQxX",
-                      "name": "Лента категорий",
-                      "height": 34,
-                      "gap": 18,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "EKaf7",
-                          "name": "Категория · Закуски",
-                          "height": 34,
-                          "fill": "$background-muted",
-                          "cornerRadius": 72,
-                          "padding": [
-                            0,
-                            13
-                          ],
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "q9rrpM",
-                              "name": "Название категории",
-                              "fill": "$text-dark",
-                              "content": "Закуски",
-                              "fontFamily": "$base-family",
-                              "fontSize": 13,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "X9wAIo",
-                          "name": "Категория · Салаты",
-                          "height": 15,
-                          "fill": "#00000000",
-                          "cornerRadius": 17,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "bRpB2",
-                              "name": "Название категории",
-                              "fill": "$text-dark",
-                              "content": "Салаты",
-                              "fontFamily": "$base-family",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "xEvIV",
-                          "name": "Категория · Горячее",
-                          "height": 20,
-                          "fill": "#00000000",
-                          "cornerRadius": 17,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "sVVQv",
-                              "name": "Название категории",
-                              "fill": "$text-dark",
-                              "textGrowth": "fixed-width",
-                              "width": 53,
-                              "content": "Горячее",
-                              "textAlignVertical": "middle",
-                              "fontFamily": "$base-family",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "Jjag0",
-                          "name": "Категория · Гарниры",
-                          "height": 15,
-                          "fill": "#00000000",
-                          "cornerRadius": 17,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "gLB4R",
-                              "name": "Название категории",
-                              "fill": "$text-dark",
-                              "content": "Гарниры",
-                              "fontFamily": "$base-family",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "vsQUI",
-                          "name": "Категория · Соусы",
-                          "height": 15,
-                          "fill": "#00000000",
-                          "cornerRadius": 17,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "LyB4w",
-                              "name": "Название категории",
-                              "fill": "$text-dark",
-                              "content": "Соусы",
-                              "fontFamily": "$base-family",
-                              "fontSize": 13,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "GhHof",
-                          "name": "Категория · Десерты",
-                          "height": 34,
-                          "fill": "#00000000",
-                          "cornerRadius": 17,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "pDNhQ",
-                              "name": "Название категории",
-                              "fill": "$text-dark",
-                              "content": "Десерты",
-                              "fontFamily": "$base-family",
-                              "fontSize": 13,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "rma7U",
-                          "name": "Категория · Бар",
-                          "height": 34,
-                          "fill": "#00000000",
-                          "cornerRadius": 17,
-                          "justifyContent": "center",
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "text",
-                              "id": "F3MAu",
-                              "name": "Название категории",
-                              "fill": "$text-dark",
-                              "content": "Бар",
-                              "fontFamily": "$base-family",
-                              "fontSize": 13,
-                              "fontWeight": "600"
-                            }
-                          ]
-                        },
-                        {
-                          "id": "S06g7B",
-                          "type": "ref",
-                          "ref": "BrCPr",
-                          "name": "Добавить категорию",
-                          "variant": {
-                            "type": "icon",
-                            "size": "35",
-                            "shadow": "off"
-                          },
-                          "padding": [
-                            0,
-                            12
-                          ],
-                          "fill": "$orange",
-                          "descendants": {
-                            "d6IDo": {
-                              "library": "lucide",
-                              "icon": "plus"
-                            }
-                          }
-                        }
-                      ]
+                    "Td6QN": {
+                      "enabled": true
                     }
                   }
                 },
@@ -2549,18 +2596,19 @@
               "ref": "kuCzO",
               "name": "Плавающие действия · администратор",
               "layoutPosition": "absolute",
-              "x": 214,
-              "y": 813,
-              "width": 158
+              "x": 208,
+              "y": 807,
+              "width": 164
             }
           ]
         },
         {
           "type": "frame",
-          "id": "mgcgk",
-          "x": 2859,
+          "id": "Z5F2o",
+          "x": 3285,
           "y": -655,
-          "name": "Mobile Home / Catalog List Scroll",
+          "name": "Mobile Home / Catalog Search",
+          "context": "Состояние после нажатия на поиск: над категориями появляется поле ввода. При изменении запроса обновляется список разделов каталога. Демонстрационный запрос: «мацони».",
           "clip": true,
           "width": 390,
           "height": 897,
@@ -2568,16 +2616,17 @@
           "layout": "vertical",
           "children": [
             {
-              "id": "Y8rUu",
+              "id": "GNyu5",
               "type": "ref",
               "ref": "BseIT",
               "name": "Заголовок · каталог",
               "width": "fill_container",
-              "height": 0
+              "height": "fit_content",
+              "enabled": true
             },
             {
               "type": "frame",
-              "id": "M090I",
+              "id": "XVSeL",
               "name": "Разделы меню",
               "width": 390,
               "height": "fill_container",
@@ -2598,32 +2647,50 @@
               ],
               "children": [
                 {
-                  "id": "iectr",
+                  "id": "u9XVT",
                   "type": "ref",
                   "ref": "CUbfN",
                   "name": "Категории · горизонтальная область прокрутки",
                   "width": "fill_container",
                   "descendants": {
                     "dDM9a": {
-                      "enabled": true
+                      "enabled": false
                     },
                     "J8i1C": {
                       "fontFamily": "$base-family"
                     },
+                    "HBzn6": {
+                      "enabled": false
+                    },
                     "E5ey9m": {
                       "fontFamily": "$base-family"
+                    },
+                    "vEoWh": {
+                      "enabled": false
                     },
                     "OPCj0": {
                       "fontFamily": "$base-family"
                     },
+                    "fkGd7": {
+                      "enabled": false
+                    },
                     "jQFDz": {
                       "fontFamily": "$base-family"
+                    },
+                    "g1HaL5": {
+                      "enabled": false
                     },
                     "x5AET": {
                       "fontFamily": "$base-family"
                     },
+                    "vz14O": {
+                      "enabled": false
+                    },
                     "pPzRj": {
                       "fontFamily": "$base-family"
+                    },
+                    "gXxaH": {
+                      "enabled": false
                     },
                     "FUPeH": {
                       "fontFamily": "$base-family"
@@ -2632,15 +2699,15 @@
                 },
                 {
                   "type": "frame",
-                  "id": "X8OpCP",
+                  "id": "kPIAL",
                   "name": "Список разделов каталога",
                   "width": "fill_container",
                   "layout": "vertical",
-                  "gap": 26,
+                  "gap": 27,
                   "children": [
                     {
                       "type": "frame",
-                      "id": "BC7g6",
+                      "id": "y2gcBr",
                       "name": "Раздел · Закуски",
                       "width": "fill_container",
                       "layout": "vertical",
@@ -2648,7 +2715,7 @@
                       "children": [
                         {
                           "type": "text",
-                          "id": "arsuB",
+                          "id": "VBVMV",
                           "name": "Заголовок · Закуски",
                           "fill": "$text-dark",
                           "content": "Закуски",
@@ -2660,14 +2727,14 @@
                         },
                         {
                           "type": "frame",
-                          "id": "FUnJl",
+                          "id": "iuROa",
                           "name": "Сетка · Закуски",
                           "width": "fill_container",
                           "height": 167,
                           "gap": 9,
                           "children": [
                             {
-                              "id": "J9VI6",
+                              "id": "gKrGl",
                               "type": "ref",
                               "ref": "U2adJQ",
                               "descendants": {
@@ -2683,9 +2750,10 @@
                               }
                             },
                             {
-                              "id": "aKgk6",
+                              "id": "o4FMt3",
                               "type": "ref",
                               "ref": "U2adJQ",
+                              "enabled": false,
                               "descendants": {
                                 "bjf2W": {
                                   "content": "Маринованные черри ",
@@ -2700,7 +2768,7 @@
                               }
                             },
                             {
-                              "id": "IZcQ2",
+                              "id": "uNpKE",
                               "type": "ref",
                               "ref": "U2adJQ",
                               "descendants": {
@@ -2721,7 +2789,7 @@
                     },
                     {
                       "type": "frame",
-                      "id": "UvLE6",
+                      "id": "mGLoh",
                       "name": "Раздел · Соусы",
                       "width": "fill_container",
                       "layout": "vertical",
@@ -2729,7 +2797,7 @@
                       "children": [
                         {
                           "type": "text",
-                          "id": "CbnQn",
+                          "id": "GG3qB",
                           "name": "Заголовок · Соусы",
                           "fill": "$text-dark",
                           "content": "Соусы",
@@ -2741,14 +2809,14 @@
                         },
                         {
                           "type": "frame",
-                          "id": "HNsWr",
+                          "id": "Al38W",
                           "name": "Сетка · Соусы",
                           "width": "fill_container",
                           "height": 167,
                           "gap": 9,
                           "children": [
                             {
-                              "id": "ewGtg",
+                              "id": "i1Uj2W",
                               "type": "ref",
                               "ref": "U2adJQ",
                               "descendants": {
@@ -2764,7 +2832,7 @@
                               }
                             },
                             {
-                              "id": "agi2t",
+                              "id": "c04Wd",
                               "type": "ref",
                               "ref": "U2adJQ",
                               "descendants": {
@@ -2780,7 +2848,7 @@
                               }
                             },
                             {
-                              "id": "rfiwe",
+                              "id": "WWO2L",
                               "type": "ref",
                               "ref": "U2adJQ",
                               "descendants": {
@@ -2801,15 +2869,18 @@
                     },
                     {
                       "type": "frame",
-                      "id": "S4Uk4a",
+                      "id": "FSlwP",
+                      "x": 0,
+                      "y": 466,
                       "name": "Раздел · Десерты",
-                      "width": "fill_container",
+                      "enabled": false,
+                      "width": "fill_container(354)",
                       "layout": "vertical",
                       "gap": 9,
                       "children": [
                         {
                           "type": "text",
-                          "id": "cjZmd",
+                          "id": "K5kXd",
                           "name": "Заголовок · Десерты",
                           "fill": "$text-dark",
                           "content": "Десерты",
@@ -2821,14 +2892,14 @@
                         },
                         {
                           "type": "frame",
-                          "id": "FNfOd",
+                          "id": "m7T2H",
                           "name": "Сетка · Десерты",
                           "width": "fill_container",
                           "height": 167,
                           "gap": 9,
                           "children": [
                             {
-                              "id": "y5SYH5",
+                              "id": "n3awuj",
                               "type": "ref",
                               "ref": "U2adJQ",
                               "descendants": {
@@ -2844,7 +2915,7 @@
                               }
                             },
                             {
-                              "id": "RwLV9",
+                              "id": "xnMSE",
                               "type": "ref",
                               "ref": "U2adJQ",
                               "descendants": {
@@ -2860,7 +2931,7 @@
                               }
                             },
                             {
-                              "id": "NlXAu",
+                              "id": "iNi7P",
                               "type": "ref",
                               "ref": "U2adJQ",
                               "descendants": {
@@ -2884,14 +2955,14 @@
               ]
             },
             {
-              "id": "mwOW1",
+              "id": "sFUiW",
               "type": "ref",
               "ref": "kuCzO",
               "name": "Плавающие действия · каталог",
+              "width": 128,
+              "x": 244,
+              "y": 807,
               "layoutPosition": "absolute",
-              "x": 250,
-              "y": 813,
-              "width": 122,
               "descendants": {
                 "gC8Hj": {
                   "enabled": false
@@ -2900,9 +2971,9 @@
                   "name": "Поиск · основное действие"
                 },
                 "r5Ovs4/TbODi": {
-                  "icon": "search",
                   "width": 18.86,
-                  "height": 18.86
+                  "height": 18.86,
+                  "icon": "search"
                 }
               }
             }
@@ -2966,14 +3037,14 @@
                       "context": "Горизонтальная прокрутка категорий. Лента закреплена под системной строкой при вертикальной прокрутке каталога. Нажатие на категорию ведёт к её разделу.",
                       "clip": true,
                       "width": "fill_container",
-                      "height": 34,
+                      "height": 36,
                       "layout": "vertical",
                       "children": [
                         {
                           "type": "frame",
                           "id": "vMv8s",
                           "name": "Лента категорий",
-                          "height": 34,
+                          "height": 36,
                           "gap": 18,
                           "alignItems": "center",
                           "children": [
@@ -2981,7 +3052,7 @@
                               "type": "frame",
                               "id": "OxdVm",
                               "name": "Категория · Закуски",
-                              "height": 34,
+                              "height": 36,
                               "fill": "$background-muted",
                               "cornerRadius": 17,
                               "padding": [
@@ -3007,7 +3078,7 @@
                               "type": "frame",
                               "id": "i2Uzs",
                               "name": "Категория · Салаты",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -3029,7 +3100,7 @@
                               "type": "frame",
                               "id": "b344dN",
                               "name": "Категория · Горячее",
-                              "height": 20,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -3054,7 +3125,7 @@
                               "type": "frame",
                               "id": "EEiRD",
                               "name": "Категория · Гарниры",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -3076,7 +3147,7 @@
                               "type": "frame",
                               "id": "v1sON",
                               "name": "Категория · Соусы",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -3098,7 +3169,7 @@
                               "type": "frame",
                               "id": "kL9n8",
                               "name": "Категория · Десерты",
-                              "height": 34,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -3120,7 +3191,7 @@
                               "type": "frame",
                               "id": "ZDqLM",
                               "name": "Категория · Бар",
-                              "height": 34,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -3589,7 +3660,7 @@
                       "context": "Если данных нет, блок и его отступы скрываются целиком.",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 10,
+                      "gap": 9,
                       "children": [
                         {
                           "type": "text",
@@ -3686,7 +3757,7 @@
                           "id": "zxhMN",
                           "name": "Ингредиенты · второй ряд",
                           "width": "fill_container",
-                          "gap": 10,
+                          "gap": 9,
                           "children": [
                             {
                               "id": "PuPKz",
@@ -3745,7 +3816,7 @@
                       "context": "Если данных нет, блок и его отступы скрываются целиком.",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 10,
+                      "gap": 9,
                       "children": [
                         {
                           "type": "text",
@@ -3804,7 +3875,7 @@
                       "context": "Если данных нет, блок и его отступы скрываются целиком.",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 10,
+                      "gap": 9,
                       "children": [
                         {
                           "type": "text",
@@ -3821,7 +3892,7 @@
                           "type": "frame",
                           "id": "DcgHY",
                           "name": "Метки основных продуктов",
-                          "gap": 8,
+                          "gap": 9,
                           "children": [
                             {
                               "id": "R7u6g",
@@ -3857,7 +3928,7 @@
                       "context": "Если данных нет, блок и его отступы скрываются целиком.",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 10,
+                      "gap": 9,
                       "children": [
                         {
                           "type": "text",
@@ -3892,7 +3963,7 @@
                       "context": "Если данных нет, блок и его отступы скрываются целиком.",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 10,
+                      "gap": 9,
                       "children": [
                         {
                           "type": "text",
@@ -3927,7 +3998,7 @@
                       "context": "Если данных нет, блок и его отступы скрываются целиком.",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 10,
+                      "gap": 9,
                       "children": [
                         {
                           "type": "text",
@@ -3962,7 +4033,7 @@
                       "context": "Если данных нет, блок и его отступы скрываются целиком.",
                       "width": "fill_container",
                       "layout": "vertical",
-                      "gap": 10,
+                      "gap": 9,
                       "children": [
                         {
                           "type": "text",
@@ -4005,13 +4076,13 @@
                           "ref": "BrCPr",
                           "name": "Кнопка · Понятно",
                           "width": "fill_container",
-                          "height": 44,
+                          "height": 45,
                           "variant": {
                             "type": "text",
                             "size": "44"
                           },
                           "x": 0,
-                          "y": 16,
+                          "y": 25,
                           "descendants": {
                             "o6F3Y": {
                               "content": "Понятно",
@@ -4031,9 +4102,9 @@
               "ref": "kuCzO",
               "name": "Плавающие действия · каталог",
               "layoutPosition": "absolute",
-              "x": 250,
-              "y": 1362,
-              "width": 122,
+              "x": 244,
+              "y": 1356,
+              "width": 128,
               "enabled": false,
               "descendants": {
                 "gC8Hj": {
@@ -4109,14 +4180,14 @@
                       "context": "Горизонтальная прокрутка категорий. Лента закреплена под системной строкой при вертикальной прокрутке каталога. Нажатие на категорию ведёт к её разделу.",
                       "clip": true,
                       "width": "fill_container",
-                      "height": 34,
+                      "height": 36,
                       "layout": "vertical",
                       "children": [
                         {
                           "type": "frame",
                           "id": "UGjsY",
                           "name": "Лента категорий",
-                          "height": 34,
+                          "height": 36,
                           "gap": 18,
                           "alignItems": "center",
                           "children": [
@@ -4124,7 +4195,7 @@
                               "type": "frame",
                               "id": "DGFNc",
                               "name": "Категория · Закуски",
-                              "height": 34,
+                              "height": 36,
                               "fill": "$background-muted",
                               "cornerRadius": 17,
                               "padding": [
@@ -4150,7 +4221,7 @@
                               "type": "frame",
                               "id": "nNVaT",
                               "name": "Категория · Салаты",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -4172,7 +4243,7 @@
                               "type": "frame",
                               "id": "mAQ5l",
                               "name": "Категория · Горячее",
-                              "height": 20,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -4197,7 +4268,7 @@
                               "type": "frame",
                               "id": "hhKJ0",
                               "name": "Категория · Гарниры",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -4219,7 +4290,7 @@
                               "type": "frame",
                               "id": "JMhT2",
                               "name": "Категория · Соусы",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -4241,7 +4312,7 @@
                               "type": "frame",
                               "id": "DV9PL",
                               "name": "Категория · Десерты",
-                              "height": 34,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -4263,7 +4334,7 @@
                               "type": "frame",
                               "id": "zs9DP",
                               "name": "Категория · Бар",
-                              "height": 34,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -4749,7 +4820,7 @@
                               "context": "Если данных нет, блок и его отступы скрываются целиком.",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 10,
+                              "gap": 9,
                               "children": [
                                 {
                                   "type": "text",
@@ -4846,7 +4917,7 @@
                                   "id": "a3Sm8L",
                                   "name": "Ингредиенты · второй ряд",
                                   "width": "fill_container",
-                                  "gap": 10,
+                                  "gap": 9,
                                   "children": [
                                     {
                                       "id": "fOygm",
@@ -4905,7 +4976,7 @@
                               "context": "Если данных нет, блок и его отступы скрываются целиком.",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 10,
+                              "gap": 9,
                               "children": [
                                 {
                                   "type": "text",
@@ -4964,7 +5035,7 @@
                               "context": "Если данных нет, блок и его отступы скрываются целиком.",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 10,
+                              "gap": 9,
                               "children": [
                                 {
                                   "type": "text",
@@ -4981,7 +5052,7 @@
                                   "type": "frame",
                                   "id": "Y30J9t",
                                   "name": "Метки основных продуктов",
-                                  "gap": 8,
+                                  "gap": 9,
                                   "children": [
                                     {
                                       "id": "M066nj",
@@ -5017,7 +5088,7 @@
                               "context": "Если данных нет, блок и его отступы скрываются целиком.",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 10,
+                              "gap": 9,
                               "children": [
                                 {
                                   "type": "text",
@@ -5052,7 +5123,7 @@
                               "context": "Если данных нет, блок и его отступы скрываются целиком.",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 10,
+                              "gap": 9,
                               "children": [
                                 {
                                   "type": "text",
@@ -5087,7 +5158,7 @@
                               "context": "Если данных нет, блок и его отступы скрываются целиком.",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 10,
+                              "gap": 9,
                               "children": [
                                 {
                                   "type": "text",
@@ -5122,7 +5193,7 @@
                               "context": "Если данных нет, блок и его отступы скрываются целиком.",
                               "width": "fill_container",
                               "layout": "vertical",
-                              "gap": 10,
+                              "gap": 9,
                               "children": [
                                 {
                                   "type": "text",
@@ -5170,7 +5241,7 @@
                                   "ref": "BrCPr",
                                   "name": "Кнопка · Понятно",
                                   "width": "fill_container",
-                                  "height": 44,
+                                  "height": 45,
                                   "x": 0,
                                   "y": 10,
                                   "variant": {
@@ -5200,9 +5271,9 @@
               "ref": "kuCzO",
               "name": "Плавающие действия · каталог",
               "layoutPosition": "absolute",
-              "x": 250,
-              "y": 813,
-              "width": 122,
+              "x": 244,
+              "y": 807,
+              "width": 128,
               "enabled": false,
               "descendants": {
                 "gC8Hj": {
@@ -5278,14 +5349,14 @@
                       "context": "Горизонтальная прокрутка категорий. Лента закреплена под системной строкой при вертикальной прокрутке каталога. Нажатие на категорию ведёт к её разделу.",
                       "clip": true,
                       "width": "fill_container",
-                      "height": 34,
+                      "height": 36,
                       "layout": "vertical",
                       "children": [
                         {
                           "type": "frame",
                           "id": "Tfl3y",
                           "name": "Лента категорий",
-                          "height": 34,
+                          "height": 36,
                           "gap": 18,
                           "alignItems": "center",
                           "children": [
@@ -5293,7 +5364,7 @@
                               "type": "frame",
                               "id": "VCnIU",
                               "name": "Категория · Закуски",
-                              "height": 34,
+                              "height": 36,
                               "fill": "$background-muted",
                               "cornerRadius": 17,
                               "padding": [
@@ -5319,7 +5390,7 @@
                               "type": "frame",
                               "id": "gDp10",
                               "name": "Категория · Салаты",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -5341,7 +5412,7 @@
                               "type": "frame",
                               "id": "dCP9C",
                               "name": "Категория · Горячее",
-                              "height": 20,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -5366,7 +5437,7 @@
                               "type": "frame",
                               "id": "ZWzHM",
                               "name": "Категория · Гарниры",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -5388,7 +5459,7 @@
                               "type": "frame",
                               "id": "k9ZP3M",
                               "name": "Категория · Соусы",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -5410,7 +5481,7 @@
                               "type": "frame",
                               "id": "p46ur",
                               "name": "Категория · Десерты",
-                              "height": 34,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -5432,7 +5503,7 @@
                               "type": "frame",
                               "id": "sCk5M",
                               "name": "Категория · Бар",
-                              "height": 34,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -6094,7 +6165,7 @@
                           "type": "frame",
                           "id": "L2QiMR",
                           "name": "Метки основных продуктов",
-                          "gap": 8,
+                          "gap": 9,
                           "children": [
                             {
                               "id": "f9LjX",
@@ -6290,9 +6361,9 @@
                           "ref": "BrCPr",
                           "name": "Кнопка · Понятно",
                           "width": "fill_container",
-                          "height": 44,
+                          "height": 45,
                           "x": 0,
-                          "y": 136,
+                          "y": 135,
                           "variant": {
                             "type": "text",
                             "size": "44"
@@ -6316,9 +6387,9 @@
               "ref": "kuCzO",
               "name": "Плавающие действия · каталог",
               "layoutPosition": "absolute",
-              "x": 250,
-              "y": 813,
-              "width": 122,
+              "x": 244,
+              "y": 807,
+              "width": 128,
               "enabled": false,
               "descendants": {
                 "gC8Hj": {
@@ -6394,14 +6465,14 @@
                       "context": "Горизонтальная прокрутка категорий. Лента закреплена под системной строкой при вертикальной прокрутке каталога. Нажатие на категорию ведёт к её разделу.",
                       "clip": true,
                       "width": "fill_container",
-                      "height": 34,
+                      "height": 36,
                       "layout": "vertical",
                       "children": [
                         {
                           "type": "frame",
                           "id": "K6l7N",
                           "name": "Лента категорий",
-                          "height": 34,
+                          "height": 36,
                           "gap": 18,
                           "alignItems": "center",
                           "children": [
@@ -6409,7 +6480,7 @@
                               "type": "frame",
                               "id": "y2xLGP",
                               "name": "Категория · Закуски",
-                              "height": 34,
+                              "height": 36,
                               "fill": "$background-muted",
                               "cornerRadius": 17,
                               "padding": [
@@ -6435,7 +6506,7 @@
                               "type": "frame",
                               "id": "dmINm",
                               "name": "Категория · Салаты",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -6457,7 +6528,7 @@
                               "type": "frame",
                               "id": "cELVB",
                               "name": "Категория · Горячее",
-                              "height": 20,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -6482,7 +6553,7 @@
                               "type": "frame",
                               "id": "fNJfH",
                               "name": "Категория · Гарниры",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -6504,7 +6575,7 @@
                               "type": "frame",
                               "id": "rFMZv",
                               "name": "Категория · Соусы",
-                              "height": 15,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -6526,7 +6597,7 @@
                               "type": "frame",
                               "id": "NSBQU",
                               "name": "Категория · Десерты",
-                              "height": 34,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -6548,7 +6619,7 @@
                               "type": "frame",
                               "id": "H08gz",
                               "name": "Категория · Бар",
-                              "height": 34,
+                              "height": 36,
                               "fill": "#00000000",
                               "cornerRadius": 17,
                               "justifyContent": "center",
@@ -7261,7 +7332,7 @@
                           "type": "frame",
                           "id": "U8oPIh",
                           "name": "Метки основных продуктов",
-                          "gap": 8,
+                          "gap": 9,
                           "children": [
                             {
                               "id": "PwIS3",
@@ -7660,9 +7731,9 @@
               "ref": "kuCzO",
               "name": "Плавающие действия · каталог",
               "layoutPosition": "absolute",
-              "x": 250,
-              "y": 813,
-              "width": 122,
+              "x": 244,
+              "y": 807,
+              "width": 128,
               "enabled": false,
               "descendants": {
                 "gC8Hj": {
@@ -7721,6 +7792,7 @@
           "name": "Mobile Home / Max Width",
           "clip": true,
           "width": 440,
+          "height": 897,
           "fill": "$background-muted",
           "layout": "vertical",
           "children": [
@@ -7736,6 +7808,7 @@
               "id": "saKXX",
               "name": "Разделы меню",
               "width": "fill_container",
+              "height": "fill_container",
               "fill": "$background-white",
               "cornerRadius": [
                 32,
@@ -8159,10 +8232,10 @@
               "id": "Z2kPhP",
               "type": "ref",
               "ref": "kuCzO",
-              "x": 300,
+              "x": 294,
               "name": "Плавающие действия · каталог",
-              "width": 122,
-              "y": 813,
+              "width": 128,
+              "y": 807,
               "layoutPosition": "absolute",
               "descendants": {
                 "gC8Hj": {
@@ -8198,6 +8271,7 @@
               "name": "Контейнер каталога · максимум 440",
               "clip": true,
               "width": 440,
+              "height": 897,
               "fill": "$background-muted",
               "layout": "vertical",
               "children": [
@@ -8213,6 +8287,7 @@
                   "id": "RugBp",
                   "name": "Разделы меню",
                   "width": "fill_container",
+                  "height": "fill_container",
                   "fill": "$background-white",
                   "cornerRadius": [
                     32,
@@ -8637,9 +8712,9 @@
                   "type": "ref",
                   "ref": "kuCzO",
                   "name": "Плавающие действия · каталог",
-                  "width": 122,
-                  "x": 300,
-                  "y": 813,
+                  "width": 128,
+                  "x": 294,
+                  "y": 807,
                   "layoutPosition": "absolute",
                   "descendants": {
                     "gC8Hj": {
@@ -8656,6 +8731,359 @@
                   }
                 }
               ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "W4R6D",
+          "x": 2859,
+          "y": -655,
+          "name": "Mobile Home / Catalog List Scroll",
+          "clip": true,
+          "width": 390,
+          "height": 897,
+          "fill": "$background-muted",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "v7pBs",
+              "type": "ref",
+              "ref": "BseIT",
+              "name": "Заголовок · каталог",
+              "width": "fill_container",
+              "height": 9
+            },
+            {
+              "type": "frame",
+              "id": "RTXO6",
+              "name": "Разделы меню",
+              "width": 390,
+              "height": "fill_container",
+              "fill": "$background-white",
+              "cornerRadius": [
+                32,
+                32,
+                0,
+                0
+              ],
+              "layout": "vertical",
+              "gap": 18,
+              "padding": [
+                18,
+                18,
+                70,
+                18
+              ],
+              "children": [
+                {
+                  "id": "J1ZuL1",
+                  "type": "ref",
+                  "ref": "CUbfN",
+                  "name": "Категории · горизонтальная область прокрутки",
+                  "width": "fill_container",
+                  "descendants": {
+                    "dDM9a": {
+                      "enabled": true
+                    },
+                    "J8i1C": {
+                      "fontFamily": "$base-family"
+                    },
+                    "E5ey9m": {
+                      "fontFamily": "$base-family"
+                    },
+                    "OPCj0": {
+                      "fontFamily": "$base-family"
+                    },
+                    "jQFDz": {
+                      "fontFamily": "$base-family"
+                    },
+                    "x5AET": {
+                      "fontFamily": "$base-family"
+                    },
+                    "pPzRj": {
+                      "fontFamily": "$base-family"
+                    },
+                    "FUPeH": {
+                      "fontFamily": "$base-family"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "a7npYH",
+                  "name": "Список разделов каталога",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 27,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "AYrHV",
+                      "name": "Раздел · Закуски",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EUWMb",
+                          "name": "Заголовок · Закуски",
+                          "fill": "$text-dark",
+                          "content": "Закуски",
+                          "lineHeight": 1.14,
+                          "fontFamily": "$base-family",
+                          "fontSize": 27,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.8
+                        },
+                        {
+                          "type": "frame",
+                          "id": "h5HL3",
+                          "name": "Сетка · Закуски",
+                          "width": "fill_container",
+                          "height": 167,
+                          "gap": 9,
+                          "children": [
+                            {
+                              "id": "ZKDdV",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            },
+                            {
+                              "id": "Q6FcK",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "content": "Маринованные черри ",
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            },
+                            {
+                              "id": "Gx2hd",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "evFNf",
+                      "name": "Раздел · Соусы",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "QMUkh",
+                          "name": "Заголовок · Соусы",
+                          "fill": "$text-dark",
+                          "content": "Соусы",
+                          "lineHeight": 1.14,
+                          "fontFamily": "$base-family",
+                          "fontSize": 27,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.8
+                        },
+                        {
+                          "type": "frame",
+                          "id": "NXpb2",
+                          "name": "Сетка · Соусы",
+                          "width": "fill_container",
+                          "height": 167,
+                          "gap": 9,
+                          "children": [
+                            {
+                              "id": "l8t9Fc",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            },
+                            {
+                              "id": "eeUr3",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            },
+                            {
+                              "id": "h4RmxD",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R9RyWJ",
+                      "name": "Раздел · Десерты",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "N7hDI",
+                          "name": "Заголовок · Десерты",
+                          "fill": "$text-dark",
+                          "content": "Десерты",
+                          "lineHeight": 1.14,
+                          "fontFamily": "$base-family",
+                          "fontSize": 27,
+                          "fontWeight": "700",
+                          "letterSpacing": -0.8
+                        },
+                        {
+                          "type": "frame",
+                          "id": "PT2QR",
+                          "name": "Сетка · Десерты",
+                          "width": "fill_container",
+                          "height": 167,
+                          "gap": 9,
+                          "children": [
+                            {
+                              "id": "OEUpZ",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            },
+                            {
+                              "id": "vIaya",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            },
+                            {
+                              "id": "A74Nc",
+                              "type": "ref",
+                              "ref": "U2adJQ",
+                              "descendants": {
+                                "bjf2W": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R9MNnN": {
+                                  "fontFamily": "$base-family"
+                                },
+                                "R0Eugu": {
+                                  "fontFamily": "$base-family"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M9iFqm",
+              "type": "ref",
+              "ref": "kuCzO",
+              "name": "Плавающие действия · каталог",
+              "width": 128,
+              "x": 244,
+              "y": 807,
+              "layoutPosition": "absolute",
+              "descendants": {
+                "gC8Hj": {
+                  "enabled": false
+                },
+                "r5Ovs4": {
+                  "name": "Поиск · основное действие"
+                },
+                "r5Ovs4/TbODi": {
+                  "width": 18.86,
+                  "height": 18.86,
+                  "icon": "search"
+                }
+              }
             }
           ]
         }
