@@ -13,9 +13,21 @@ export const demoCategories: CatalogCategory[] = [
 		{ id: 6, name: 'Сливочный соус', price: 17000, portion: '50 г', imageUrl: '/catalog/demo-dish.png' },
 		{ id: 7, name: 'Чесночный соус', price: 18000, portion: '50 г', imageUrl: '/catalog/demo-dish.png' },
 	] },
+	{ id: 4, name: 'Салаты', dishes: [
+		{ id: 11, name: 'Тестовый салат с зеленью', price: 39000, portion: '180 г', imageUrl: '/catalog/demo-dish.png' },
+	] },
+	{ id: 5, name: 'Горячее', dishes: [
+		{ id: 12, name: 'Тестовое горячее блюдо', price: 65000, portion: '250 г', imageUrl: '/catalog/demo-dish.png' },
+	] },
+	{ id: 6, name: 'Гарниры', dishes: [
+		{ id: 13, name: 'Тестовый гарнир', price: 22000, portion: '150 г', imageUrl: '/catalog/demo-dish.png' },
+	] },
 	{ id: 3, name: 'Десерты', dishes: [
 		{ id: 8, name: 'Десерт с ягодами', price: 45000, portion: '160 г', imageUrl: '/catalog/demo-dish.png' },
 		{ id: 9, name: 'Кремовый десерт', price: 42000, imageUrl: '/catalog/demo-dish.png' },
 		{ id: 10, name: 'Десерт дня', price: 40000, portion: '140 г', imageUrl: '/catalog/demo-dish.png' },
+	] },
+	{ id: 7, name: 'Бар', dishes: [
+		{ id: 14, name: 'Тестовый напиток', price: 19000, portion: '200 мл', imageUrl: '/catalog/demo-dish.png' },
 	] },
 ]

@@ -83,9 +83,11 @@ test('catalog card opens the modal with its dish', () => {
 	const store = selector => selector ? selector(useDishModalStore.getState()) : useDishModalStore.getState()
 	const { toCatalogView } = load('src/modules/catalog/catalogAdapter.ts')
 	const { ProductCard, CatalogScreen } = load('src/modules/catalog/components/catalogScreen.tsx', {
-		react: { useState: value => [value, () => {}] },
+		react: { useState: value => [value, () => {}], useRef: current => ({ current }) },
 		'@/components/ui/button': { Button: () => null },
 		'@/components/ui/chip': { Chip: () => null },
+		'@/components/ui/app-toast': { showUnavailableToast: () => {} },
+		'./catalogNavigation': { CatalogNavigation: () => null },
 	})
 	const CatalogBridge = load('src/modules/catalog/components/catalogBridge.tsx', {
 		'../catalogAdapter': { toCatalogView },

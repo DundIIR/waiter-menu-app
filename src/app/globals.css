@@ -33,6 +33,7 @@
 	/* Shared colors are supplied on html from src/lib/theme.ts, including Safari theme-color. */
 	--shadow-soft: #201a121a;
 	--shadow-strong: #201a1224;
+	--shadow-toast: 0 6px 24px color-mix(in srgb, var(--foreground) 20%, transparent);
 	--scrollbar-thumb: #dbdadd;
 	--app-min-width: 350px;
 	--app-max-width: 440px;
@@ -73,14 +74,49 @@
 html,
 body {
 	width: 100%;
-	height: 100%;
-	overflow: hidden;
-	overscroll-behavior: none;
-	background: var(--background);
+	min-height: 100%;
+	overflow-x: clip;
+	overscroll-behavior-y: none;
+	scrollbar-width: none;
+	background-color: var(--background);
+}
+
+/* Preserve the full supported app width on desktops with non-overlay scrollbars. */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+	display: none;
 }
 
 body {
+	position: relative;
+	isolation: isolate;
 	min-width: 0;
+	background-color: var(--card);
+}
+
+@supports (-webkit-touch-callout: none) {
+	@media (any-pointer: coarse) {
+		html,
+		body {
+			touch-action: pan-x pan-y;
+		}
+
+		/* Keep editable fields legible enough for Safari to focus them at the current scale. */
+		input:not([type]),
+		input:is([type='text'], [type='search'], [type='email'], [type='password'], [type='tel'], [type='url'], [type='number']),
+		textarea,
+		select {
+			font-size: max(16px, 1em);
+		}
+	}
+}
+
+.app-backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-color: var(--background);
+	pointer-events: none;
 }
 
 .app-shell {
@@ -88,38 +124,31 @@ body {
 	--app-outer-gutter: max(0px, calc((100vw - var(--app-max-width)) / 2));
 	--app-safe-left: max(0px, calc(env(safe-area-inset-left, 0px) - var(--app-outer-gutter)));
 	--app-safe-right: max(0px, calc(env(safe-area-inset-right, 0px) - var(--app-outer-gutter)));
+	--catalog-sticky-top: calc(env(safe-area-inset-top, 0px) + 9px);
 	position: relative;
 	display: flex;
 	flex-direction: column;
 	width: 100%;
 	min-width: var(--app-min-width);
 	max-width: var(--app-max-width);
-	height: 100vh;
-	height: 100svh;
-	height: 100dvh;
+	min-height: 100vh;
+	min-height: 100svh;
+	min-height: 100dvh;
 	margin-inline: auto;
-	padding-top: env(safe-area-inset-top, 0px);
-	overflow: hidden;
-	background: var(--background);
 	color: var(--foreground);
 }
 
-.app-scroll {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	min-height: 0;
-	min-width: 0;
-	overflow-x: hidden;
-	overflow-y: auto;
-	overscroll-behavior-y: contain;
-	-webkit-overflow-scrolling: touch;
-	scroll-behavior: smooth;
-	scrollbar-width: none;
+.app-header {
+	position: sticky;
+	top: 0;
+	/* Include the upper safe area in the sticky header padding. */
+	padding-top: calc(var(--catalog-padding) + env(safe-area-inset-top, 0px));
+	z-index: 0;
 }
 
-.app-scroll::-webkit-scrollbar {
-	display: none;
+/* A pinned catalog covers the header controls, including their focus indicators. */
+.app-shell:has(.catalog-navigation[data-compact='true']) > .app-header > * {
+	visibility: hidden;
 }
 
 .app-content-insets {
@@ -128,33 +157,168 @@ body {
 }
 
 .catalog-panel {
+	position: relative;
+	z-index: 1;
 	flex: 1 0 auto;
-	padding-top: var(--catalog-padding);
+	min-width: 0;
+	scroll-margin-top: var(--catalog-sticky-top);
 	padding-bottom: calc(var(--catalog-panel-bottom) + env(safe-area-inset-bottom, 0px));
 	border-radius: var(--catalog-panel-radius) var(--catalog-panel-radius) 0 0;
 	background: var(--card);
 }
 
-/* Preserve the design's 70px panel inset while making the last card clear the 90px overlay. */
-.app-scroll::after {
-	content: '';
-	flex: 0 0 max(0px, calc(var(--catalog-actions-bottom) + var(--catalog-actions-size) - var(--catalog-panel-bottom)));
+/* Native category links need space for the sticky inset and the 36 px rail with two paddings. */
+.catalog-panel section[id^='category-'] {
+	scroll-margin-top: calc(var(--catalog-sticky-top) + 36px + 2 * var(--catalog-padding));
+}
+
+/* Allow even a short final section to reach the categories inside the panel. */
+.catalog-scroll-tail {
+	height: max(var(--catalog-scroll-tail, 0px), calc(var(--catalog-actions-bottom) + var(--catalog-actions-size) - var(--catalog-panel-bottom)));
+}
+
+.catalog-navigation {
+	position: sticky;
+	top: var(--catalog-sticky-top);
+	z-index: 2;
+	border-radius: var(--catalog-panel-radius) var(--catalog-panel-radius) 0 0;
+	background: var(--muted);
+}
+
+.catalog-navigation-surface {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-width: 0;
+	padding-block: var(--catalog-padding);
+	border-radius: inherit;
 	background: var(--card);
 }
 
-.catalog-actions {
+/* Keep the in-app pinned gap and rounded corners clear of scrolling content. */
+.catalog-navigation::before {
+	content: '';
 	position: absolute;
-	right: max(var(--catalog-padding), var(--app-safe-right));
+	inset-inline: 0;
+	bottom: 0;
+	height: calc(100% + var(--catalog-sticky-top));
+	z-index: -1;
+	background: var(--background);
+	opacity: 0;
+}
+
+.catalog-navigation::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: var(--muted);
+}
+
+.catalog-navigation[data-compact='true']::before {
+	opacity: 1;
+}
+
+.catalog-home-slot {
+	flex: 0 0 auto;
+	width: 0;
+	overflow: hidden;
+	opacity: 0;
+	visibility: hidden;
+	transition: width 160ms ease, opacity 160ms ease, margin-right 160ms ease;
+}
+
+.catalog-navigation[data-compact='true'] .catalog-home-slot {
+	width: 36px;
+	margin-right: 18px;
+	opacity: 1;
+	visibility: visible;
+}
+
+.catalog-home-clip {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.catalog-category-rail {
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	gap: 3px;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.catalog-category-rail::-webkit-scrollbar {
+	display: none;
+}
+
+.app-toast-viewport {
+	position: fixed;
+	top: calc(env(safe-area-inset-top, 0px) + 18px);
+	left: calc(var(--app-outer-gutter) + max(var(--catalog-padding), var(--app-safe-left)));
+	right: calc(var(--app-outer-gutter) + max(var(--catalog-padding), var(--app-safe-right)));
+	z-index: 100;
+	pointer-events: none;
+}
+
+.app-toast {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	width: 100%;
+	padding: 12px;
+	border-radius: 110px;
+	background: var(--card);
+	color: var(--foreground);
+	box-shadow: var(--shadow-toast);
+	pointer-events: auto;
+	animation: app-toast-enter 180ms ease-out both;
+}
+
+.app-toast[data-visible='false'] {
+	opacity: 0;
+	pointer-events: none;
+	animation: app-toast-exit 180ms ease-in both;
+}
+
+@keyframes app-toast-enter {
+	from { opacity: 0; transform: translateY(-9px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes app-toast-exit {
+	from { opacity: 1; transform: translateY(0); }
+	to { opacity: 0; transform: translateY(-9px); }
+}
+
+.catalog-actions {
+	position: fixed;
+	left: 50%;
+	width: min(100%, var(--app-max-width));
+	transform: translateX(-50%);
+	padding-right: max(var(--catalog-padding), var(--app-safe-right));
 	bottom: calc(var(--catalog-actions-bottom) + env(safe-area-inset-bottom, 0px));
 	z-index: 10;
 	display: flex;
 	align-items: center;
+	justify-content: flex-end;
 	gap: var(--catalog-gap);
+	pointer-events: none;
+}
+
+.catalog-actions > * {
+	pointer-events: auto;
 }
 
 @media screen and (prefers-reduced-motion: reduce) {
-	.app-scroll {
-		scroll-behavior: auto;
+	.catalog-home-slot {
+		transition: none;
+	}
+	.app-toast {
+		animation: none;
 	}
 }
 
@@ -187,15 +351,11 @@ body {
 }
 
 #nprogress .bar {
-	@apply !bg-primary;
+	@apply !bg-action-accent;
 }
 
 #nprogress .peg {
-	@apply !shadow-md shadow-primary;
-}
-
-#nprogress .spinner-icon {
-	@apply !border-t-primary border-l-primary;
+	@apply !shadow-md shadow-action-accent;
 }
 
 @layer base {
@@ -203,6 +363,6 @@ body {
 		@apply border-border;
 	}
 	body {
-		@apply bg-background text-foreground;
+		@apply text-foreground;
 	}
 }

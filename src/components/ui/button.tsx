@@ -29,6 +29,7 @@ const buttonVariants = cva(
 				icon: 'h-10 w-10',
 				catalog36: 'h-[36px] w-[36px] shrink-0 p-0',
 				catalog45: 'h-[45px] w-[45px] shrink-0 p-0',
+				catalogText45: 'h-[45px] shrink-0 px-[18px] py-0 text-[14px] font-semibold',
 				catalog54: 'h-[54px] w-[54px] shrink-0 p-0',
 			},
 		},

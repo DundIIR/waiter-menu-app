@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, JSX } from 'react'
+import { FC, JSX, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 interface IProps {
@@ -9,7 +9,12 @@ interface IProps {
 	className?: string
 }
 
+const INGREDIENT_PLACEHOLDER = '/catalog/ingredient-placeholder.png'
+
 const DishIngredientCard: FC<IProps> = ({ imageUrl, name, className }): JSX.Element => {
+	const [failedImageSource, setFailedImageSource] = useState<string | null>(null)
+	const source = imageUrl?.trim() || INGREDIENT_PLACEHOLDER
+	const imageSource = failedImageSource === source ? INGREDIENT_PLACEHOLDER : source
 	return (
 		<div
 			className={cn(
@@ -19,13 +24,9 @@ const DishIngredientCard: FC<IProps> = ({ imageUrl, name, className }): JSX.Elem
 			<img
 				width={70}
 				height={70}
-				src={imageUrl || '/catalog/ingredient-placeholder.png'}
+				src={imageSource}
 				alt={name}
-				onError={event => {
-					const image = event.currentTarget
-					image.onerror = null
-					image.src = '/catalog/ingredient-placeholder.png'
-				}}
+				onError={imageSource !== INGREDIENT_PLACEHOLDER ? () => setFailedImageSource(source) : undefined}
 				className="object-contain"
 			/>
 			<span className="text-xs mt-1">{name}</span>

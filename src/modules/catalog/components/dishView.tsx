@@ -13,9 +13,13 @@ interface IProps {
 }
 
 const DESCRIPTION_COLLAPSED_LENGTH = 160
+const DISH_PLACEHOLDER = '/catalog/dish-placeholder.png'
 
 const DishView: FC<IProps> = ({ dish, className }): JSX.Element => {
 	const [descriptionExpanded, setDescriptionExpanded] = useState(false)
+	const [failedImageSource, setFailedImageSource] = useState<string | null>(null)
+	const source = dish.imageUrl?.trim() || DISH_PLACEHOLDER
+	const imageSource = failedImageSource === source ? DISH_PLACEHOLDER : source
 
 	const description = dish.description ?? ''
 	const isLongDescription = description.length > DESCRIPTION_COLLAPSED_LENGTH
@@ -31,7 +35,8 @@ const DishView: FC<IProps> = ({ dish, className }): JSX.Element => {
 					unoptimized
 					width={280}
 					height={280}
-					src={dish.imageUrl}
+					src={imageSource}
+					onError={imageSource !== DISH_PLACEHOLDER ? () => setFailedImageSource(source) : undefined}
 					alt={dish.name}
 					className="w-[280px] h-[280px] object-contain"
 				/>

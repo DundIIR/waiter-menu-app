@@ -41,6 +41,7 @@ export default function Layout({
 	return (
 		<html lang="ru" style={themeColors as CSSProperties}>
 			<body className={`${inter.className} antialiased scrollbar`}>
+				<div className="app-backdrop" aria-hidden="true" />
 				<Providers>{children}</Providers>
 			</body>
 		</html>
