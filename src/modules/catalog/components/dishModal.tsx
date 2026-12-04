@@ -1,39 +1,36 @@
 'use client'
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useDishModalStore } from '@/modules/catalog/store/dishModal'
-import { getDishLocation, prepareDishHistory, subscribeDishLocation } from '../dishNavigation'
 import { DishDetailSheet } from './dishDetailSheet'
 import type { DishWithRelations } from '../types'
 
-/** URL выбирает блюдо; локальный сеанс удерживает данные до завершения выхода. */
+/** BUG-01: на время диагностики Zustand выбирает блюдо, а сеанс удерживает данные до конца выхода. */
 export default function DishModal() {
-	const location = useSyncExternalStore(subscribeDishLocation, getDishLocation, () => '')
 	const categories = useDishModalStore(state => state.categories)
+	const isOpen = useDishModalStore(state => state.isOpen)
 	const cachedDish = useDishModalStore(state => state.dish)
 	const closeDish = useDishModalStore(state => state.closeDish)
-	const [session, setSession] = useState<{ key: number; item: string; dish: DishWithRelations | null; category?: string } | null>(null)
+	const [session, setSession] = useState<{ key: number; item: number; dish: DishWithRelations; category?: string } | null>(null)
 	const sequence = useRef(0)
-	const lastSelection = useRef<string | null>(null)
-	const url = location ? new URL(location, 'http://waiter.local') : null
-	const requested = url?.pathname === '/' ? url.searchParams.get('item') : null
+	const lastSelection = useRef<number | null>(null)
+	const requested = isOpen ? cachedDish?.id ?? null : null
 	const requestedRef = useRef(requested)
 	requestedRef.current = requested
 	const ready = categories !== null
 
 	useEffect(() => {
-		if (ready) prepareDishHistory()
-	}, [ready])
-
-	useEffect(() => {
-		const restart = lastSelection.current !== requested
-		lastSelection.current = requested
-		if (!ready || requested === null) return
+		if (!ready || requested === null || !cachedDish) {
+			lastSelection.current = null
+			return
+		}
 		let frame = requestAnimationFrame(() => {
 			frame = requestAnimationFrame(() => {
-				const id = /^[1-9]\d*$/.test(requested) && Number.isSafeInteger(Number(requested)) ? Number(requested) : null
-				const category = categories.find(group => group.dishes.some(dish => dish.id === id))
-				const dish = category?.dishes.find(dish => dish.id === id) || (cachedDish?.id === id ? cachedDish : null)
+				if (requestedRef.current !== requested) return
+				const restart = lastSelection.current !== requested
+				lastSelection.current = requested
+				const category = categories.find(group => group.dishes.some(dish => dish.id === requested))
+				const dish = category?.dishes.find(dish => dish.id === requested) ?? cachedDish
 				const next = {
 					key: ++sequence.current, item: requested, dish, category: dish?.categoryId ? category?.name : undefined,
 				}
