@@ -1,0 +1,71 @@
+'use client'
+
+import { useCallback, useState } from 'react'
+import { X } from 'lucide-react'
+import { BottomSheet } from '@/components/ui/bottom-sheet'
+import { Button } from '@/components/ui/button'
+import type { DishWithRelations } from '../types'
+import DishIngredientCard from './dishIngredientCard'
+import styles from './dishDetailSheet.module.css'
+
+interface DishDetailSheetProps {
+	dish: DishWithRelations | null
+	category?: string
+	open: boolean
+	onDismiss: () => void
+	onExited: () => void
+}
+
+const PLACEHOLDER = '/catalog/dish-placeholder.png'
+
+/** Содержимое текущего контракта; полная композиция разделов относится к 5.3.4.3. */
+export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: DishDetailSheetProps) {
+	const [failed, setFailed] = useState(false)
+	const photoRef = useCallback((photo: HTMLDivElement | null) => {
+		const scrollport = photo?.parentElement
+		if (!photo || !scrollport) return
+		const updateFocusability = () => {
+			const content = photo.nextElementSibling
+			const close = photo.querySelector('button')
+			// Перекрытый крестик исключается и из клавиатурного фокуса.
+			photo.inert = !!content && !!close && content.getBoundingClientRect().top <= close.getBoundingClientRect().bottom
+		}
+		scrollport.addEventListener('scroll', updateFocusability, { passive: true })
+		return () => scrollport.removeEventListener('scroll', updateFocusability)
+	}, [])
+	const image = !failed && dish?.imageUrl?.trim() ? dish.imageUrl : PLACEHOLDER
+	const metadata = dish ? [category, dish.weight ? `${dish.weight} г` : null,
+		`${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(dish.price / 100)} ₽`].filter(Boolean) : []
+	return (
+		<BottomSheet open={open} title={dish?.name || 'Карточка блюда'} onDismiss={onDismiss} onExited={onExited}>
+			{dish && <div ref={photoRef} className={styles.photo}>
+				<img src={image} alt={dish.name} draggable={false} onError={() => setFailed(true)} />
+				<Button type="button" variant="catalogWhite" size="catalog36" className={styles.close} aria-label="Закрыть карточку" onClick={onDismiss}>
+					<X size={18} />
+				</Button>
+			</div>}
+			<div className={styles.content} data-unavailable={!dish}>
+				{dish ? <>
+					<header className={styles.heading}>
+						<h1>{dish.name}</h1>
+						{metadata.length > 0 && <p className={styles.metadata}>{metadata.join(' · ')}</p>}
+					</header>
+					{dish.description?.trim() && <p className={styles.description}>{dish.description}</p>}
+					{dish.ingredients.length > 0 && <section className={styles.section}>
+						<h2>Состав</h2>
+						<div className={styles.ingredients}>{dish.ingredients.map(ingredient =>
+							<DishIngredientCard key={ingredient.id} name={ingredient.name} imageUrl={ingredient.imageUrl} />,
+						)}</div>
+					</section>}
+					{dish.allergens.length > 0 && <section className={styles.section}>
+						<h2>Аллергены</h2>
+						<ul className={styles.allergens}>{dish.allergens.map(allergen => <li key={allergen.id}>{allergen.name}</li>)}</ul>
+					</section>}
+				</> : <p role="status">Блюдо недоступно</p>}
+				<div className={styles.action}>
+					<Button type="button" variant="catalogAccent" size="catalogText45" className="w-full" onClick={onDismiss}>Понятно</Button>
+				</div>
+			</div>
+		</BottomSheet>
+	)
+}

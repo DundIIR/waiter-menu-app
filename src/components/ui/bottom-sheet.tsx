@@ -1,0 +1,227 @@
+'use client'
+
+import * as Dialog from '@radix-ui/react-dialog'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import styles from './bottom-sheet.module.css'
+
+/** Фактическое смещение панели, без учёта скорости жеста. */
+export const SHEET_DISMISS_THRESHOLD_PX = 120
+const TRANSITION_MS = 280
+
+interface BottomSheetProps {
+	/** false запускает выход; вызывающая сторона удерживает компонент до onExited. */
+	open: boolean
+	title: string
+	children: ReactNode
+	onDismiss: () => void
+	onExited: () => void
+}
+
+export function BottomSheet({ open, title, children, onDismiss, onExited }: BottomSheetProps) {
+	const panelRef = useRef<HTMLDivElement>(null)
+	const scrollRef = useRef<HTMLDivElement>(null)
+	const handleRef = useRef<HTMLButtonElement>(null)
+	const returnFocus = useRef(typeof document === 'undefined' ? null : document.activeElement as HTMLElement | null)
+	const suppressHandleClick = useRef(false)
+	const callbacks = useRef({ onDismiss, onExited })
+	callbacks.current = { onDismiss, onExited }
+	const [phase, setPhase] = useState<'entering' | 'opening' | 'open' | 'settling' | 'closing'>('entering')
+	const phaseRef = useRef(phase)
+	phaseRef.current = phase
+	const exitCompleted = useRef(false)
+	const [drag, setDrag] = useState(0)
+	const [dragging, setDragging] = useState(false)
+	const active = useRef(false)
+	active.current = open && phase === 'open'
+
+	useEffect(() => {
+		let frame = 0
+		let timer: ReturnType<typeof setTimeout> | undefined
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		if (open) {
+			exitCompleted.current = false
+			setDrag(0)
+			// Два кадра сохраняют исходное положение до начала CSS-перехода.
+			frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => {
+				setPhase(reduced ? 'open' : 'opening')
+				timer = setTimeout(() => { if (phaseRef.current === 'opening') setPhase('open') }, TRANSITION_MS + 100)
+			}) })
+		} else {
+			setPhase('closing')
+			setDragging(false)
+			// Основное завершение — transitionend; резерв нужен при отмене CSS-перехода.
+			timer = setTimeout(() => {
+				if (!exitCompleted.current) { exitCompleted.current = true; callbacks.current.onExited() }
+			}, reduced ? 0 : TRANSITION_MS + 100)
+		}
+		return () => { cancelAnimationFrame(frame); clearTimeout(timer) }
+	}, [open])
+
+	useEffect(() => {
+		if (phase !== 'settling') return
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		const timer = setTimeout(() => setPhase('open'), reduced ? 0 : TRANSITION_MS + 100)
+		return () => clearTimeout(timer)
+	}, [phase])
+
+	useEffect(() => {
+		const body = document.body
+		const x = window.scrollX
+		const y = window.scrollY
+		const saved = ['position', 'top', 'left', 'width'].map(property => ({
+			property, value: body.style.getPropertyValue(property), priority: body.style.getPropertyPriority(property),
+		}))
+		body.style.position = 'fixed'
+		body.style.top = `${-y}px`
+		body.style.left = `${-x}px`
+		body.style.width = '100%'
+		return () => {
+			for (const { property, value, priority } of saved) {
+				if (value) body.style.setProperty(property, value, priority)
+				else body.style.removeProperty(property)
+			}
+			window.scrollTo({ left: x, top: y, behavior: 'instant' })
+		}
+	}, [])
+
+	useEffect(() => {
+		const scrollport = scrollRef.current
+		const handle = handleRef.current
+		if (!scrollport || !handle) return
+		let gesture: { x: number; y: number; allowed: boolean; owner: 'pending' | 'sheet' | 'scroll'; offset: number; pointer?: number; touch?: number } | null = null
+		const finish = (cancel = false) => {
+			const previous = gesture
+			const panel = panelRef.current
+			const displacement = panel ? Math.max(0, panel.getBoundingClientRect().top - parseFloat(getComputedStyle(panel).top)) : 0
+			gesture = null
+			setDragging(false)
+			if (cancel && previous) suppressHandleClick.current = true
+			if (!cancel && previous?.owner === 'sheet' && displacement >= SHEET_DISMISS_THRESHOLD_PX && active.current) {
+				active.current = false
+				callbacks.current.onDismiss()
+			} else {
+				setDrag(0)
+				if (previous?.owner === 'sheet' && active.current) setPhase('settling')
+			}
+		}
+		const start = (x: number, y: number, fromHandle: boolean, target: EventTarget | null) => {
+			if (!active.current) return false
+			if (fromHandle) suppressHandleClick.current = false
+			if (!fromHandle && target instanceof Element && target.closest('button, a, input, textarea, select')) return false
+			gesture = { x, y, allowed: fromHandle || scrollport.scrollTop <= 0, owner: 'pending', offset: 0 }
+			return true
+		}
+		const move = (x: number, y: number, event: Event) => {
+			if (!gesture || !active.current) { if (gesture) finish(true); return }
+			const dx = x - gesture.x
+			const dy = y - gesture.y
+			if (gesture.owner === 'pending') {
+				// Решение на первом направленном move, пока Safari ещё разрешает preventDefault.
+				if (dx === 0 && dy === 0) return
+				suppressHandleClick.current = true
+				gesture.owner = gesture.allowed && dy > 0 && dy > Math.abs(dx) ? 'sheet' : 'scroll'
+			}
+			if (gesture.owner !== 'sheet') return
+			suppressHandleClick.current = true
+			if (!event.cancelable) { finish(true); return }
+			event.preventDefault()
+			gesture.offset = Math.max(0, Math.min(dy, panelRef.current?.clientHeight ?? dy))
+			setDragging(true)
+			setDrag(gesture.offset)
+		}
+		const touchStart = (event: TouchEvent) => {
+			if (event.touches.length !== 1) { finish(true); return }
+			const touch = event.touches[0]
+			if (start(touch.clientX, touch.clientY, event.currentTarget === handle, event.target) && gesture) gesture.touch = touch.identifier
+		}
+		const touchMove = (event: TouchEvent) => {
+			if (event.touches.length !== 1) { finish(true); return }
+			const touch = Array.from(event.touches).find(item => item.identifier === gesture?.touch)
+			if (touch) move(touch.clientX, touch.clientY, event)
+		}
+		const touchEnd = (event: TouchEvent) => {
+			if (Array.from(event.changedTouches).some(item => item.identifier === gesture?.touch)) finish(event.type === 'touchcancel')
+		}
+		const pointerStart = (event: PointerEvent) => {
+			if (event.pointerType === 'touch' || event.button !== 0) return
+			if (start(event.clientX, event.clientY, event.currentTarget === handle, event.target) && gesture) gesture.pointer = event.pointerId
+		}
+		const pointerMove = (event: PointerEvent) => {
+			if (event.pointerId === gesture?.pointer) move(event.clientX, event.clientY, event)
+		}
+		const pointerEnd = (event: PointerEvent) => {
+			if (event.pointerId === gesture?.pointer) finish(event.type === 'pointercancel')
+		}
+		const interrupt = () => finish(true)
+		const visibility = () => { if (document.hidden) interrupt() }
+		const elements: HTMLElement[] = [scrollport, handle]
+		for (const element of elements) {
+			element.addEventListener('touchstart', touchStart, { passive: true })
+			element.addEventListener('touchmove', touchMove, { passive: false })
+			element.addEventListener('touchend', touchEnd)
+			element.addEventListener('touchcancel', touchEnd)
+			element.addEventListener('pointerdown', pointerStart)
+		}
+		window.addEventListener('pointermove', pointerMove, { passive: false })
+		window.addEventListener('pointerup', pointerEnd)
+		window.addEventListener('pointercancel', pointerEnd)
+		window.addEventListener('blur', interrupt)
+		document.addEventListener('visibilitychange', visibility)
+		return () => {
+			for (const element of elements) {
+				element.removeEventListener('touchstart', touchStart)
+				element.removeEventListener('touchmove', touchMove)
+				element.removeEventListener('touchend', touchEnd)
+				element.removeEventListener('touchcancel', touchEnd)
+				element.removeEventListener('pointerdown', pointerStart)
+			}
+			window.removeEventListener('pointermove', pointerMove)
+			window.removeEventListener('pointerup', pointerEnd)
+			window.removeEventListener('pointercancel', pointerEnd)
+			window.removeEventListener('blur', interrupt)
+			document.removeEventListener('visibilitychange', visibility)
+		}
+	}, [phase])
+
+	const dismiss = () => { if (active.current) { active.current = false; callbacks.current.onDismiss() } }
+	const height = panelRef.current?.clientHeight || 1
+	const style = { '--sheet-drag': `${drag}px`, '--sheet-opacity': phase !== 'entering' && phase !== 'closing' ? Math.max(0, 1 - drag / height) : 0 } as CSSProperties
+	return (
+		<Dialog.Root open onOpenChange={value => { if (!value) dismiss() }}>
+			<Dialog.Portal>
+				<Dialog.Overlay className={styles.overlay} data-dragging={dragging} style={style} />
+				<Dialog.Content
+					ref={panelRef} className={styles.panel} data-phase={phase} data-dragging={dragging} style={style}
+					onTransitionEnd={event => {
+						if (event.target !== event.currentTarget || event.propertyName !== 'transform') return
+						if (phase === 'opening' || phase === 'settling') setPhase('open')
+						if (phase === 'closing' && !exitCompleted.current) { exitCompleted.current = true; callbacks.current.onExited() }
+					}}
+					aria-describedby={undefined}
+					onOpenAutoFocus={event => { event.preventDefault(); handleRef.current?.focus({ preventScroll: true }) }}
+					onCloseAutoFocus={event => {
+						event.preventDefault()
+						const target = returnFocus.current
+						if (target?.isConnected && target !== document.body && target !== document.documentElement && !target.closest('[inert]')) target.focus({ preventScroll: true })
+						else {
+							const catalog = document.querySelector<HTMLElement>('.app-shell')
+							if (catalog) { catalog.setAttribute('tabindex', '-1'); catalog.focus({ preventScroll: true }) }
+						}
+					}}
+					onPointerDownOutside={event => { event.preventDefault(); dismiss() }}
+					onEscapeKeyDown={event => { event.preventDefault(); dismiss() }}>
+					<Dialog.Title className="sr-only">{title}</Dialog.Title>
+					<button ref={handleRef} type="button" className={styles.handle} aria-label="Закрыть карточку" onClick={event => {
+						if (event.detail !== 0 && suppressHandleClick.current) { suppressHandleClick.current = false; return }
+						dismiss()
+					}}>
+						<span aria-hidden="true" />
+					</button>
+					<div ref={scrollRef} className={styles.scrollport} onScroll={event => {
+						panelRef.current?.setAttribute('data-scrolled', String(event.currentTarget.scrollTop > 0))
+					}}>{children}</div>
+				</Dialog.Content>
+			</Dialog.Portal>
+		</Dialog.Root>
+	)
+}
