@@ -35,6 +35,7 @@ export function useCatalogNavigation(categories: CatalogCategory[], panelRef: Re
 		let layoutChanged = true
 		let railChanged = true
 		let previousTail = -1
+		let previousMaskHeight: number | undefined
 		let disposed = false
 		let pending: {
 			/** null обозначает возврат документа в начало. */
@@ -103,7 +104,14 @@ export function useCatalogNavigation(categories: CatalogCategory[], panelRef: Re
 			measureLayout()
 
 			const pinnedTop = catalogPinnedTop(navigation)
-			const nextCompact = panel.getBoundingClientRect().top <= pinnedTop + CATALOG_POSITION_TOLERANCE
+			const panelTop = panel.getBoundingClientRect().top
+			const distance = Math.max(0, panelTop - pinnedTop)
+			const maskHeight = Math.max(0, pinnedTop - distance)
+			if (maskHeight !== previousMaskHeight) {
+				navigation.style.setProperty('--catalog-mask-height', `${maskHeight}px`)
+				previousMaskHeight = maskHeight
+			}
+			const nextCompact = panelTop <= pinnedTop + CATALOG_POSITION_TOLERANCE
 			if (nextCompact !== compactRef.current) {
 				compactRef.current = nextCompact
 				setCompact(nextCompact)
@@ -203,6 +211,7 @@ export function useCatalogNavigation(categories: CatalogCategory[], panelRef: Re
 			clearTimeout(timeout)
 			if (pending) stopScrolling()
 			cancelAnimationFrame(frame)
+			navigation.style.removeProperty('--catalog-mask-height')
 			observer.disconnect()
 			window.removeEventListener('scroll', schedule)
 			window.removeEventListener('resize', resize)

@@ -217,7 +217,7 @@ body:has([data-catalog-loading='true']) {
 	position: absolute;
 	inset-inline: 0;
 	bottom: 0;
-	height: calc(100% + var(--catalog-sticky-top));
+	height: calc(100% + var(--catalog-mask-height, 0px));
 	z-index: -1;
 	background: var(--background);
 	opacity: 1;
