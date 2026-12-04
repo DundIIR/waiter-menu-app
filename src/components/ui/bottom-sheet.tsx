@@ -1,7 +1,7 @@
 'use client'
 
 import * as Dialog from '@radix-ui/react-dialog'
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import styles from './bottom-sheet.module.css'
 
 /** Фактическое смещение панели, без учёта скорости жеста. */
@@ -33,6 +33,12 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 	const [dragging, setDragging] = useState(false)
 	const active = useRef(false)
 	active.current = open && phase === 'open'
+
+	useLayoutEffect(() => {
+		const body = document.body
+		body.setAttribute('data-bottom-sheet-open', '')
+		return () => body.removeAttribute('data-bottom-sheet-open')
+	}, [])
 
 	useEffect(() => {
 		let frame = 0
