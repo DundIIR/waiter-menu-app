@@ -1,7 +1,7 @@
 'use client'
 
 import * as Dialog from '@radix-ui/react-dialog'
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import styles from './bottom-sheet.module.css'
 
 /** Фактическое смещение панели, без учёта скорости жеста. */
@@ -33,12 +33,6 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 	const [dragging, setDragging] = useState(false)
 	const active = useRef(false)
 	active.current = open && phase === 'open'
-
-	useLayoutEffect(() => {
-		const body = document.body
-		body.setAttribute('data-bottom-sheet-open', '')
-		return () => body.removeAttribute('data-bottom-sheet-open')
-	}, [])
 
 	useEffect(() => {
 		let frame = 0
@@ -173,9 +167,9 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 	const height = panelRef.current?.clientHeight || 1
 	const style = { '--sheet-drag': `${drag}px`, '--sheet-opacity': phase !== 'entering' && phase !== 'closing' ? Math.max(0, 1 - drag / height) : 0 } as CSSProperties
 	return (
-		<Dialog.Root open onOpenChange={value => { if (!value) dismiss() }}>
+		<Dialog.Root open modal={false} onOpenChange={value => { if (!value) dismiss() }}>
 			<Dialog.Portal>
-				<Dialog.Overlay className={styles.overlay} data-dragging={dragging} style={style} />
+				<div aria-hidden="true" data-state="open" className={styles.overlay} data-dragging={dragging} style={style} />
 				<Dialog.Content
 					ref={panelRef} className={styles.panel} data-phase={phase} data-dragging={dragging} style={style}
 					onTransitionEnd={event => {

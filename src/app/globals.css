@@ -93,11 +93,6 @@ body {
 	background-color: var(--card);
 }
 
-body[data-bottom-sheet-open] {
-	overflow-x: clip !important;
-	overflow-y: visible !important;
-}
-
 /* SSR fallback locks the document before hydration; no extra scroll root. */
 html:has([data-catalog-loading='true']),
 body:has([data-catalog-loading='true']) {
