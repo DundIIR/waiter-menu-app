@@ -1369,7 +1369,7 @@
               "type": "frame",
               "id": "SJs9C",
               "x": 19,
-              "y": 911,
+              "y": 1026,
               "name": "Waiter · Компоненты · Toast",
               "width": 426,
               "fill": "$background-muted",
@@ -10400,7 +10400,8 @@
                               "lineHeight": 1.4,
                               "textAlign": "center",
                               "fontFamily": "$base-family",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         }
@@ -10526,11 +10527,12 @@
                               "fill": "$text-dark-80",
                               "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "content": "Не получается загрузить меню. Проверь подключение и попробуем ещё раз?",
+                              "content": "Не получилось загрузить меню. Проверь подключение и попробуем ещё раз?",
                               "lineHeight": 1.4,
                               "textAlign": "center",
                               "fontFamily": "$base-family",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -10677,7 +10679,8 @@
                               "lineHeight": 1.4,
                               "textAlign": "center",
                               "fontFamily": "$base-family",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -10824,7 +10827,8 @@
                               "lineHeight": 1.4,
                               "textAlign": "center",
                               "fontFamily": "$base-family",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
@@ -10971,7 +10975,8 @@
                               "lineHeight": 1.4,
                               "textAlign": "center",
                               "fontFamily": "$base-family",
-                              "fontSize": 14
+                              "fontSize": 14,
+                              "fontWeight": "normal"
                             }
                           ]
                         },
