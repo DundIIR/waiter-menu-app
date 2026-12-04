@@ -1,4 +1,4 @@
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import type { Metadata, Viewport } from 'next'
 import type { CSSProperties } from 'react'
 import './globals.css'
@@ -28,9 +28,11 @@ export const viewport: Viewport = {
 	themeColor: themeColors['--background'],
 }
 
-const inter = Inter({
-	variable: '--font-inter',
-	subsets: ['latin', 'cyrillic'],
+const nunito = localFont({
+	src: './fonts/nunito-variable.woff2',
+	weight: '400 800',
+	style: 'normal',
+	display: 'swap',
 })
 
 export default function Layout({
@@ -40,7 +42,7 @@ export default function Layout({
 }>) {
 	return (
 		<html lang="ru" style={themeColors as CSSProperties}>
-			<body className={`${inter.className} antialiased scrollbar`}>
+			<body className={`${nunito.className} antialiased scrollbar`}>
 				<div className="app-backdrop" aria-hidden="true" />
 				<Providers>{children}</Providers>
 			</body>
