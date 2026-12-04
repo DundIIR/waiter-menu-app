@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import type { CatalogCategory, CatalogDish } from '../catalogView'
 import { CatalogNavigation } from './catalogNavigation'
+import { CatalogEmpty } from './catalogEmpty'
 import { showUnavailableToast } from '@/components/ui/app-toast'
 
 export function ProductCard({ dish, onSelect }: { dish: CatalogDish; onSelect?: (id: number) => void }) {
@@ -30,15 +31,16 @@ export function ProductCard({ dish, onSelect }: { dish: CatalogDish; onSelect?: 
 
 export function CatalogScreen({ categories, onSelect }: { categories: CatalogCategory[]; onSelect?: (id: number) => void }) {
 	const panelRef = useRef<HTMLDivElement>(null)
+	if (categories.length === 0) return <CatalogEmpty />
 	return (
 		<div ref={panelRef} className="catalog-panel">
 			{categories.length > 0 && <CatalogNavigation categories={categories} panelRef={panelRef} />}
 			<div className="app-content-insets min-w-0">
 				<div className="flex flex-col gap-[var(--catalog-section-gap)]">
-					{categories.length ? categories.map(category => <section key={category.id} id={`category-${category.id}`} aria-labelledby={`category-title-${category.id}`}>
+					{categories.map(category => <section key={category.id} id={`category-${category.id}`} aria-labelledby={`category-title-${category.id}`}>
 						<h2 id={`category-title-${category.id}`} className="mb-[9px] text-[27px] font-bold leading-[1.14] tracking-[-0.8px]">{category.name}</h2>
 						<div className="grid grid-cols-3 items-stretch gap-[var(--catalog-gap)]">{category.dishes.map(dish => <ProductCard key={dish.id} dish={dish} onSelect={onSelect} />)}</div>
-					</section>) : <p className="py-[81px] text-center text-muted-foreground">Нет подходящих блюд</p>}
+					</section>)}
 				</div>
 			</div>
 			{categories.length > 0 && <div data-catalog-tail className="catalog-scroll-tail" aria-hidden="true" />}
@@ -49,7 +51,7 @@ export function CatalogScreen({ categories, onSelect }: { categories: CatalogCat
 export function CatalogActions() {
 	return (
 		<div className="catalog-actions">
-			<Button type="button" variant="catalog" size="catalog36" aria-label="Фильтры" onClick={showUnavailableToast} className="shadow-[0_3px_10px_var(--shadow-soft)]"><SlidersHorizontal size={15} /></Button>
+			<Button type="button" variant="catalog" size="catalog45" aria-label="Фильтры" onClick={showUnavailableToast} className="shadow-[0_3px_10px_var(--shadow-soft)]"><SlidersHorizontal size={15} /></Button>
 			<Button type="button" variant="catalogAccent" size="catalog54" aria-label="Поиск" onClick={showUnavailableToast} className="shadow-[0_3px_10px_var(--shadow-strong)]"><Search size={19} /></Button>
 		</div>
 	)

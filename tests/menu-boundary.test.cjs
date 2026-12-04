@@ -88,6 +88,7 @@ test('catalog card opens the modal with its dish', () => {
 		'@/components/ui/chip': { Chip: () => null },
 		'@/components/ui/app-toast': { showUnavailableToast: () => {} },
 		'./catalogNavigation': { CatalogNavigation: () => null },
+		'./catalogEmpty': { CatalogEmpty: () => null },
 	})
 	const CatalogBridge = load('src/modules/catalog/components/catalogBridge.tsx', {
 		'../catalogAdapter': { toCatalogView },

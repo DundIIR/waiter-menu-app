@@ -1,0 +1,151 @@
+.panel {
+	--skeleton-line: #2424240e;
+	--skeleton-muted: #ebebe4;
+	padding-top: var(--catalog-padding);
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.placeholder {
+	animation: catalog-pulse 2s ease-in-out infinite;
+	background: var(--skeleton-line);
+}
+
+.rail {
+	display: flex;
+	gap: 15px;
+	height: 36px;
+	overflow: hidden;
+}
+
+.chip {
+	flex: none;
+	height: 36px;
+	border-radius: 50px;
+	background: var(--muted);
+}
+
+.sections {
+	display: flex;
+	flex-direction: column;
+	gap: var(--catalog-section-gap);
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+}
+
+.heading {
+	display: flex;
+	align-items: center;
+	height: 30px;
+}
+
+.headingLine {
+	height: 18px;
+	border-radius: 9px;
+}
+
+.card {
+	position: relative;
+	min-width: 0;
+	width: 100%;
+	height: 167px;
+}
+
+.cardBackground {
+	position: absolute;
+	inset-inline: 0;
+	top: 34px;
+	bottom: 0;
+	border-radius: var(--catalog-radius);
+	background: var(--muted);
+}
+
+.divider {
+	position: absolute;
+	top: 38px;
+	width: 100%;
+	height: 2px;
+	background: var(--card);
+}
+
+.imageArea {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 82px;
+}
+
+.image {
+	width: 81px;
+	max-width: 100%;
+	height: 45px;
+	border-radius: 50px;
+	background: var(--skeleton-muted);
+}
+
+.cardText {
+	position: absolute;
+	top: 74px;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	width: 100%;
+	height: 93px;
+	padding: 9px;
+}
+
+.name {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.line,
+.secondLine,
+.portion {
+	height: 9px;
+	border-radius: 3px;
+}
+
+.secondLine {
+	width: 63px;
+	background: var(--skeleton-muted);
+}
+
+.bottomRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 18px;
+}
+
+.portion {
+	width: 27px;
+}
+
+.hiddenPrice {
+	width: 45px;
+	height: 18px;
+}
+
+@keyframes catalog-pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.placeholder {
+		animation: none;
+	}
+}

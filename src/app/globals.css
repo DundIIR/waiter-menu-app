@@ -6,7 +6,6 @@
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
-	--font-sans: var(--font-inter), sans-serif;
 	--color-ring: var(--ring);
 	--color-input: var(--input);
 	--color-border: var(--border);
@@ -94,6 +93,14 @@ body {
 	background-color: var(--card);
 }
 
+/* SSR fallback locks the document before hydration; no extra scroll root. */
+html:has([data-catalog-loading='true']),
+body:has([data-catalog-loading='true']) {
+	overflow-y: hidden;
+	touch-action: none;
+	overscroll-behavior: none;
+}
+
 @supports (-webkit-touch-callout: none) {
 	@media (any-pointer: coarse) {
 		html,
@@ -175,6 +182,15 @@ body {
 /* Allow even a short final section to reach the categories inside the panel. */
 .catalog-scroll-tail {
 	height: max(var(--catalog-scroll-tail, 0px), calc(var(--catalog-actions-bottom) + var(--catalog-actions-size) - var(--catalog-panel-bottom)));
+}
+
+.catalog-state-panel {
+	display: flex;
+	align-items: center;
+	/* Equal extra clearance preserves the 63 px centering offset on tall screens.
+	   On short screens content grows naturally above the fixed floating actions. */
+	padding-top: 45px;
+	padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
 }
 
 .catalog-navigation {
