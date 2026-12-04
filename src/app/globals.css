@@ -220,7 +220,7 @@ body:has([data-catalog-loading='true']) {
 	height: calc(100% + var(--catalog-sticky-top));
 	z-index: -1;
 	background: var(--background);
-	opacity: 0;
+	opacity: 1;
 }
 
 .catalog-navigation::after {
@@ -230,10 +230,6 @@ body:has([data-catalog-loading='true']) {
 	z-index: -1;
 	border-radius: inherit;
 	background: var(--muted);
-}
-
-.catalog-navigation[data-compact='true']::before {
-	opacity: 0;
 }
 
 .catalog-home-slot {
