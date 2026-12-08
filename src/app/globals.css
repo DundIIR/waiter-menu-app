@@ -174,6 +174,20 @@ body:has([data-catalog-loading='true']) {
 	background: var(--card);
 }
 
+/* Start at the panel edge and cover the pinned gap above scrolling dishes.
+   The negative margin keeps the categories at their original flow position. */
+.catalog-panel:has(> .catalog-navigation)::before {
+	content: '';
+	display: block;
+	position: sticky;
+	top: 0;
+	height: var(--catalog-sticky-top);
+	margin-block-end: calc(0px - var(--catalog-sticky-top));
+	z-index: 1;
+	background: var(--background);
+	pointer-events: none;
+}
+
 /* Native category links need space for the sticky inset and the 36 px rail with two paddings. */
 .catalog-panel section[id^='category-'] {
 	scroll-margin-top: calc(var(--catalog-sticky-top) + 36px + 2 * var(--catalog-padding));
@@ -211,13 +225,13 @@ body:has([data-catalog-loading='true']) {
 	background: var(--card);
 }
 
-/* Keep the in-app pinned gap and rounded corners clear of scrolling content. */
+/* Keep the background behind the rounded navigation corners. */
 .catalog-navigation::before {
 	content: '';
 	position: absolute;
 	inset-inline: 0;
 	bottom: 0;
-	height: calc(100% + var(--catalog-mask-height, 0px));
+	height: 100%;
 	z-index: -1;
 	background: var(--background);
 	opacity: 1;
