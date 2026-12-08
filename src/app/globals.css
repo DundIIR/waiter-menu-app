@@ -94,6 +94,7 @@
 }
 
 .browser-chrome-sample--bottom {
+	display: none;
 	bottom: 0;
 	background-color: var(--browser-chrome-bottom);
 }
@@ -106,6 +107,8 @@
 		:root:has([data-bottom-sheet]) {
 			/* Composite the opaque scrim RGB over the background at alpha 0x88 / 255. */
 			--browser-chrome-top: color-mix(in srgb, rgb(from var(--bottom-sheet-scrim) r g b / 1) 53.333333%, var(--background));
+
+			& .browser-chrome-sample--bottom { display: block; }
 		}
 	}
 }
