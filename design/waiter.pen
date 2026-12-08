@@ -415,6 +415,9 @@
               "x": 19,
               "y": 603,
               "name": "Компоненты",
+              "theme": {
+                "Appearance": "Liquid Glass"
+              },
               "layout": "vertical",
               "gap": 14,
               "children": [
@@ -846,6 +849,9 @@
                   "type": "variants",
                   "id": "BrCPr",
                   "name": "Компонент · кнопка",
+                  "theme": {
+                    "Appearance": "Classic"
+                  },
                   "reusable": {
                     "type": [
                       "icon",
@@ -874,8 +880,46 @@
                       },
                       "width": 45,
                       "height": 45,
-                      "fill": "$background-white",
+                      "fill": [
+                        "$button-surface-white",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
+                        },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
                       "cornerRadius": 22.5,
+                      "effect": {
+                        "type": "background_blur",
+                        "radius": 2,
+                        "enabled": "$glass-enabled"
+                      },
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
@@ -902,8 +946,46 @@
                       },
                       "width": 36,
                       "height": 36,
-                      "fill": "$background-muted",
+                      "fill": [
+                        "$button-surface-muted",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
+                        },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
                       "cornerRadius": 18,
+                      "effect": {
+                        "type": "background_blur",
+                        "radius": 2,
+                        "enabled": "$glass-enabled"
+                      },
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
@@ -929,8 +1011,38 @@
                         "shadow": "off"
                       },
                       "height": 45,
-                      "fill": "$orange",
+                      "fill": [
+                        "$button-surface-accent",
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
                       "cornerRadius": 22.5,
+                      "effect": {
+                        "type": "background_blur",
+                        "radius": 2,
+                        "enabled": "$glass-enabled"
+                      },
                       "padding": [
                         0,
                         18
@@ -942,7 +1054,7 @@
                           "type": "text",
                           "id": "o6F3Y",
                           "name": "Текст кнопки",
-                          "fill": "$text-dark",
+                          "fill": "$button-content-accent",
                           "content": "Продолжить",
                           "fontFamily": "$base-family",
                           "fontSize": 14,
@@ -960,8 +1072,46 @@
                         "shadow": "off"
                       },
                       "height": 36,
-                      "fill": "$background-muted",
+                      "fill": [
+                        "$button-surface-muted",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
+                        },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
                       "cornerRadius": 18,
+                      "effect": {
+                        "type": "background_blur",
+                        "radius": 2,
+                        "enabled": "$glass-enabled"
+                      },
                       "padding": [
                         0,
                         15
@@ -992,18 +1142,58 @@
                       },
                       "width": 45,
                       "height": 45,
-                      "fill": "$background-white",
-                      "cornerRadius": 22.5,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#201A1224",
-                        "offset": {
-                          "x": 0,
-                          "y": 3
+                      "fill": [
+                        "$button-surface-white",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
                         },
-                        "blur": 10
-                      },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "cornerRadius": 22.5,
+                      "effect": [
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "color": "#201A1224",
+                          "offset": {
+                            "x": 0,
+                            "y": 3
+                          },
+                          "blur": 10
+                        },
+                        {
+                          "type": "background_blur",
+                          "radius": 2,
+                          "enabled": "$glass-enabled"
+                        }
+                      ],
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
@@ -1030,18 +1220,58 @@
                       },
                       "width": 36,
                       "height": 36,
-                      "fill": "$background-muted",
-                      "cornerRadius": 18,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#201a121a",
-                        "offset": {
-                          "x": 0,
-                          "y": 3
+                      "fill": [
+                        "$button-surface-muted",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
                         },
-                        "blur": 10
-                      },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "cornerRadius": 18,
+                      "effect": [
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "color": "#201a121a",
+                          "offset": {
+                            "x": 0,
+                            "y": 3
+                          },
+                          "blur": 10
+                        },
+                        {
+                          "type": "background_blur",
+                          "radius": 2,
+                          "enabled": "$glass-enabled"
+                        }
+                      ],
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
@@ -1067,18 +1297,50 @@
                         "shadow": "on"
                       },
                       "height": 45,
-                      "fill": "$orange",
+                      "fill": [
+                        "$button-surface-accent",
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
                       "cornerRadius": 22.5,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#201a121a",
-                        "offset": {
-                          "x": 0,
-                          "y": 3
+                      "effect": [
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "color": "#201a121a",
+                          "offset": {
+                            "x": 0,
+                            "y": 3
+                          },
+                          "blur": 10
                         },
-                        "blur": 10
-                      },
+                        {
+                          "type": "background_blur",
+                          "radius": 2,
+                          "enabled": "$glass-enabled"
+                        }
+                      ],
                       "padding": [
                         0,
                         18
@@ -1090,7 +1352,7 @@
                           "type": "text",
                           "id": "PHdvl",
                           "name": "Текст кнопки",
-                          "fill": "$text-dark",
+                          "fill": "$button-content-accent",
                           "content": "Продолжить",
                           "fontFamily": "$base-family",
                           "fontSize": 14,
@@ -1108,18 +1370,58 @@
                         "shadow": "on"
                       },
                       "height": 36,
-                      "fill": "$background-muted",
-                      "cornerRadius": 18,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#201A1224",
-                        "offset": {
-                          "x": 0,
-                          "y": 3
+                      "fill": [
+                        "$button-surface-muted",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
                         },
-                        "blur": 10
-                      },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "cornerRadius": 18,
+                      "effect": [
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "color": "#201A1224",
+                          "offset": {
+                            "x": 0,
+                            "y": 3
+                          },
+                          "blur": 10
+                        },
+                        {
+                          "type": "background_blur",
+                          "radius": 2,
+                          "enabled": "$glass-enabled"
+                        }
+                      ],
                       "padding": [
                         0,
                         14
@@ -1150,8 +1452,46 @@
                       },
                       "width": 54,
                       "height": 54,
-                      "fill": "$background-white",
+                      "fill": [
+                        "$button-surface-white",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
+                        },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
                       "cornerRadius": 27,
+                      "effect": {
+                        "type": "background_blur",
+                        "radius": 2,
+                        "enabled": "$glass-enabled"
+                      },
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
@@ -1178,18 +1518,58 @@
                       },
                       "width": 54,
                       "height": 54,
-                      "fill": "$background-white",
-                      "cornerRadius": 27,
-                      "effect": {
-                        "type": "shadow",
-                        "shadowType": "outer",
-                        "color": "#201A1224",
-                        "offset": {
-                          "x": 0,
-                          "y": 3
+                      "fill": [
+                        "$button-surface-white",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
                         },
-                        "blur": 10
-                      },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "cornerRadius": 27,
+                      "effect": [
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "color": "#201A1224",
+                          "offset": {
+                            "x": 0,
+                            "y": 3
+                          },
+                          "blur": 10
+                        },
+                        {
+                          "type": "background_blur",
+                          "radius": 2,
+                          "enabled": "$glass-enabled"
+                        }
+                      ],
                       "justifyContent": "center",
                       "alignItems": "center",
                       "children": [
@@ -8082,6 +8462,9 @@
           "x": 2440,
           "y": -773,
           "name": "Главная - Список блюд - Не авторизован - ГОСТЬ",
+          "theme": {
+            "Appearance": "Classic"
+          },
           "clip": true,
           "width": "fill_container(3202)",
           "height": "fill_container(1199)",
@@ -8778,7 +9161,10 @@
                       "enabled": false
                     },
                     "r5Ovs4": {
-                      "name": "Поиск · основное действие"
+                      "name": "Поиск · основное действие",
+                      "theme": {
+                        "Appearance": "Classic"
+                      }
                     },
                     "r5Ovs4/TbODi": {
                       "width": 18.86,
@@ -9515,6 +9901,664 @@
                 },
                 {
                   "id": "jY4Xz",
+                  "type": "ref",
+                  "ref": "kuCzO",
+                  "name": "Плавающие действия · каталог",
+                  "width": 128,
+                  "x": 244,
+                  "y": 807,
+                  "layoutPosition": "absolute",
+                  "descendants": {
+                    "gC8Hj": {
+                      "enabled": false
+                    },
+                    "r5Ovs4": {
+                      "name": "Поиск · основное действие"
+                    },
+                    "r5Ovs4/TbODi": {
+                      "width": 18.86,
+                      "height": 18.86,
+                      "icon": "search"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "wer71",
+              "name": "Mobile Home / КОНЦЕПЦИЯ ЭКРАНА, ДЛЯ РАЗДЕЛЕНИЯ ОСНОВНОГО И БАРНОГО МЕНЮ",
+              "clip": true,
+              "width": 390,
+              "height": 897,
+              "fill": "$background-muted",
+              "layout": "vertical",
+              "children": [
+                {
+                  "id": "BvN6A",
+                  "type": "ref",
+                  "ref": "BseIT",
+                  "name": "Заголовок · каталог",
+                  "width": "fill_container",
+                  "height": 9
+                },
+                {
+                  "type": "frame",
+                  "id": "uju7L",
+                  "name": "Разделы меню",
+                  "width": 390,
+                  "height": "fill_container",
+                  "fill": "$background-white",
+                  "cornerRadius": [
+                    32,
+                    32,
+                    0,
+                    0
+                  ],
+                  "layout": "vertical",
+                  "gap": 18,
+                  "padding": [
+                    18,
+                    18,
+                    70,
+                    18
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "U00hU",
+                      "name": "Категории · горизонтальная область прокрутки",
+                      "context": "Горизонтальная прокрутка категорий. Лента закреплена под системной строкой при вертикальной прокрутке каталога. Нажатие на категорию ведёт к её разделу.",
+                      "clip": true,
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "X2Gg2d",
+                          "name": "Frame 6",
+                          "width": "fill_container",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "id": "zfsF5",
+                              "type": "ref",
+                              "ref": "kq6bK",
+                              "enabled": true,
+                              "width": "fit_content(36)",
+                              "height": "fit_content(36)",
+                              "x": 0,
+                              "y": 0,
+                              "flipX": false,
+                              "flipY": false
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ENmZM",
+                              "name": "Лента категорий",
+                              "width": "fill_container",
+                              "height": 36,
+                              "gap": 3,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "OkpoB",
+                                  "name": "Категория · Закуски",
+                                  "width": "fill_container",
+                                  "height": 36,
+                                  "fill": "$background-muted",
+                                  "cornerRadius": 9,
+                                  "stroke": {
+                                    "type": "color",
+                                    "color": "$orange",
+                                    "enabled": false
+                                  },
+                                  "strokeWidth": 2,
+                                  "strokeAlignment": "inner",
+                                  "padding": [
+                                    0,
+                                    12
+                                  ],
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "leQsJ",
+                                      "name": "Название категории",
+                                      "fill": "$text-dark",
+                                      "content": "Основное меню",
+                                      "fontFamily": "$base-family",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "bSC6V",
+                                  "name": "Категория · Салаты",
+                                  "width": "fill_container",
+                                  "height": 36,
+                                  "fill": "#00000000",
+                                  "cornerRadius": 17,
+                                  "padding": [
+                                    0,
+                                    12
+                                  ],
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "C9Ef7",
+                                      "name": "Название категории",
+                                      "fill": "$text-dark",
+                                      "content": "Барное меню",
+                                      "fontFamily": "$base-family",
+                                      "fontSize": 13,
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "secE4",
+                                  "type": "ref",
+                                  "ref": "BrCPr",
+                                  "name": "Добавить категорию",
+                                  "enabled": false,
+                                  "fill": "$orange",
+                                  "variant": {
+                                    "type": "icon",
+                                    "size": "35",
+                                    "shadow": "off"
+                                  },
+                                  "descendants": {
+                                    "d6IDo": {
+                                      "width": 18,
+                                      "height": 18,
+                                      "icon": "plus"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "AFJDJ",
+                          "name": "Лента категорий",
+                          "height": 36,
+                          "gap": 3,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "G9v0C",
+                              "name": "Категория · Закуски",
+                              "height": 36,
+                              "fill": "$background-muted",
+                              "cornerRadius": 72,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gS9wJ",
+                                  "name": "Название категории",
+                                  "fill": "$text-dark",
+                                  "content": "Закуски",
+                                  "fontFamily": "$base-family",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "P33Jk",
+                              "name": "Категория · Салаты",
+                              "height": 36,
+                              "fill": "#00000000",
+                              "cornerRadius": 17,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Kedeu",
+                                  "name": "Название категории",
+                                  "fill": "$text-dark",
+                                  "content": "Салаты",
+                                  "fontFamily": "$base-family",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "oKB8w",
+                              "name": "Категория · Горячее",
+                              "height": 36,
+                              "fill": "#00000000",
+                              "cornerRadius": 17,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Sp4jC",
+                                  "name": "Название категории",
+                                  "fill": "$text-dark",
+                                  "textGrowth": "fixed-width",
+                                  "width": 53,
+                                  "content": "Горячее",
+                                  "textAlignVertical": "middle",
+                                  "fontFamily": "$base-family",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rLdRY",
+                              "name": "Категория · Гарниры",
+                              "height": 36,
+                              "fill": "#00000000",
+                              "cornerRadius": 17,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "hlutE",
+                                  "name": "Название категории",
+                                  "fill": "$text-dark",
+                                  "content": "Гарниры",
+                                  "fontFamily": "$base-family",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "y4rgyX",
+                              "name": "Категория · Соусы",
+                              "height": 36,
+                              "fill": "#00000000",
+                              "cornerRadius": 17,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ct84F",
+                                  "name": "Название категории",
+                                  "fill": "$text-dark",
+                                  "content": "Соусы",
+                                  "fontFamily": "$base-family",
+                                  "fontSize": 13,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "wxB7x",
+                              "name": "Категория · Десерты",
+                              "height": 36,
+                              "fill": "#00000000",
+                              "cornerRadius": 17,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WzHQ8",
+                                  "name": "Название категории",
+                                  "fill": "$text-dark",
+                                  "content": "Десерты",
+                                  "fontFamily": "$base-family",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "yhqnT",
+                              "name": "Категория · Бар",
+                              "height": 36,
+                              "fill": "#00000000",
+                              "cornerRadius": 17,
+                              "padding": [
+                                0,
+                                12
+                              ],
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "s44FnE",
+                                  "name": "Название категории",
+                                  "fill": "$text-dark",
+                                  "content": "Бар",
+                                  "fontFamily": "$base-family",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "VQxTL",
+                              "type": "ref",
+                              "ref": "BrCPr",
+                              "name": "Добавить категорию",
+                              "enabled": false,
+                              "fill": "$orange",
+                              "variant": {
+                                "type": "icon",
+                                "size": "35",
+                                "shadow": "off"
+                              },
+                              "descendants": {
+                                "d6IDo": {
+                                  "width": 18,
+                                  "height": 18,
+                                  "icon": "plus"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "yT9bg",
+                      "name": "Список разделов каталога",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 27,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "k2ST6i",
+                          "name": "Раздел · Закуски",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "gDsek",
+                              "name": "Заголовок · Закуски",
+                              "fill": "$text-dark",
+                              "content": "Закуски",
+                              "lineHeight": 1.14,
+                              "fontFamily": "$base-family",
+                              "fontSize": 27,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "muFiU",
+                              "name": "Сетка · Закуски",
+                              "width": "fill_container",
+                              "height": 167,
+                              "gap": 9,
+                              "children": [
+                                {
+                                  "id": "COwKq",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "Imjyw",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "content": "Маринованные черри ",
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "ejVvz",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Wk9TL",
+                          "name": "Раздел · Соусы",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "vFwGg",
+                              "name": "Заголовок · Соусы",
+                              "fill": "$text-dark",
+                              "content": "Соусы",
+                              "lineHeight": 1.14,
+                              "fontFamily": "$base-family",
+                              "fontSize": 27,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "w9keit",
+                              "name": "Сетка · Соусы",
+                              "width": "fill_container",
+                              "height": 167,
+                              "gap": 9,
+                              "children": [
+                                {
+                                  "id": "Q0sbL9",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "t2zhL",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "P1mXwP",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SyD4i",
+                          "name": "Раздел · Десерты",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 9,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LPM6y",
+                              "name": "Заголовок · Десерты",
+                              "fill": "$text-dark",
+                              "content": "Десерты",
+                              "lineHeight": 1.14,
+                              "fontFamily": "$base-family",
+                              "fontSize": 27,
+                              "fontWeight": "700",
+                              "letterSpacing": -0.8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "VVlDE",
+                              "name": "Сетка · Десерты",
+                              "width": "fill_container",
+                              "height": 167,
+                              "gap": 9,
+                              "children": [
+                                {
+                                  "id": "EWz0S",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "j41l6S",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "Gv928",
+                                  "type": "ref",
+                                  "ref": "U2adJQ",
+                                  "descendants": {
+                                    "bjf2W": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R9MNnN": {
+                                      "fontFamily": "$base-family"
+                                    },
+                                    "R0Eugu": {
+                                      "fontFamily": "$base-family"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "H9NCFc",
                   "type": "ref",
                   "ref": "kuCzO",
                   "name": "Плавающие действия · каталог",
@@ -11027,6 +12071,3035 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "VPS2X",
+          "x": -167,
+          "y": -1846,
+          "name": "UI Kit / Liquid Glass Experiment",
+          "clip": true,
+          "width": 870,
+          "height": 2145,
+          "fill": "#F4F5F7",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": 36,
+          "children": [
+            {
+              "type": "text",
+              "id": "uUGvX",
+              "name": "Экспериментальный заголовок",
+              "fill": "#242424",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Liquid Glass / 45",
+              "fontFamily": "Nunito",
+              "fontSize": 28,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "v7r8M",
+              "name": "Источник эксперимента",
+              "fill": "#555D68",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "GlassButton · @zakisheriff/liquid-glass\nНативная интерпретация Pen.dev — не утверждённый компонент Waiter.",
+              "fontFamily": "Nunito",
+              "fontSize": 14,
+              "fontWeight": "500"
+            },
+            {
+              "type": "variants",
+              "id": "KWPSJ",
+              "name": "Experiment / GlassButton 45",
+              "reusable": {
+                "state": [
+                  "Default",
+                  "Pressed"
+                ]
+              },
+              "width": "fill_container",
+              "fill": "#E3E6EB",
+              "cornerRadius": 18,
+              "gap": 18,
+              "padding": 18,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ve5cx",
+                  "name": "GlassButton / Default",
+                  "reusable": {
+                    "state": "Default"
+                  },
+                  "width": 45,
+                  "height": 45,
+                  "fill": "#FFFFFF08",
+                  "cornerRadius": 22.5,
+                  "effect": [
+                    {
+                      "type": "background_blur",
+                      "radius": 2
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "color": "#17233026",
+                      "offset": {
+                        "x": 0,
+                        "y": 3
+                      },
+                      "blur": 9
+                    }
+                  ],
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "jfoym",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Glass lens · background refraction",
+                      "fill": {
+                        "type": "shader",
+                        "enabled": true,
+                        "url": "shaders/experiment-liquid-button.glsl",
+                        "uniforms": {
+                          "u_background": "pencil:background",
+                          "u_bend": 0.14,
+                          "u_pressed": 0
+                        }
+                      },
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "z6TQdE",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Specular rim",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 135,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFFFFF30",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFFFFF00",
+                            "position": 0.48
+                          },
+                          {
+                            "color": "#FFFFFF10",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "stroke": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 135,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFFFFFCC",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFFFFF20",
+                            "position": 0.48
+                          },
+                          {
+                            "color": "#FFFFFF80",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "icon",
+                      "id": "ohu4X",
+                      "x": 12,
+                      "y": 12,
+                      "name": "Close",
+                      "width": 21,
+                      "height": 21,
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "#242424"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "W28Rv",
+                  "name": "GlassButton / Pressed",
+                  "reusable": {
+                    "state": "Pressed"
+                  },
+                  "width": 45,
+                  "height": 45,
+                  "fill": "#FFFFFF08",
+                  "cornerRadius": 22.5,
+                  "effect": [
+                    {
+                      "type": "background_blur",
+                      "radius": 2
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "inner",
+                      "color": "#17233026",
+                      "offset": {
+                        "x": 0,
+                        "y": 1
+                      },
+                      "blur": 3
+                    }
+                  ],
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "M0Hwx",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Glass lens · background refraction",
+                      "fill": {
+                        "type": "shader",
+                        "enabled": true,
+                        "url": "shaders/experiment-liquid-button.glsl",
+                        "uniforms": {
+                          "u_background": "pencil:background",
+                          "u_bend": 0.07,
+                          "u_pressed": 1
+                        }
+                      },
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "J16Tz",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Specular rim",
+                      "fill": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 135,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFFFFF55",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFFFFF00",
+                            "position": 0.48
+                          },
+                          {
+                            "color": "#FFFFFF10",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "stroke": {
+                        "type": "gradient",
+                        "gradientType": "linear",
+                        "enabled": true,
+                        "rotation": 135,
+                        "size": {
+                          "height": 1
+                        },
+                        "colors": [
+                          {
+                            "color": "#FFFFFFCC",
+                            "position": 0
+                          },
+                          {
+                            "color": "#FFFFFF20",
+                            "position": 0.48
+                          },
+                          {
+                            "color": "#FFFFFF80",
+                            "position": 1
+                          }
+                        ]
+                      },
+                      "strokeWidth": 1
+                    },
+                    {
+                      "type": "icon",
+                      "id": "QIzBd",
+                      "x": 12,
+                      "y": 13,
+                      "name": "Close",
+                      "width": 21,
+                      "height": 21,
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "#242424"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "kS7jo",
+              "name": "Подпись мастеров",
+              "fill": "#555D68",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Мастера: Default / Pressed · 45 × 45 px · иконка 21 px",
+              "fontFamily": "Nunito",
+              "fontSize": 12,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "WQoqP",
+              "name": "Сравнение фонов · 390 px",
+              "width": "fill_container",
+              "height": 270,
+              "gap": 18,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "yaLPz",
+                  "name": "Однотонный фон / образцы",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 9,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "urQp2",
+                      "name": "Однотонный заголовок",
+                      "fill": "#242424",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "01 / Однотонный фон",
+                      "fontFamily": "Nunito",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "FvSdy",
+                      "name": "Серая поверхность",
+                      "clip": true,
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": "#AAB7BD",
+                      "cornerRadius": 18,
+                      "gap": 54,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "pWitm",
+                          "type": "ref",
+                          "ref": "KWPSJ",
+                          "name": "Фон · Default",
+                          "variant": {
+                            "state": "Default"
+                          },
+                          "width": 45,
+                          "height": 45
+                        },
+                        {
+                          "id": "D06WIi",
+                          "type": "ref",
+                          "ref": "KWPSJ",
+                          "name": "Фон · Pressed",
+                          "variant": {
+                            "state": "Pressed"
+                          },
+                          "width": 45,
+                          "height": 45
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "FB3Ty",
+                      "name": "Фон состояния",
+                      "fill": "#555D68",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Default                         Pressed",
+                      "fontFamily": "Nunito",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TmSRl",
+                  "name": "Фото / образцы",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 9,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Gj3vG",
+                      "name": "Фото заголовок",
+                      "fill": "#242424",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "02 / Поверх фотографии",
+                      "fontFamily": "Nunito",
+                      "fontSize": 15,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "lCUgS",
+                      "name": "Фотография · преломление",
+                      "clip": true,
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 18,
+                      "gap": 54,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "J0mOq",
+                          "type": "ref",
+                          "ref": "KWPSJ",
+                          "name": "Фото · Default",
+                          "variant": {
+                            "state": "Default"
+                          },
+                          "width": 45,
+                          "height": 45
+                        },
+                        {
+                          "id": "b6gyWG",
+                          "type": "ref",
+                          "ref": "KWPSJ",
+                          "name": "Фото · Pressed",
+                          "variant": {
+                            "state": "Pressed"
+                          },
+                          "width": 45,
+                          "height": 45
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "w8xXUM",
+                      "name": "Фото состояния",
+                      "fill": "#555D68",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Default                         Pressed",
+                      "fontFamily": "Nunito",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "iHFHT",
+              "name": "Технические параметры",
+              "fill": "#555D68",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Линза: Shader / pencil:background · Background Blur 2 px\nОбодок: градиентная обводка 1 px · мягкая тень · прозрачный блик",
+              "fontFamily": "Nunito",
+              "fontSize": 13,
+              "fontWeight": "500"
+            },
+            {
+              "type": "text",
+              "id": "IDhTv",
+              "name": "Ограничение интерактивности",
+              "fill": "#555D68",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Нажатие показано статически: более светлая заливка, внутренняя тень и смещение иконки на 1 px. Вариант State можно менять в инспекторе; pointer-down/up и пружинная анимация в нативных слоях не поддерживаются.",
+              "fontFamily": "Nunito",
+              "fontSize": 13,
+              "fontWeight": "500"
+            },
+            {
+              "type": "frame",
+              "id": "I4Y0CG",
+              "name": "Experiment / Tinted Filled showcase",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "EYRRn",
+                  "name": "Tinted Filled heading",
+                  "fill": "$text-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Tinted Filled / 45",
+                  "fontFamily": "$base-family",
+                  "fontSize": 24,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "variants",
+                  "id": "Cm4it",
+                  "name": "Experiment / GlassButton 45 / Tinted Filled",
+                  "reusable": {
+                    "state": [
+                      "Default",
+                      "Pressed"
+                    ]
+                  },
+                  "width": "fill_container",
+                  "fill": "$background-white",
+                  "cornerRadius": 18,
+                  "gap": 18,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "SxiLW",
+                      "name": "Tinted Filled / Default",
+                      "reusable": {
+                        "state": "Default"
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "fill": "#FFFFFF08",
+                      "cornerRadius": 22.5,
+                      "effect": [
+                        {
+                          "type": "background_blur",
+                          "radius": 2
+                        },
+                        {
+                          "type": "shadow",
+                          "shadowType": "outer",
+                          "color": "#17233026",
+                          "offset": {
+                            "x": 0,
+                            "y": 3
+                          },
+                          "blur": 9
+                        }
+                      ],
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "oq3UQ",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Tinted refractive lens",
+                          "fill": {
+                            "type": "shader",
+                            "enabled": true,
+                            "url": "shaders/experiment-liquid-button.glsl",
+                            "uniforms": {
+                              "u_background": "pencil:background",
+                              "u_bend": 0.14,
+                              "u_pressed": 0
+                            }
+                          },
+                          "width": 45,
+                          "height": 45
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "bBpKI",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Accent glass tint · DS orange",
+                          "opacity": 0.26,
+                          "fill": "$orange",
+                          "width": 45,
+                          "height": 45
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "hkPo1",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Glass specular bevel",
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 135,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#FFFFFF30",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FFFFFF00",
+                                "position": 0.5
+                              },
+                              {
+                                "color": "#573C0014",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 45,
+                          "height": 45,
+                          "stroke": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 135,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#FFFFFFBB",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FFFFFF20",
+                                "position": 0.5
+                              },
+                              {
+                                "color": "#FFFFFF70",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "icon",
+                          "id": "sCOJq",
+                          "x": 12,
+                          "y": 12,
+                          "name": "Search",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "search",
+                          "library": "lucide",
+                          "fill": "$orange"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "gyRKb",
+                      "name": "Tinted Filled / Pressed",
+                      "reusable": {
+                        "state": "Pressed"
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "fill": "#FFFFFF08",
+                      "cornerRadius": 22.5,
+                      "effect": [
+                        {
+                          "type": "background_blur",
+                          "radius": 2
+                        },
+                        {
+                          "type": "shadow",
+                          "shadowType": "inner",
+                          "color": "#17233026",
+                          "offset": {
+                            "x": 0,
+                            "y": 1
+                          },
+                          "blur": 3
+                        }
+                      ],
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "iC4TD",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Tinted refractive lens",
+                          "fill": {
+                            "type": "shader",
+                            "enabled": true,
+                            "url": "shaders/experiment-liquid-button.glsl",
+                            "uniforms": {
+                              "u_background": "pencil:background",
+                              "u_bend": 0.07,
+                              "u_pressed": 1
+                            }
+                          },
+                          "width": 45,
+                          "height": 45
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "RiAua",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Accent glass tint · DS orange",
+                          "opacity": 0.3,
+                          "fill": "$orange",
+                          "width": 45,
+                          "height": 45
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "ZqR0o",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Glass specular bevel",
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 135,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#FFFFFF44",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FFFFFF00",
+                                "position": 0.5
+                              },
+                              {
+                                "color": "#573C0014",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 45,
+                          "height": 45,
+                          "stroke": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 135,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#FFFFFFBB",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FFFFFF20",
+                                "position": 0.5
+                              },
+                              {
+                                "color": "#FFFFFF70",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "icon",
+                          "id": "qKjOq",
+                          "x": 12,
+                          "y": 13,
+                          "name": "Search",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "search",
+                          "library": "lucide",
+                          "fill": "$orange"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "SuDzp",
+                  "name": "Tinted Filled master labels",
+                  "fill": "$text-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Мастера: Default / Pressed · 45 × 45 px · поиск 21 px",
+                  "fontFamily": "$base-family",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "B17eh",
+                  "name": "Tinted Filled comparison",
+                  "width": "fill_container",
+                  "height": 210,
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g41gQB",
+                      "name": "Tinted Filled / светлый фон",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "u79tg",
+                          "name": "Tinted Filled light caption",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Акцентная иконка · светлый фон",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "P3EDv",
+                          "name": "Tinted Filled light stage",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$background-white",
+                          "cornerRadius": 18,
+                          "gap": 54,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "D8GleP",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Light / Default",
+                              "variant": {
+                                "state": "Default"
+                              },
+                              "width": 45,
+                              "height": 45
+                            },
+                            {
+                              "id": "ZwRYu",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Light / Pressed",
+                              "variant": {
+                                "state": "Pressed"
+                              },
+                              "width": 45,
+                              "height": 45
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "F5PKbZ",
+                          "name": "Tinted Filled light states",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Default                         Pressed",
+                          "fontFamily": "$base-family",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "W33Wt",
+                      "name": "Tinted Filled / блюдо",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "i0IK3I",
+                          "name": "Tinted Filled photo caption",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Акцентная иконка · фото блюда",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Fc7WK",
+                          "name": "Tinted Filled photo stage",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 18,
+                          "gap": 54,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "U5mEO",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Photo / Default",
+                              "variant": {
+                                "state": "Default"
+                              },
+                              "width": 45,
+                              "height": 45,
+                              "descendants": {
+                                "sCOJq": {
+                                  "fill": "$background-white"
+                                }
+                              }
+                            },
+                            {
+                              "id": "PowSa",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Photo / Pressed",
+                              "variant": {
+                                "state": "Pressed"
+                              },
+                              "width": 45,
+                              "height": 45,
+                              "descendants": {
+                                "qKjOq": {
+                                  "fill": "$background-white"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "P5i2Ge",
+                          "name": "Tinted Filled photo states",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Default                         Pressed",
+                          "fontFamily": "$base-family",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "f9SnN",
+                  "name": "Tinted Filled / Иконка · Белая",
+                  "width": "fill_container",
+                  "height": 210,
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jbSRY",
+                      "name": "Tinted Filled / светлый фон",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "zYPhb",
+                          "name": "Tinted Filled light caption",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Белая · светлый фон",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Bflbm",
+                          "name": "Tinted Filled light stage",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$background-white",
+                          "cornerRadius": 18,
+                          "gap": 54,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "y8j5tN",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Light / Default",
+                              "width": 45,
+                              "height": 45,
+                              "variant": {
+                                "state": "Default"
+                              },
+                              "descendants": {
+                                "sCOJq": {
+                                  "fill": "$text-white"
+                                }
+                              }
+                            },
+                            {
+                              "id": "Fr8Nt",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Light / Pressed",
+                              "width": 45,
+                              "height": 45,
+                              "variant": {
+                                "state": "Pressed"
+                              },
+                              "descendants": {
+                                "qKjOq": {
+                                  "fill": "$text-white"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "X3FHRb",
+                          "name": "Tinted Filled light states",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Default                         Pressed",
+                          "fontFamily": "$base-family",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "e72pGK",
+                      "name": "Tinted Filled / блюдо",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "UFBxM",
+                          "name": "Tinted Filled photo caption",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Белая · фото блюда",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "K9blzu",
+                          "name": "Tinted Filled photo stage",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 18,
+                          "gap": 54,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "C41II",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Photo / Default",
+                              "width": 45,
+                              "height": 45,
+                              "variant": {
+                                "state": "Default"
+                              },
+                              "descendants": {
+                                "sCOJq": {
+                                  "fill": "$text-white"
+                                }
+                              }
+                            },
+                            {
+                              "id": "JPNCo",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Photo / Pressed",
+                              "width": 45,
+                              "height": 45,
+                              "variant": {
+                                "state": "Pressed"
+                              },
+                              "descendants": {
+                                "qKjOq": {
+                                  "fill": "$text-white"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "iuo48",
+                          "name": "Tinted Filled photo states",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Default                         Pressed",
+                          "fontFamily": "$base-family",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ghOce",
+                  "name": "Tinted Filled / Иконка · Цвет текста",
+                  "width": "fill_container",
+                  "height": 210,
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "g9g90h",
+                      "name": "Tinted Filled / светлый фон",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "gXA8c",
+                          "name": "Tinted Filled light caption",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Цвет текста · светлый фон",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qL3a7",
+                          "name": "Tinted Filled light stage",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$background-white",
+                          "cornerRadius": 18,
+                          "gap": 54,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "sKLe3",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Light / Default",
+                              "width": 45,
+                              "height": 45,
+                              "variant": {
+                                "state": "Default"
+                              },
+                              "descendants": {
+                                "sCOJq": {
+                                  "fill": "$text-dark"
+                                }
+                              }
+                            },
+                            {
+                              "id": "thoNl",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Light / Pressed",
+                              "width": 45,
+                              "height": 45,
+                              "variant": {
+                                "state": "Pressed"
+                              },
+                              "descendants": {
+                                "qKjOq": {
+                                  "fill": "$text-dark"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "qRujD",
+                          "name": "Tinted Filled light states",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Default                         Pressed",
+                          "fontFamily": "$base-family",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Yyip6",
+                      "name": "Tinted Filled / блюдо",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "mmxIv",
+                          "name": "Tinted Filled photo caption",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Цвет текста · фото блюда",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "y0FdZ",
+                          "name": "Tinted Filled photo stage",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 18,
+                          "gap": 54,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "GrQt4",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Photo / Default",
+                              "width": 45,
+                              "height": 45,
+                              "variant": {
+                                "state": "Default"
+                              },
+                              "descendants": {
+                                "sCOJq": {
+                                  "fill": "$text-dark"
+                                }
+                              }
+                            },
+                            {
+                              "id": "i5qvh",
+                              "type": "ref",
+                              "ref": "Cm4it",
+                              "name": "Tinted Filled / Photo / Pressed",
+                              "width": 45,
+                              "height": 45,
+                              "variant": {
+                                "state": "Pressed"
+                              },
+                              "descendants": {
+                                "qKjOq": {
+                                  "fill": "$text-dark"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "e4REqW",
+                          "name": "Tinted Filled photo states",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Default                         Pressed",
+                          "fontFamily": "$base-family",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "e31lTX",
+                  "name": "Tinted Filled material note",
+                  "fill": "$text-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Стекло одинаковое во всех примерах: $orange 26% / 30%, преломление и блики. Меняется только цвет иконки: акцентный, белый, основной цвет текста.",
+                  "fontFamily": "$base-family",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "d98Lw",
+              "name": "Experiment / Filled showcase",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 12,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Mb9Ra",
+                  "name": "Filled heading",
+                  "fill": "$text-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Filled / 45",
+                  "fontFamily": "$base-family",
+                  "fontSize": 24,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "variants",
+                  "id": "Ur9bp",
+                  "name": "Experiment / GlassButton 45 / Filled",
+                  "reusable": {
+                    "state": [
+                      "Default",
+                      "Pressed"
+                    ]
+                  },
+                  "width": "fill_container",
+                  "fill": "$background-white",
+                  "cornerRadius": 18,
+                  "gap": 18,
+                  "padding": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "f9J5sB",
+                      "name": "Filled / Default",
+                      "reusable": {
+                        "state": "Default"
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "fill": "$orange",
+                      "cornerRadius": 22.5,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "outer",
+                        "color": "#17233026",
+                        "offset": {
+                          "x": 0,
+                          "y": 3
+                        },
+                        "blur": 9
+                      },
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "Ty0KB",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Glass specular bevel",
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 135,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#FFFFFF30",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FFFFFF00",
+                                "position": 0.5
+                              },
+                              {
+                                "color": "#573C0014",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 45,
+                          "height": 45,
+                          "stroke": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 135,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#FFFFFFBB",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FFFFFF20",
+                                "position": 0.5
+                              },
+                              {
+                                "color": "#FFFFFF70",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "icon",
+                          "id": "yU3J6",
+                          "x": 12,
+                          "y": 12,
+                          "name": "Search",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "search",
+                          "library": "lucide",
+                          "fill": "$text-white"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "w2PYmY",
+                      "name": "Filled / Pressed",
+                      "reusable": {
+                        "state": "Pressed"
+                      },
+                      "width": 45,
+                      "height": 45,
+                      "fill": "$orange",
+                      "cornerRadius": 22.5,
+                      "effect": {
+                        "type": "shadow",
+                        "shadowType": "inner",
+                        "color": "#17233026",
+                        "offset": {
+                          "x": 0,
+                          "y": 1
+                        },
+                        "blur": 3
+                      },
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "ruoyi",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Pressed · 18% white mix",
+                          "opacity": 0.18,
+                          "fill": "#FFFFFF",
+                          "width": 45,
+                          "height": 45
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "YSZCv",
+                          "x": 0,
+                          "y": 0,
+                          "name": "Glass specular bevel",
+                          "fill": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 135,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#FFFFFF44",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FFFFFF00",
+                                "position": 0.5
+                              },
+                              {
+                                "color": "#573C0014",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "width": 45,
+                          "height": 45,
+                          "stroke": {
+                            "type": "gradient",
+                            "gradientType": "linear",
+                            "enabled": true,
+                            "rotation": 135,
+                            "size": {
+                              "height": 1
+                            },
+                            "colors": [
+                              {
+                                "color": "#FFFFFFBB",
+                                "position": 0
+                              },
+                              {
+                                "color": "#FFFFFF20",
+                                "position": 0.5
+                              },
+                              {
+                                "color": "#FFFFFF70",
+                                "position": 1
+                              }
+                            ]
+                          },
+                          "strokeWidth": 1
+                        },
+                        {
+                          "type": "icon",
+                          "id": "xUQJm",
+                          "x": 12,
+                          "y": 13,
+                          "name": "Search",
+                          "width": 21,
+                          "height": 21,
+                          "icon": "search",
+                          "library": "lucide",
+                          "fill": "$text-white"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "Vtoh2",
+                  "name": "Filled master labels",
+                  "fill": "$text-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Мастера: Default / Pressed · 45 × 45 px · поиск 21 px",
+                  "fontFamily": "$base-family",
+                  "fontSize": 12,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "OX64d",
+                  "name": "Filled comparison",
+                  "width": "fill_container",
+                  "height": 210,
+                  "gap": 18,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Lk5lo",
+                      "name": "Filled / светлый фон",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "D0dHC",
+                          "name": "Filled light caption",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Светлый фон приложения",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "edOuh",
+                          "name": "Filled light stage",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": "$background-white",
+                          "cornerRadius": 18,
+                          "gap": 54,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "abQJl",
+                              "type": "ref",
+                              "ref": "Ur9bp",
+                              "name": "Filled / Light / Default",
+                              "variant": {
+                                "state": "Default"
+                              },
+                              "width": 45,
+                              "height": 45
+                            },
+                            {
+                              "id": "fT0YJ",
+                              "type": "ref",
+                              "ref": "Ur9bp",
+                              "name": "Filled / Light / Pressed",
+                              "variant": {
+                                "state": "Pressed"
+                              },
+                              "width": 45,
+                              "height": 45
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "vDN6t",
+                          "name": "Filled light states",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Default                         Pressed",
+                          "fontFamily": "$base-family",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hzLyV",
+                      "name": "Filled / блюдо",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 9,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "q1qZE",
+                          "name": "Filled photo caption",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Поверх фотографии блюда",
+                          "fontFamily": "$base-family",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "osykS",
+                          "name": "Filled photo stage",
+                          "clip": true,
+                          "width": "fill_container",
+                          "height": "fill_container",
+                          "fill": {
+                            "type": "image",
+                            "enabled": true,
+                            "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
+                            "mode": "cover"
+                          },
+                          "cornerRadius": 18,
+                          "gap": 54,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "LdPQc",
+                              "type": "ref",
+                              "ref": "Ur9bp",
+                              "name": "Filled / Photo / Default",
+                              "variant": {
+                                "state": "Default"
+                              },
+                              "width": 45,
+                              "height": 45
+                            },
+                            {
+                              "id": "CVgq8",
+                              "type": "ref",
+                              "ref": "Ur9bp",
+                              "name": "Filled / Photo / Pressed",
+                              "variant": {
+                                "state": "Pressed"
+                              },
+                              "width": 45,
+                              "height": 45
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "MKBrf",
+                          "name": "Filled photo states",
+                          "fill": "$text-dark",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Default                         Pressed",
+                          "fontFamily": "$base-family",
+                          "fontSize": 12,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "v9nPQT",
+                  "name": "Filled material note",
+                  "fill": "$text-dark",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Непрозрачный $orange; Pressed — 82% акцента + 18% белого. Блик и объём сохранены; фон не просвечивает, как в оригинале.",
+                  "fontFamily": "$base-family",
+                  "fontSize": 13,
+                  "fontWeight": "500"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "u6Vbys",
+          "x": 5732,
+          "y": -3171,
+          "name": "UI Kit / Appearance Theme Experiment",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          },
+          "clip": true,
+          "width": 870,
+          "height": 1020,
+          "fill": "#F4F5F7",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": 36,
+          "children": [
+            {
+              "type": "text",
+              "id": "KCNpU",
+              "name": "Appearance title",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Appearance / Classic ↔ Liquid Glass",
+              "fontFamily": "$base-family",
+              "fontSize": 27,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "m8i5t",
+              "name": "Appearance instructions",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Выберите этот родительский фрейм → Themes → Appearance.\nВсе вложенные кнопки наследуют оформление без замены компонентов.",
+              "fontFamily": "$base-family",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "variants",
+              "id": "WNrqo",
+              "name": "Experiment / Appearance Button 45",
+              "reusable": {
+                "material": [
+                  "Neutral",
+                  "Tinted Filled",
+                  "Filled"
+                ],
+                "state": [
+                  "Default",
+                  "Pressed"
+                ]
+              },
+              "width": "fill_container",
+              "fill": "$background-muted",
+              "cornerRadius": 18,
+              "gap": 18,
+              "padding": 18,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "VlFCR",
+                  "name": "Appearance / Neutral / Default",
+                  "reusable": {
+                    "material": "Neutral",
+                    "state": "Default"
+                  },
+                  "width": 45,
+                  "height": 45,
+                  "fill": "$exp-button-neutral-fill",
+                  "cornerRadius": 22.5,
+                  "effect": [
+                    {
+                      "type": "background_blur",
+                      "radius": 2,
+                      "enabled": "$glass-enabled"
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "enabled": "$glass-enabled",
+                      "color": "#17233026",
+                      "offset": {
+                        "x": 0,
+                        "y": 3
+                      },
+                      "blur": 9
+                    }
+                  ],
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "q6x6s6",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance lens",
+                      "enabled": "$glass-enabled",
+                      "fill": {
+                        "type": "shader",
+                        "enabled": "$glass-enabled",
+                        "url": "shaders/experiment-liquid-button.glsl",
+                        "uniforms": {
+                          "u_background": "pencil:background",
+                          "u_bend": 0.14,
+                          "u_pressed": 0
+                        }
+                      },
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "d5Rwsl",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance bevel",
+                      "enabled": "$glass-enabled",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "icon",
+                      "id": "EdeK0",
+                      "x": 12,
+                      "y": 12,
+                      "name": "Appearance search icon",
+                      "width": 21,
+                      "height": 21,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "$exp-button-neutral-icon"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GJgo0",
+                  "name": "Appearance / Neutral / Pressed",
+                  "reusable": {
+                    "material": "Neutral",
+                    "state": "Pressed"
+                  },
+                  "width": 45,
+                  "height": 45,
+                  "fill": "$exp-button-neutral-fill",
+                  "cornerRadius": 22.5,
+                  "effect": [
+                    {
+                      "type": "background_blur",
+                      "radius": 2,
+                      "enabled": "$glass-enabled"
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "inner",
+                      "enabled": "$glass-enabled",
+                      "color": "#17233026",
+                      "offset": {
+                        "x": 0,
+                        "y": 1
+                      },
+                      "blur": 3
+                    }
+                  ],
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "O91rXb",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance lens",
+                      "enabled": "$glass-enabled",
+                      "fill": {
+                        "type": "shader",
+                        "enabled": "$glass-enabled",
+                        "url": "shaders/experiment-liquid-button.glsl",
+                        "uniforms": {
+                          "u_background": "pencil:background",
+                          "u_bend": 0.07,
+                          "u_pressed": 1
+                        }
+                      },
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "yHrZ3",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance bevel",
+                      "enabled": "$glass-enabled",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "icon",
+                      "id": "j0kIq",
+                      "x": 12,
+                      "y": 12,
+                      "name": "Appearance search icon",
+                      "width": 21,
+                      "height": 21,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "$exp-button-neutral-icon"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vO5nr",
+                  "name": "Appearance / Tinted Filled / Default",
+                  "reusable": {
+                    "material": "Tinted Filled",
+                    "state": "Default"
+                  },
+                  "width": 45,
+                  "height": 45,
+                  "fill": "$exp-button-tinted-fill",
+                  "cornerRadius": 22.5,
+                  "effect": [
+                    {
+                      "type": "background_blur",
+                      "radius": 2,
+                      "enabled": "$glass-enabled"
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "enabled": "$glass-enabled",
+                      "color": "#17233026",
+                      "offset": {
+                        "x": 0,
+                        "y": 3
+                      },
+                      "blur": 9
+                    }
+                  ],
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "NR1KA",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance lens",
+                      "enabled": "$glass-enabled",
+                      "fill": {
+                        "type": "shader",
+                        "enabled": "$glass-enabled",
+                        "url": "shaders/experiment-liquid-button.glsl",
+                        "uniforms": {
+                          "u_background": "pencil:background",
+                          "u_bend": 0.14,
+                          "u_pressed": 0
+                        }
+                      },
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "G8Xl3r",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance accent tint",
+                      "enabled": "$glass-enabled",
+                      "opacity": 0.26,
+                      "fill": "$orange",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "sFebT",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance bevel",
+                      "enabled": "$glass-enabled",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "icon",
+                      "id": "OcPMn",
+                      "x": 12,
+                      "y": 12,
+                      "name": "Appearance search icon",
+                      "width": 21,
+                      "height": 21,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "$exp-button-accent-icon"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "EsFmE",
+                  "name": "Appearance / Tinted Filled / Pressed",
+                  "reusable": {
+                    "material": "Tinted Filled",
+                    "state": "Pressed"
+                  },
+                  "width": 45,
+                  "height": 45,
+                  "fill": "$exp-button-tinted-fill",
+                  "cornerRadius": 22.5,
+                  "effect": [
+                    {
+                      "type": "background_blur",
+                      "radius": 2,
+                      "enabled": "$glass-enabled"
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "inner",
+                      "enabled": "$glass-enabled",
+                      "color": "#17233026",
+                      "offset": {
+                        "x": 0,
+                        "y": 1
+                      },
+                      "blur": 3
+                    }
+                  ],
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "zTDts",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance lens",
+                      "enabled": "$glass-enabled",
+                      "fill": {
+                        "type": "shader",
+                        "enabled": "$glass-enabled",
+                        "url": "shaders/experiment-liquid-button.glsl",
+                        "uniforms": {
+                          "u_background": "pencil:background",
+                          "u_bend": 0.07,
+                          "u_pressed": 1
+                        }
+                      },
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "HGs8x",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance accent tint",
+                      "enabled": "$glass-enabled",
+                      "opacity": 0.3,
+                      "fill": "$orange",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "xfLqa",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance bevel",
+                      "enabled": "$glass-enabled",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "icon",
+                      "id": "Jnwus",
+                      "x": 12,
+                      "y": 12,
+                      "name": "Appearance search icon",
+                      "width": 21,
+                      "height": 21,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "$exp-button-accent-icon"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pZPSz",
+                  "name": "Appearance / Filled / Default",
+                  "reusable": {
+                    "material": "Filled",
+                    "state": "Default"
+                  },
+                  "width": 45,
+                  "height": 45,
+                  "fill": "$exp-button-filled-fill",
+                  "cornerRadius": 22.5,
+                  "effect": [
+                    {
+                      "type": "background_blur",
+                      "radius": 2,
+                      "enabled": "$glass-enabled"
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "outer",
+                      "enabled": "$glass-enabled",
+                      "color": "#17233026",
+                      "offset": {
+                        "x": 0,
+                        "y": 3
+                      },
+                      "blur": 9
+                    }
+                  ],
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "wAGIX",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance bevel",
+                      "enabled": "$glass-enabled",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "icon",
+                      "id": "V7eFT",
+                      "x": 12,
+                      "y": 12,
+                      "name": "Appearance search icon",
+                      "width": 21,
+                      "height": 21,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "$exp-button-accent-icon"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "oywLY",
+                  "name": "Appearance / Filled / Pressed",
+                  "reusable": {
+                    "material": "Filled",
+                    "state": "Pressed"
+                  },
+                  "width": 45,
+                  "height": 45,
+                  "fill": "$exp-button-filled-fill",
+                  "cornerRadius": 22.5,
+                  "effect": [
+                    {
+                      "type": "background_blur",
+                      "radius": 2,
+                      "enabled": "$glass-enabled"
+                    },
+                    {
+                      "type": "shadow",
+                      "shadowType": "inner",
+                      "enabled": "$glass-enabled",
+                      "color": "#17233026",
+                      "offset": {
+                        "x": 0,
+                        "y": 1
+                      },
+                      "blur": 3
+                    }
+                  ],
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "ellipse",
+                      "id": "lUVU7",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance pressed white mix",
+                      "enabled": "$glass-enabled",
+                      "opacity": 0.18,
+                      "fill": "$text-white",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "K7Dv6",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Appearance bevel",
+                      "enabled": "$glass-enabled",
+                      "width": 45,
+                      "height": 45
+                    },
+                    {
+                      "type": "icon",
+                      "id": "dQETa",
+                      "x": 12,
+                      "y": 12,
+                      "name": "Appearance search icon",
+                      "width": 21,
+                      "height": 21,
+                      "icon": "search",
+                      "library": "lucide",
+                      "fill": "$exp-button-accent-icon"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "ZqfgZ",
+              "name": "Appearance master legend",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Мастера: Neutral D/P · Tinted Filled D/P · Filled D/P",
+              "fontFamily": "$base-family",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "E1lVB",
+              "name": "Appearance light label",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Светлый фон приложения",
+              "fontFamily": "$base-family",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "jmqup",
+              "name": "Appearance / Light samples",
+              "clip": true,
+              "width": "fill_container",
+              "height": 210,
+              "fill": "$background-white",
+              "cornerRadius": 18,
+              "gap": 18,
+              "padding": 18,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J451gD",
+                  "name": "Appearance samples / Neutral",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "d12X2",
+                      "name": "Neutral Default / Pressed pair",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "id": "Sj2A5",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Light / Neutral / Default",
+                          "variant": {
+                            "material": "Neutral",
+                            "state": "Default"
+                          }
+                        },
+                        {
+                          "id": "bUcii",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Light / Neutral / Pressed",
+                          "variant": {
+                            "material": "Neutral",
+                            "state": "Pressed"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "d9tzyk",
+                      "name": "Neutral sample caption",
+                      "fill": "$text-dark",
+                      "content": "Neutral · D / P",
+                      "fontFamily": "$base-family",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "K9eLf",
+                  "name": "Appearance samples / Tinted Filled",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "pxcKm",
+                      "name": "Tinted Filled Default / Pressed pair",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "id": "KPGkV",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Light / Tinted Filled / Default",
+                          "variant": {
+                            "material": "Tinted Filled",
+                            "state": "Default"
+                          }
+                        },
+                        {
+                          "id": "GaFK0",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Light / Tinted Filled / Pressed",
+                          "variant": {
+                            "material": "Tinted Filled",
+                            "state": "Pressed"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "u6EH7",
+                      "name": "Tinted Filled sample caption",
+                      "fill": "$text-dark",
+                      "content": "Tinted Filled · D / P",
+                      "fontFamily": "$base-family",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QVFSD",
+                  "name": "Appearance samples / Filled",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "rENWq",
+                      "name": "Filled Default / Pressed pair",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "id": "fgaTc",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Light / Filled / Default",
+                          "variant": {
+                            "material": "Filled",
+                            "state": "Default"
+                          }
+                        },
+                        {
+                          "id": "wPgOb",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Light / Filled / Pressed",
+                          "variant": {
+                            "material": "Filled",
+                            "state": "Pressed"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "Q3Sdv",
+                      "name": "Filled sample caption",
+                      "fill": "$text-dark",
+                      "content": "Filled · D / P",
+                      "fontFamily": "$base-family",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "l3o22I",
+              "name": "Appearance photo label",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Фотография блюда",
+              "fontFamily": "$base-family",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "gOnzL",
+              "name": "Appearance / Photo samples",
+              "clip": true,
+              "width": "fill_container",
+              "height": 210,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
+                "mode": "cover"
+              },
+              "cornerRadius": 18,
+              "gap": 18,
+              "padding": 18,
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "JAhOp",
+                  "name": "Appearance samples / Neutral",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "EAqcr",
+                      "name": "Neutral Default / Pressed pair",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "id": "TU5xG",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Photo / Neutral / Default",
+                          "variant": {
+                            "material": "Neutral",
+                            "state": "Default"
+                          }
+                        },
+                        {
+                          "id": "scYmn",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Photo / Neutral / Pressed",
+                          "variant": {
+                            "material": "Neutral",
+                            "state": "Pressed"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "c0XiW",
+                  "name": "Appearance samples / Tinted Filled",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "oTYHZ",
+                      "name": "Tinted Filled Default / Pressed pair",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "id": "h4FUW",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Photo / Tinted Filled / Default",
+                          "variant": {
+                            "material": "Tinted Filled",
+                            "state": "Default"
+                          }
+                        },
+                        {
+                          "id": "J8yLZr",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Photo / Tinted Filled / Pressed",
+                          "variant": {
+                            "material": "Tinted Filled",
+                            "state": "Pressed"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "X2vVSG",
+                  "name": "Appearance samples / Filled",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "c8Yflb",
+                      "name": "Filled Default / Pressed pair",
+                      "gap": 18,
+                      "children": [
+                        {
+                          "id": "pEoCR",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Photo / Filled / Default",
+                          "variant": {
+                            "material": "Filled",
+                            "state": "Default"
+                          }
+                        },
+                        {
+                          "id": "N2F4WV",
+                          "type": "ref",
+                          "ref": "WNrqo",
+                          "name": "Appearance Photo / Filled / Pressed",
+                          "variant": {
+                            "material": "Filled",
+                            "state": "Pressed"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "f0YDxk",
+              "name": "Appearance scope note",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Classic: точная геометрия и цвета мастера P9WMd, иконка заменена на поиск. У исходника нет Pressed — в Classic состояния одинаковые. В Liquid Glass: нейтральное стекло, Tinted Filled и Filled с белыми иконками.",
+              "fontFamily": "$base-family",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "i3sRCD",
+              "name": "Appearance limitations",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Appearance переключает заливки, цвета иконок, видимость линзы, бликов, тонирования, blur и теней. Filled непрозрачен. Default / Pressed выбирается как вариант, не по нажатию. Существующая ось Theme остаётся независимой.",
+              "fontFamily": "$base-family",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "RyPc8",
+          "x": 6692,
+          "y": -3171,
+          "name": "Компонент · кнопка / Liquid Glass · наследник",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          },
+          "clip": true,
+          "width": 870,
+          "height": 870,
+          "fill": "#F4F5F7",
+          "layout": "vertical",
+          "gap": 18,
+          "padding": 36,
+          "children": [
+            {
+              "type": "text",
+              "id": "S7MKb",
+              "name": "Наследник · заголовок",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Компонент · кнопка / Liquid Glass",
+              "fontFamily": "$base-family",
+              "fontSize": 25,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "W482n",
+              "name": "Наследник · описание",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Связанные экземпляры BrCPr · все 10 исходных вариантов.\nAppearance задан только на этом фрейме. Переключите его на Classic для сравнения.",
+              "fontFamily": "$base-family",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "uqIWt",
+              "name": "Наследник · фон подпись",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "На светлом фоне",
+              "fontFamily": "$base-family",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "v3Btl",
+              "name": "Наследник · светлый фон",
+              "clip": true,
+              "width": "fill_container",
+              "height": 240,
+              "fill": "$background-white",
+              "cornerRadius": 18,
+              "layout": "vertical",
+              "gap": 27,
+              "padding": 18,
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "l9i45",
+                  "name": "Варианты · shadow off",
+                  "width": "fill_container",
+                  "gap": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "RinoI",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Размер · 44",
+                      "variant": {
+                        "type": "icon",
+                        "size": "44",
+                        "shadow": "off"
+                      }
+                    },
+                    {
+                      "id": "ulAce",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Размер · 35",
+                      "variant": {
+                        "type": "icon",
+                        "size": "35",
+                        "shadow": "off"
+                      }
+                    },
+                    {
+                      "id": "ZL4k1",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Текст · 44",
+                      "variant": {
+                        "type": "text",
+                        "size": "44",
+                        "shadow": "off"
+                      }
+                    },
+                    {
+                      "id": "x6a6nK",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Текст · 35",
+                      "variant": {
+                        "type": "text",
+                        "size": "35",
+                        "shadow": "off"
+                      }
+                    },
+                    {
+                      "id": "ypSlC",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Размер · 48",
+                      "variant": {
+                        "type": "icon",
+                        "size": "48",
+                        "shadow": "off"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "D0Sef",
+                  "name": "Варианты · shadow on",
+                  "width": "fill_container",
+                  "gap": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "xUnCZ",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Размер · 44 · тень",
+                      "variant": {
+                        "type": "icon",
+                        "size": "44",
+                        "shadow": "on"
+                      }
+                    },
+                    {
+                      "id": "zJxWE",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Размер · 35 · тень",
+                      "variant": {
+                        "type": "icon",
+                        "size": "35",
+                        "shadow": "on"
+                      }
+                    },
+                    {
+                      "id": "CoJv9",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Текст · 44 · тень",
+                      "variant": {
+                        "type": "text",
+                        "size": "44",
+                        "shadow": "on"
+                      }
+                    },
+                    {
+                      "id": "RVI6q",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Текст · 35 · тень",
+                      "variant": {
+                        "type": "text",
+                        "size": "35",
+                        "shadow": "on"
+                      }
+                    },
+                    {
+                      "id": "V19c4y",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Светлый / Размер · 48 · тень",
+                      "variant": {
+                        "type": "icon",
+                        "size": "48",
+                        "shadow": "on"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "yvFDO",
+              "name": "Наследник · фото подпись",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Поверх фотографии блюда",
+              "fontFamily": "$base-family",
+              "fontSize": 16,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "Nv7EG",
+              "name": "Наследник · фото",
+              "clip": true,
+              "width": "fill_container",
+              "height": 240,
+              "fill": {
+                "type": "image",
+                "enabled": true,
+                "url": "waiter-assets/%D0%A2%D1%80%D0%B8%20%D0%B3%D0%BB%D1%8F%D0%BD%D1%86%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BF%D0%BE%D0%BC%D0%B8%D0%B4%D0%BE%D1%80%D0%B0%20%D0%BA%D0%B8%D0%BC%D1%87%D0%B8-2.png",
+                "mode": "cover"
+              },
+              "cornerRadius": 18,
+              "layout": "vertical",
+              "gap": 27,
+              "padding": 18,
+              "justifyContent": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "hhAoq",
+                  "name": "Варианты · shadow off",
+                  "width": "fill_container",
+                  "gap": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "KhXxr",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Размер · 44",
+                      "variant": {
+                        "type": "icon",
+                        "size": "44",
+                        "shadow": "off"
+                      }
+                    },
+                    {
+                      "id": "tmLgS",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Размер · 35",
+                      "variant": {
+                        "type": "icon",
+                        "size": "35",
+                        "shadow": "off"
+                      }
+                    },
+                    {
+                      "id": "s2bq7M",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Текст · 44",
+                      "variant": {
+                        "type": "text",
+                        "size": "44",
+                        "shadow": "off"
+                      }
+                    },
+                    {
+                      "id": "K7TOC",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Текст · 35",
+                      "variant": {
+                        "type": "text",
+                        "size": "35",
+                        "shadow": "off"
+                      }
+                    },
+                    {
+                      "id": "S3cNil",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Размер · 48",
+                      "variant": {
+                        "type": "icon",
+                        "size": "48",
+                        "shadow": "off"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Em9AR",
+                  "name": "Варианты · shadow on",
+                  "width": "fill_container",
+                  "gap": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "id": "EmjrZ",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Размер · 44 · тень",
+                      "variant": {
+                        "type": "icon",
+                        "size": "44",
+                        "shadow": "on"
+                      }
+                    },
+                    {
+                      "id": "nhtYC",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Размер · 35 · тень",
+                      "variant": {
+                        "type": "icon",
+                        "size": "35",
+                        "shadow": "on"
+                      }
+                    },
+                    {
+                      "id": "U36MS",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Текст · 44 · тень",
+                      "variant": {
+                        "type": "text",
+                        "size": "44",
+                        "shadow": "on"
+                      }
+                    },
+                    {
+                      "id": "lMt4k",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Текст · 35 · тень",
+                      "variant": {
+                        "type": "text",
+                        "size": "35",
+                        "shadow": "on"
+                      }
+                    },
+                    {
+                      "id": "qR56v",
+                      "type": "ref",
+                      "ref": "BrCPr",
+                      "name": "Наследник / Фото / Размер · 48 · тень",
+                      "variant": {
+                        "type": "icon",
+                        "size": "48",
+                        "shadow": "on"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "xcioY",
+              "name": "Наследник · пояснение",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "В каждой строке: иконка 45 · иконка 36 · текст 45 · текст 36 · иконка 54. Верхняя строка — без тени, нижняя — с исходной тенью. Имена осей размеров 44 / 35 / 48 сохранены ради совместимости.",
+              "fontFamily": "$base-family",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "v5BVg",
+              "name": "Наследник · ограничение",
+              "fill": "$text-dark",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "Classic сохраняет исходные заливки, контент и геометрию. Нейтральные кнопки преломляют фон; акцентные остаются непрозрачными с бликами. Состояния и размеры новых вариантов не добавлялись.",
+              "fontFamily": "$base-family",
+              "fontSize": 14,
+              "fontWeight": "normal"
+            }
+          ]
         }
       ]
     }
@@ -11035,6 +15108,10 @@
     "Theme": [
       "Default",
       "Dark"
+    ],
+    "Appearance": [
+      "Classic",
+      "Liquid Glass"
     ]
   },
   "variables": {
@@ -11455,6 +15532,176 @@
     "skeleton-muted": {
       "type": "color",
       "value": "#EBEBE4"
+    },
+    "glass-enabled": {
+      "type": "boolean",
+      "value": [
+        {
+          "value": false,
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": true,
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "exp-button-neutral-fill": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$background-white",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "#FFFFFF08",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "exp-button-tinted-fill": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$background-white",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "#FFFFFF08",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "exp-button-filled-fill": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$background-white",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "$orange",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "exp-button-neutral-icon": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$text-dark",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "$text-dark",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "exp-button-accent-icon": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$text-dark",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "$text-white",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "button-surface-white": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$background-white",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "#FFFFFF08",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "button-surface-muted": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$background-muted",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "#FFFFFF08",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "button-surface-accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$orange",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "$orange",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
+    },
+    "button-content-accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "$text-dark",
+          "theme": {
+            "Appearance": "Classic"
+          }
+        },
+        {
+          "value": "$text-white",
+          "theme": {
+            "Appearance": "Liquid Glass"
+          }
+        }
+      ]
     }
   },
   "fileToken": "0565c43b-3e47-486a-be24-573e3918bc97",
