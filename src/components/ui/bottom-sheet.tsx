@@ -7,6 +7,10 @@ import styles from './bottom-sheet.module.css'
 /** Фактическое смещение панели, без учёта скорости жеста. */
 export const SHEET_DISMISS_THRESHOLD_PX = 120
 const TRANSITION_MS = 280
+// Вертикальное смещение пальца, после которого запускается переключение, в px.
+const SNAP_GESTURE_THRESHOLD_PX = 8
+// Длительность перехода между положениями блока, в мс.
+const SNAP_DURATION_MS = 250
 
 interface BottomSheetProps {
 	/** false запускает выход; вызывающая сторона удерживает компонент до onExited. */
@@ -15,9 +19,10 @@ interface BottomSheetProps {
 	children: ReactNode
 	onDismiss: () => void
 	onExited: () => void
+	getScrollSnapOffset?: (scrollport: HTMLElement) => number | null
 }
 
-export function BottomSheet({ open, title, children, onDismiss, onExited }: BottomSheetProps) {
+export function BottomSheet({ open, title, children, onDismiss, onExited, getScrollSnapOffset }: BottomSheetProps) {
 	const panelRef = useRef<HTMLDivElement>(null)
 	const scrollRef = useRef<HTMLDivElement>(null)
 	const handleRef = useRef<HTMLButtonElement>(null)
@@ -32,6 +37,8 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 	const [drag, setDrag] = useState(0)
 	const [dragging, setDragging] = useState(false)
 	const active = useRef(false)
+	const snapFrame = useRef(0)
+	const scrollGestureFloor = useRef(0)
 	active.current = open && phase === 'open'
 
 	useEffect(() => {
@@ -41,11 +48,12 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 			if (!scrollport || !(target instanceof Node) || !scrollport.contains(target)) return false
 			const maxScrollTop = scrollport.scrollHeight - scrollport.clientHeight
 			if (maxScrollTop <= 0) return false
-			return deltaY < 0 ? scrollport.scrollTop > 0 : scrollport.scrollTop < maxScrollTop - 0.5
+			return deltaY < 0 ? scrollport.scrollTop > scrollGestureFloor.current : scrollport.scrollTop < maxScrollTop - 0.5
 		}
 
 		let touch: { id: number; x: number; y: number } | null = null
 		const trackTouch = (event: TouchEvent) => {
+			if (event.type === 'touchstart') cancelAnimationFrame(snapFrame.current)
 			const point = event.touches.length === 1 ? event.touches[0] : null
 			touch = point ? { id: point.identifier, x: point.clientX, y: point.clientY } : null
 		}
@@ -61,6 +69,7 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 			}
 		}
 		const guardWheelScroll = (event: WheelEvent) => {
+			scrollGestureFloor.current = 0
 			if (!event.ctrlKey && event.deltaY !== 0 && !canScrollInside(event.target, event.deltaY) && event.cancelable) {
 				event.preventDefault()
 			}
@@ -114,7 +123,33 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 		const scrollport = scrollRef.current
 		const handle = handleRef.current
 		if (!scrollport || !handle) return
-		let gesture: { x: number; y: number; allowed: boolean; owner: 'pending' | 'sheet' | 'scroll'; offset: number; pointer?: number; touch?: number } | null = null
+		let gesture: {
+			x: number
+			y: number
+			allowed: boolean
+			owner: 'pending' | 'sheet' | 'scroll' | 'snap'
+			snap: { direction: number; target: number; started: boolean } | null
+			offset: number
+			pointer?: number
+			touch?: number
+		} | null = null
+		const cancelSnap = () => cancelAnimationFrame(snapFrame.current)
+		const animateSnap = (target: number) => {
+			const start = scrollport.scrollTop
+			const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			if (reduced) {
+				scrollport.scrollTop = target
+				return
+			}
+			const startedAt = performance.now()
+			const animate = (now: number) => {
+				if (!active.current) return
+				const progress = Math.min(1, (now - startedAt) / SNAP_DURATION_MS)
+				scrollport.scrollTop = start + (target - start) * (progress ** 2 * (3 - 2 * progress))
+				if (progress < 1) snapFrame.current = requestAnimationFrame(animate)
+			}
+			snapFrame.current = requestAnimationFrame(animate)
+		}
 		const finish = (cancel = false) => {
 			const previous = gesture
 			const panel = panelRef.current
@@ -130,11 +165,21 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 				if (previous?.owner === 'sheet' && active.current) setPhase('settling')
 			}
 		}
-		const start = (x: number, y: number, fromHandle: boolean, target: EventTarget | null) => {
+		const start = (x: number, y: number, fromHandle: boolean, target: EventTarget | null, fromTouch = false) => {
 			if (!active.current) return false
 			if (fromHandle) suppressHandleClick.current = false
-			if (!fromHandle && target instanceof Element && target.closest('button, a, input, textarea, select')) return false
-			gesture = { x, y, allowed: fromHandle || scrollport.scrollTop <= 0, owner: 'pending', offset: 0 }
+			const scrollTop = scrollport.scrollTop
+			const cover = fromTouch && !fromHandle ? getScrollSnapOffset?.(scrollport) ?? null : null
+			const interactive = !fromHandle && target instanceof Element && target.closest('button, a, input, textarea, select')
+			if (interactive && cover === null) return false
+			const snap = cover === null || (scrollTop > 0 && scrollTop !== cover) ? null : {
+				direction: scrollTop <= 0 ? -1 : 1,
+				target: scrollTop <= 0 ? cover : 0,
+				started: false,
+			}
+			// A native touch that starts at or below the covered photo stays in the ingredients.
+			if (cover !== null && scrollTop >= cover) scrollGestureFloor.current = cover
+			gesture = { x, y, allowed: fromHandle || (!interactive && scrollTop <= 0), owner: 'pending', offset: 0, snap }
 			return true
 		}
 		const move = (x: number, y: number, event: Event) => {
@@ -145,7 +190,23 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 				// Решение на первом направленном move, пока Safari ещё разрешает preventDefault.
 				if (dx === 0 && dy === 0) return
 				suppressHandleClick.current = true
-				gesture.owner = gesture.allowed && dy > 0 && dy > Math.abs(dx) ? 'sheet' : 'scroll'
+				const vertical = Math.abs(dy) > Math.abs(dx)
+				if (vertical && gesture.snap?.direction === Math.sign(dy)) {
+					gesture.owner = 'snap'
+					scrollGestureFloor.current = 0
+				} else {
+					gesture.owner = gesture.allowed && dy > 0 && vertical ? 'sheet' : 'scroll'
+				}
+			}
+			if (gesture.owner === 'snap' && gesture.snap) {
+				if (!event.cancelable) { cancelSnap(); finish(true); return }
+				// Reserve the directional touchmove before Safari commits it to native scrolling.
+				event.preventDefault()
+				if (!gesture.snap.started && dy * gesture.snap.direction >= SNAP_GESTURE_THRESHOLD_PX) {
+					gesture.snap.started = true
+					animateSnap(gesture.snap.target)
+				}
+				return
 			}
 			if (gesture.owner !== 'sheet') return
 			suppressHandleClick.current = true
@@ -156,9 +217,10 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 			setDrag(gesture.offset)
 		}
 		const touchStart = (event: TouchEvent) => {
+			scrollGestureFloor.current = 0
 			if (event.touches.length !== 1) { finish(true); return }
 			const touch = event.touches[0]
-			if (start(touch.clientX, touch.clientY, event.currentTarget === handle, event.target) && gesture) gesture.touch = touch.identifier
+			if (start(touch.clientX, touch.clientY, event.currentTarget === handle, event.target, true) && gesture) gesture.touch = touch.identifier
 		}
 		const touchMove = (event: TouchEvent) => {
 			if (event.touches.length !== 1) { finish(true); return }
@@ -170,6 +232,8 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 		}
 		const pointerStart = (event: PointerEvent) => {
 			if (event.pointerType === 'touch' || event.button !== 0) return
+			cancelSnap()
+			scrollGestureFloor.current = 0
 			if (start(event.clientX, event.clientY, event.currentTarget === handle, event.target) && gesture) gesture.pointer = event.pointerId
 		}
 		const pointerMove = (event: PointerEvent) => {
@@ -178,7 +242,10 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 		const pointerEnd = (event: PointerEvent) => {
 			if (event.pointerId === gesture?.pointer) finish(event.type === 'pointercancel')
 		}
-		const interrupt = () => finish(true)
+		const interrupt = () => {
+			cancelSnap()
+			finish(true)
+		}
 		const visibility = () => { if (document.hidden) interrupt() }
 		const elements: HTMLElement[] = [scrollport, handle]
 		for (const element of elements) {
@@ -194,6 +261,8 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 		window.addEventListener('blur', interrupt)
 		document.addEventListener('visibilitychange', visibility)
 		return () => {
+			cancelSnap()
+			scrollGestureFloor.current = 0
 			for (const element of elements) {
 				element.removeEventListener('touchstart', touchStart)
 				element.removeEventListener('touchmove', touchMove)
@@ -207,7 +276,7 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 			window.removeEventListener('blur', interrupt)
 			document.removeEventListener('visibilitychange', visibility)
 		}
-	}, [phase])
+	}, [phase, getScrollSnapOffset])
 
 	const dismiss = () => { if (active.current) { active.current = false; callbacks.current.onDismiss() } }
 	const height = panelRef.current?.clientHeight || 1
@@ -244,9 +313,12 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 					}}>
 						<span aria-hidden="true" />
 					</button>
-					<div ref={scrollRef} className={styles.scrollport} onScroll={event => {
+					<div ref={scrollRef} className={styles.scrollport} onKeyDown={() => { scrollGestureFloor.current = 0 }} onScroll={event => {
+						const scrollport = event.currentTarget
+						const floor = scrollGestureFloor.current
+						if (active.current && floor > 0 && scrollport.scrollTop < floor) scrollport.scrollTop = floor
 						const panel = panelRef.current
-						const surface = event.currentTarget.querySelector('[data-sheet-surface]')
+						const surface = scrollport.querySelector('[data-sheet-surface]')
 						if (panel && surface) {
 							panel.toggleAttribute('data-surface-at-top', surface.getBoundingClientRect().top <= panel.getBoundingClientRect().top)
 						}

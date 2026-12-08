@@ -9,6 +9,7 @@
 }
 
 .panel {
+	--bottom-sheet-handle-height: 22px;
 	position: fixed;
 	top: max(40px, env(safe-area-inset-top, 0px));
 	bottom: 0;
@@ -44,7 +45,7 @@
 	inset: 0 0 auto;
 	z-index: 3;
 	display: flex;
-	height: 22px;
+	height: var(--bottom-sheet-handle-height);
 	justify-content: center;
 	align-items: flex-start;
 	padding-top: 9px;
@@ -74,7 +75,7 @@
 	overscroll-behavior-y: none;
 	scrollbar-width: none;
 	-webkit-overflow-scrolling: touch;
-	background: var(--card);
+	background: var(--background);
 }
 .scrollport::-webkit-scrollbar { display: none; }
 

@@ -18,6 +18,7 @@
 .close { position: absolute; top: 18px; left: 18px; }
 
 .content {
+	--content-inline-padding: 18px;
 	position: relative;
 	z-index: 1;
 	display: flex;
@@ -25,6 +26,7 @@
 	gap: 18px;
 	min-height: calc(100% - 278px);
 	padding: 18px;
+	padding-inline: var(--content-inline-padding);
 	padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
 	border-radius: 25px 25px 0 0;
 	background: var(--card);
@@ -33,7 +35,18 @@
 .content[data-unavailable='true'],
 .content[data-cover-photo] { min-height: 100%; }
 .contentBody { display: flex; flex-direction: column; gap: 18px; }
-.heading { display: flex; flex-direction: column; gap: 9px; }
+.contentBody:empty { display: none; }
+.heading {
+	position: sticky;
+	top: var(--bottom-sheet-handle-height);
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	margin-inline: calc(-1 * var(--content-inline-padding));
+	padding-inline: var(--content-inline-padding);
+	background: var(--card);
+}
 .heading h1 { font-size: 24px; font-weight: 800; line-height: 1.15; }
 .metadata { font-size: 12px; line-height: 1.4; color: var(--muted-foreground); }
 .description { white-space: pre-line; font-size: 14px; line-height: 1.5; }
