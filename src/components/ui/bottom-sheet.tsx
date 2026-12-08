@@ -35,6 +35,52 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 	active.current = open && phase === 'open'
 
 	useEffect(() => {
+		// Keep the background guarded for the entire mount, including the exit animation.
+		const canScrollInside = (target: EventTarget | null, deltaY: number) => {
+			const scrollport = scrollRef.current
+			if (!scrollport || !(target instanceof Node) || !scrollport.contains(target)) return false
+			const maxScrollTop = scrollport.scrollHeight - scrollport.clientHeight
+			if (maxScrollTop <= 0) return false
+			return deltaY < 0 ? scrollport.scrollTop > 0 : scrollport.scrollTop < maxScrollTop - 0.5
+		}
+
+		let touch: { id: number; x: number; y: number } | null = null
+		const trackTouch = (event: TouchEvent) => {
+			const point = event.touches.length === 1 ? event.touches[0] : null
+			touch = point ? { id: point.identifier, x: point.clientX, y: point.clientY } : null
+		}
+		const guardTouchScroll = (event: TouchEvent) => {
+			const point = event.touches[0]
+			if (event.touches.length !== 1 || !touch || touch.id !== point.identifier) return
+			const dx = touch.x - point.clientX
+			const dy = touch.y - point.clientY
+			touch.x = point.clientX
+			touch.y = point.clientY
+			if (Math.abs(dy) > Math.abs(dx) && !canScrollInside(event.target, dy) && event.cancelable) {
+				event.preventDefault()
+			}
+		}
+		const guardWheelScroll = (event: WheelEvent) => {
+			if (!event.ctrlKey && event.deltaY !== 0 && !canScrollInside(event.target, event.deltaY) && event.cancelable) {
+				event.preventDefault()
+			}
+		}
+
+		document.addEventListener('touchstart', trackTouch, { capture: true, passive: true })
+		document.addEventListener('touchend', trackTouch, { capture: true, passive: true })
+		document.addEventListener('touchcancel', trackTouch, { capture: true, passive: true })
+		document.addEventListener('touchmove', guardTouchScroll, { capture: true, passive: false })
+		document.addEventListener('wheel', guardWheelScroll, { capture: true, passive: false })
+		return () => {
+			document.removeEventListener('touchstart', trackTouch, true)
+			document.removeEventListener('touchend', trackTouch, true)
+			document.removeEventListener('touchcancel', trackTouch, true)
+			document.removeEventListener('touchmove', guardTouchScroll, true)
+			document.removeEventListener('wheel', guardWheelScroll, true)
+		}
+	}, [])
+
+	useEffect(() => {
 		let frame = 0
 		let timer: ReturnType<typeof setTimeout> | undefined
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches

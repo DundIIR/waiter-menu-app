@@ -70,7 +70,8 @@
 	inset: 22px 0 0;
 	overflow-y: auto;
 	overflow-x: hidden;
-	overscroll-behavior: contain;
+	overscroll-behavior-x: contain;
+	overscroll-behavior-y: none;
 	scrollbar-width: none;
 	-webkit-overflow-scrolling: touch;
 	background: var(--card);
