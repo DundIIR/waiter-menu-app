@@ -217,6 +217,7 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 			<Dialog.Portal>
 				<div aria-hidden="true" data-state="open" className={styles.overlay} data-dragging={dragging} style={style} />
 				<Dialog.Content
+					data-bottom-sheet=""
 					ref={panelRef} className={styles.panel} data-phase={phase} data-dragging={dragging} style={style}
 					onTransitionEnd={event => {
 						if (event.target !== event.currentTarget || event.propertyName !== 'transform') return

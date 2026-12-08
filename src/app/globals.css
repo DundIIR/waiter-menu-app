@@ -30,6 +30,9 @@
 
 :root {
 	/* Shared colors are supplied on html from src/lib/theme.ts, including Safari theme-color. */
+	--bottom-sheet-scrim: #16161688;
+	--browser-chrome-top: var(--background);
+	--browser-chrome-bottom: var(--card);
 	--shadow-soft: #201a121a;
 	--shadow-strong: #201a1224;
 	--shadow-toast: 0 6px 24px color-mix(in srgb, var(--foreground) 20%, transparent);
@@ -68,6 +71,43 @@
 	--input: hsl(0 0% 90%);
 	--ring: hsl(24.6 95% 53.1%);
 	--radius: 1rem;
+}
+
+.browser-chrome-sample {
+	position: fixed;
+	left: 0;
+	right: 0;
+	height: 0;
+	z-index: 2147483647;
+	pointer-events: none;
+	border: 0;
+	box-shadow: none;
+	animation: none;
+	transition: none;
+	background-clip: text;
+	-webkit-background-clip: text;
+}
+
+.browser-chrome-sample--top {
+	top: 0;
+	background-color: var(--browser-chrome-top);
+}
+
+.browser-chrome-sample--bottom {
+	bottom: 0;
+	background-color: var(--browser-chrome-bottom);
+}
+
+@supports (-webkit-touch-callout: none) {
+	@media (hover: none) and (pointer: coarse) {
+		/* Empty text clipping keeps the 11px WebKit color samples from painting. */
+		.browser-chrome-sample { height: 11px; }
+
+		:root:has([data-bottom-sheet]) {
+			/* Composite the opaque scrim RGB over the background at alpha 0x88 / 255. */
+			--browser-chrome-top: color-mix(in srgb, rgb(from var(--bottom-sheet-scrim) r g b / 1) 53.333333%, var(--background));
+		}
+	}
 }
 
 html,

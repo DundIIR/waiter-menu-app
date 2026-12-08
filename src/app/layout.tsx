@@ -43,6 +43,8 @@ export default function Layout({
 	return (
 		<html lang="ru" style={themeColors as CSSProperties}>
 			<body className={`${nunito.className} antialiased scrollbar`}>
+				<div className="browser-chrome-sample browser-chrome-sample--top" aria-hidden="true" />
+				<div className="browser-chrome-sample browser-chrome-sample--bottom" aria-hidden="true" />
 				<div className="app-backdrop" aria-hidden="true" />
 				<Providers>{children}</Providers>
 			</body>
