@@ -21,6 +21,27 @@ const PLACEHOLDER = '/catalog/dish-placeholder.png'
 /** Содержимое текущего контракта; полная композиция разделов относится к 5.3.4.3. */
 export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: DishDetailSheetProps) {
 	const [failed, setFailed] = useState(false)
+	const contentRef = useCallback((surface: HTMLDivElement | null) => {
+		const scrollport = surface?.parentElement
+		const photo = surface?.previousElementSibling
+		const body = surface?.firstElementChild
+		const action = surface?.lastElementChild
+		if (!surface || !scrollport || !photo || !body || !action) return
+
+		const updateMinimumHeight = () => {
+			// Measure the natural content, excluding the minimum height and the CTA's auto margin.
+			const { paddingTop, paddingBottom, rowGap } = getComputedStyle(surface)
+			const naturalHeight = body.getBoundingClientRect().height + action.getBoundingClientRect().height
+				+ parseFloat(paddingTop) + parseFloat(paddingBottom) + parseFloat(rowGap)
+			const availableHeight = scrollport.getBoundingClientRect().height - photo.getBoundingClientRect().height
+			surface.toggleAttribute('data-cover-photo', naturalHeight > availableHeight)
+		}
+
+		updateMinimumHeight()
+		const observer = new ResizeObserver(updateMinimumHeight)
+		for (const element of [scrollport, photo, body, action]) observer.observe(element)
+		return () => observer.disconnect()
+	}, [])
 	const photoRef = useCallback((photo: HTMLDivElement | null) => {
 		const scrollport = photo?.parentElement
 		if (!photo || !scrollport) return
@@ -44,8 +65,8 @@ export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: D
 					<X size={18} />
 				</Button>
 			</div>}
-			<div className={styles.content} data-unavailable={!dish}>
-				{dish ? <>
+			<div ref={contentRef} className={styles.content} data-sheet-surface="" data-unavailable={!dish}>
+				<div className={styles.contentBody}>{dish ? <>
 					<header className={styles.heading}>
 						<h1>{dish.name}</h1>
 						{metadata.length > 0 && <p className={styles.metadata}>{metadata.join(' · ')}</p>}
@@ -61,7 +82,7 @@ export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: D
 						<h2>Аллергены</h2>
 						<ul className={styles.allergens}>{dish.allergens.map(allergen => <li key={allergen.id}>{allergen.name}</li>)}</ul>
 					</section>}
-				</> : <p role="status">Блюдо недоступно</p>}
+				</> : <p role="status">Блюдо недоступно</p>}</div>
 				<div className={styles.action}>
 					<Button type="button" variant="catalogAccent" size="catalogText45" className="w-full" onClick={onDismiss}>Понятно</Button>
 				</div>

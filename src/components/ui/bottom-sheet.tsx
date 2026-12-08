@@ -244,7 +244,11 @@ export function BottomSheet({ open, title, children, onDismiss, onExited }: Bott
 						<span aria-hidden="true" />
 					</button>
 					<div ref={scrollRef} className={styles.scrollport} onScroll={event => {
-						panelRef.current?.setAttribute('data-scrolled', String(event.currentTarget.scrollTop > 0))
+						const panel = panelRef.current
+						const surface = event.currentTarget.querySelector('[data-sheet-surface]')
+						if (panel && surface) {
+							panel.toggleAttribute('data-surface-at-top', surface.getBoundingClientRect().top <= panel.getBoundingClientRect().top)
+						}
 					}}>{children}</div>
 				</Dialog.Content>
 			</Dialog.Portal>

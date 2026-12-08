@@ -10661,7 +10661,7 @@
                               "fill": "$text-dark",
                               "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "content": "Внучок, ты заблудился?",
+                              "content": "Ой, куда тебя занесло?",
                               "lineHeight": 1.3,
                               "textAlign": "center",
                               "fontFamily": "$base-family",

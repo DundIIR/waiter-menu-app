@@ -15,7 +15,7 @@
 	user-select: none;
 }
 
-.close { position: absolute; top: 0; left: 18px; }
+.close { position: absolute; top: 18px; left: 18px; }
 
 .content {
 	position: relative;
@@ -30,7 +30,9 @@
 	background: var(--card);
 	overflow-wrap: anywhere;
 }
-.content[data-unavailable='true'] { min-height: 100%; }
+.content[data-unavailable='true'],
+.content[data-cover-photo] { min-height: 100%; }
+.contentBody { display: flex; flex-direction: column; gap: 18px; }
 .heading { display: flex; flex-direction: column; gap: 9px; }
 .heading h1 { font-size: 24px; font-weight: 800; line-height: 1.15; }
 .metadata { font-size: 12px; line-height: 1.4; color: var(--muted-foreground); }
