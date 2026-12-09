@@ -43,7 +43,7 @@
 	--catalog-section-gap: 27px;
 	--catalog-panel-radius: 32px;
 	--catalog-panel-bottom: 70px;
-	--catalog-actions-bottom: 36px;
+	--catalog-actions-bottom: 30px;
 	--catalog-actions-size: 54px;
 	--catalog-gap: 9px;
 	--catalog-radius: 12px;
@@ -368,7 +368,7 @@ body:has([data-catalog-loading='true']) {
 	left: 50%;
 	width: min(100%, var(--app-max-width));
 	transform: translateX(-50%);
-	padding-right: max(var(--catalog-padding), var(--app-safe-right));
+	padding-right: max(30px, var(--app-safe-right));
 	bottom: calc(var(--catalog-actions-bottom) + env(safe-area-inset-bottom, 0px));
 	z-index: 10;
 	display: flex;

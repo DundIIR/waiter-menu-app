@@ -8489,29 +8489,6 @@
                   "width": "fill_container"
                 },
                 {
-                  "id": "LQr5N",
-                  "type": "ref",
-                  "ref": "kuCzO",
-                  "name": "Плавающие действия · каталог",
-                  "width": 128,
-                  "x": 244,
-                  "y": 807,
-                  "layoutPosition": "absolute",
-                  "descendants": {
-                    "gC8Hj": {
-                      "enabled": false
-                    },
-                    "r5Ovs4": {
-                      "name": "Поиск · основное действие"
-                    },
-                    "r5Ovs4/TbODi": {
-                      "width": 18.86,
-                      "height": 18.86,
-                      "icon": "search"
-                    }
-                  }
-                },
-                {
                   "type": "frame",
                   "id": "qMFUZ",
                   "name": "Разделы меню",
@@ -8818,6 +8795,29 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "id": "LQr5N",
+                  "type": "ref",
+                  "ref": "kuCzO",
+                  "name": "Плавающие действия · каталог",
+                  "width": 128,
+                  "x": 235,
+                  "y": 816,
+                  "layoutPosition": "absolute",
+                  "descendants": {
+                    "gC8Hj": {
+                      "enabled": false
+                    },
+                    "r5Ovs4": {
+                      "name": "Поиск · основное действие"
+                    },
+                    "r5Ovs4/TbODi": {
+                      "width": 18.86,
+                      "height": 18.86,
+                      "icon": "search"
+                    }
+                  }
                 }
               ]
             },

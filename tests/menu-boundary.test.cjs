@@ -78,7 +78,7 @@ test('dish modal opens the selected dish and closes', () => {
 	assert.equal(useDishModalStore.getState().isOpen, false)
 })
 
-test('catalog card opens the modal with its dish', () => {
+test('catalog card selects its dish for the modal', () => {
 	const { useDishModalStore } = load('src/modules/catalog/store/dishModal.ts')
 	const store = selector => selector ? selector(useDishModalStore.getState()) : useDishModalStore.getState()
 	const { toCatalogView } = load('src/modules/catalog/catalogAdapter.ts')
@@ -91,20 +91,14 @@ test('catalog card opens the modal with its dish', () => {
 		'./catalogEmpty': { CatalogEmpty: () => null },
 	})
 	const CatalogBridge = load('src/modules/catalog/components/catalogBridge.tsx', {
+		react: { useEffect: setup => { setup() } },
 		'../catalogAdapter': { toCatalogView },
 		'../store/dishModal': { useDishModalStore: store },
 		'./catalogScreen': { CatalogScreen },
 	}).default
-	const DishView = () => null
-	const DishModal = load('src/modules/catalog/components/dishModal.tsx', {
-		'@/components/ui/dialog': {
-			Dialog: () => null, DialogContent: () => null, DialogDescription: () => null, DialogTitle: () => null,
-		},
-		'@/modules/catalog/store/dishModal': { useDishModalStore: store },
-		'./dishView': { default: DishView },
-	}).default
 	const dish = { id: 42, name: 'Test dish', price: 100, weight: 100, imageUrl: '/test', ingredients: [], allergens: [] }
-	const bridge = CatalogBridge({ categories: [{ id: 1, name: 'Test', dishes: [dish] }] })
+	const categories = [{ id: 1, name: 'Test', dishes: [dish] }]
+	const bridge = CatalogBridge({ categories })
 	assert.deepEqual(bridge.props.categories[0].dishes[0], {
 		id: 42, name: 'Test dish', price: 100, portion: '100 г', imageUrl: '/test',
 	})
@@ -112,9 +106,8 @@ test('catalog card opens the modal with its dish', () => {
 	const card = findElementByType(screen, ProductCard)
 	assert.ok(card, 'catalog renders a selectable dish card')
 	ProductCard(card.props).props.onClick()
-	const modal = DishModal()
-	assert.equal(modal.props.open, true)
-	assert.equal(modal.props.children.props.children[2].props.dish, dish)
-	modal.props.onOpenChange(false)
-	assert.equal(useDishModalStore.getState().isOpen, false)
+	const state = useDishModalStore.getState()
+	assert.equal(state.categories, categories)
+	assert.equal(state.isOpen, true)
+	assert.equal(state.dish, dish)
 })
