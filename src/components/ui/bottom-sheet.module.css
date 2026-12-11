@@ -63,7 +63,6 @@
 }
 
 .panel[data-surface-at-top] .handle { background: var(--card); }
-.handle:focus-visible { outline: 2px solid var(--ring); outline-offset: -3px; }
 .handle:active { cursor: grabbing; }
 
 .scrollport {

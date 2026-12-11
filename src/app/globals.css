@@ -3,6 +3,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Focus remains functional; its visual outline and ring are disabled application-wide. */
+*,
+*::before,
+*::after {
+	outline: none !important;
+}
+
+:focus,
+:focus-visible {
+	--tw-ring-shadow: 0 0 #0000 !important;
+	--tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);

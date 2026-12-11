@@ -13,7 +13,7 @@ export function ProductCard({ dish, onSelect }: { dish: CatalogDish; onSelect?: 
 	const [failed, setFailed] = useState(false)
 	const image = !failed && dish.imageUrl ? dish.imageUrl : '/catalog/dish-placeholder.png'
 	return (
-		<button type="button" onClick={() => onSelect?.(dish.id)} className="relative flex min-h-[167px] min-w-0 w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-accent">
+		<button type="button" onClick={() => onSelect?.(dish.id)} className="relative flex min-h-[167px] min-w-0 w-full flex-col text-left ">
 			<div className="absolute inset-x-0 bottom-0 top-[34px] rounded-[var(--catalog-radius)] bg-muted">
 				<div aria-hidden="true" className="absolute inset-x-0 top-[38px] h-[2px] bg-card" />
 			</div>

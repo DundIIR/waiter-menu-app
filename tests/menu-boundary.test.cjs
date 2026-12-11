@@ -4,13 +4,14 @@ const fs = require('node:fs')
 const vm = require('node:vm')
 const ts = require('typescript')
 
-function load(file, mocks = {}) {
+function load(file, mocks = {}, globals = {}) {
 	const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), {
 		compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX },
 	}).outputText
 	const module = { exports: {} }
-	vm.runInThisContext('(function(require, module, exports) {' + code + '\n})')(
+	vm.runInThisContext('(function(require, module, exports, ' + Object.keys(globals).join(', ') + ') {' + code + '\n})')(
 		name => name in mocks ? mocks[name] : require(name), module, module.exports,
+		...Object.values(globals),
 	)
 	return module.exports
 }
@@ -26,6 +27,100 @@ function findElementByType(node, type) {
 	if (!node || typeof node !== 'object') return undefined
 	return node.type === type ? node : findElementByType(node.props?.children, type)
 }
+
+function navigationHarness(address = '/?filter=all#menu') {
+	const events = new EventTarget()
+	let entries = [{ url: new URL(address, 'http://example.test'), state: null }]
+	let index = 0
+	let pending = null
+	const history = {
+		get state() { return entries[index].state },
+		get length() { return entries.length },
+		pushState(state, unused, address) {
+			entries = entries.slice(0, index + 1)
+			entries.push({ url: new URL(address, entries[index].url), state })
+			index++
+		},
+		replaceState(state, unused, address) {
+			entries[index] = { url: new URL(address, entries[index].url), state }
+		},
+		back() { pending = Math.max(0, index - 1) },
+		forward() { pending = Math.min(entries.length - 1, index + 1) },
+	}
+	const window = {
+		get location() { return entries[index].url }, history,
+		addEventListener: events.addEventListener.bind(events),
+		removeEventListener: events.removeEventListener.bind(events),
+		dispatchEvent: events.dispatchEvent.bind(events),
+	}
+	const navigation = load('src/modules/catalog/dishNavigation.ts', {}, { window })
+	const changes = []
+	navigation.subscribeDishLocation(() => changes.push(navigation.getDishLocationId()))
+	return {
+		navigation, history, window, changes,
+		flush() {
+			assert.notEqual(pending, null)
+			index = pending
+			pending = null
+			events.dispatchEvent(new Event('popstate'))
+		},
+	}
+}
+
+test('dish history preserves query/hash, closes with Back and reopens with Forward', () => {
+	const { navigation, history, window, changes, flush } = navigationHarness()
+	navigation.openDishLocation(42)
+	navigation.openDishLocation(42)
+	assert.equal(history.length, 2)
+	assert.equal(window.location.search, '?filter=all&item=42')
+	navigation.closeDishLocation()
+	navigation.closeDishLocation()
+	flush()
+	assert.equal(window.location.search, '?filter=all')
+	assert.equal(window.location.hash, '#menu')
+	history.forward()
+	flush()
+	assert.deepEqual(changes, [42, null, 42])
+})
+
+test('direct dish entry creates one pair and preserves it when prepared again', () => {
+	const { navigation, history, window, flush } = navigationHarness('/?filter=all&item=42#menu')
+	navigation.prepareDishHistory()
+	navigation.prepareDishHistory()
+	assert.equal(history.length, 2)
+	navigation.closeDishLocation()
+	flush()
+	assert.equal(window.location.href, 'http://example.test/?filter=all#menu')
+})
+
+test('pending Back queues the latest opening and a later dismissal cancels it', () => {
+	const { navigation, changes, flush } = navigationHarness()
+	navigation.openDishLocation(42)
+	navigation.closeDishLocation()
+	navigation.openDishLocation(43)
+	navigation.openDishLocation(44)
+	flush()
+	assert.deepEqual(changes, [42, null, 44])
+	navigation.closeDishLocation()
+	navigation.openDishLocation(42)
+	navigation.closeDishLocation()
+	flush()
+	assert.equal(navigation.getDishLocationId(), null)
+})
+
+test('unpaired dismissal and invalid IDs safely retain other URL fields', () => {
+	const direct = navigationHarness('/?filter=all&item=42#menu')
+	direct.navigation.closeDishLocation()
+	assert.equal(direct.history.length, 1)
+	assert.equal(direct.window.location.href, 'http://example.test/?filter=all#menu')
+	for (const item of ['', 'invalid', '-1', '0', '1.2', '9007199254740992', '42&item=43']) {
+		const { navigation, history, window } = navigationHarness(`/?filter=all&item=${item}#menu`)
+		assert.equal(navigation.getDishLocationId(), null)
+		navigation.clearDishLocation()
+		assert.equal(history.length, 1)
+		assert.equal(window.location.href, 'http://example.test/?filter=all#menu')
+	}
+})
 
 test('only GET requests for dishes pass the API boundary', () => {
 	const NextResponse = { next: () => ({ status: 200 }), json: (_, options) => ({ status: options.status }) }
@@ -68,18 +163,53 @@ test('catalog loads only published dishes with their relations', async () => {
 	assert.deepEqual(query.include.dishes.include, { ingredients: true, allergens: true })
 })
 
-test('dish modal opens the selected dish and closes', () => {
-	const { useDishModalStore } = load('src/modules/catalog/store/dishModal.ts')
+test('dish modal projects URL selection and actions only request navigation', () => {
+	let selected = null
+	const navigation = {
+		getDishLocationId: () => selected,
+		openDishLocation: id => { selected = id },
+		closeDishLocation: () => { selected = null },
+	}
+	const { useDishModalStore, syncDishLocation } = load('src/modules/catalog/store/dishModal.ts', {
+		'../dishNavigation': navigation,
+	})
 	const dish = { id: 42, name: 'Test dish' }
+	useDishModalStore.getState().setCatalog([{ dishes: [dish] }])
 	useDishModalStore.getState().openDish(dish)
+	assert.equal(selected, 42)
+	assert.equal(useDishModalStore.getState().isOpen, false)
+	syncDishLocation()
 	assert.equal(useDishModalStore.getState().isOpen, true)
 	assert.equal(useDishModalStore.getState().dish, dish)
+	const selection = useDishModalStore.getState().selection
+	syncDishLocation()
+	assert.equal(useDishModalStore.getState().selection, selection)
 	useDishModalStore.getState().closeDish()
+	assert.equal(useDishModalStore.getState().isOpen, true)
+	syncDishLocation()
+	assert.equal(useDishModalStore.getState().isOpen, false)
+	useDishModalStore.getState().openDish(dish)
+	syncDishLocation()
+	assert.ok(useDishModalStore.getState().selection > selection)
+	selected = 999
+	syncDishLocation()
 	assert.equal(useDishModalStore.getState().isOpen, false)
 })
 
 test('catalog card selects its dish for the modal', () => {
-	const { useDishModalStore } = load('src/modules/catalog/store/dishModal.ts')
+	let selected = null
+	let onLocation = () => {}
+	const navigation = {
+		getDishLocationId: () => selected,
+		openDishLocation: id => { selected = id; onLocation() },
+		closeDishLocation: () => { selected = null; onLocation() },
+		clearDishLocation: () => { selected = null },
+		prepareDishHistory: () => {},
+		subscribeDishLocation: listener => { onLocation = listener; return () => {} },
+	}
+	const { useDishModalStore, syncDishLocation } = load('src/modules/catalog/store/dishModal.ts', {
+		'../dishNavigation': navigation,
+	})
 	const store = selector => selector ? selector(useDishModalStore.getState()) : useDishModalStore.getState()
 	const { toCatalogView } = load('src/modules/catalog/catalogAdapter.ts')
 	const { ProductCard, CatalogScreen } = load('src/modules/catalog/components/catalogScreen.tsx', {
@@ -93,9 +223,10 @@ test('catalog card selects its dish for the modal', () => {
 	const CatalogBridge = load('src/modules/catalog/components/catalogBridge.tsx', {
 		react: { useEffect: setup => { setup() } },
 		'../catalogAdapter': { toCatalogView },
-		'../store/dishModal': { useDishModalStore: store },
+		'../store/dishModal': { useDishModalStore: store, syncDishLocation },
+		'../dishNavigation': navigation,
 		'./catalogScreen': { CatalogScreen },
-	}).default
+	}, { requestAnimationFrame: callback => { callback(); return 1 }, cancelAnimationFrame: () => {} }).default
 	const dish = { id: 42, name: 'Test dish', price: 100, weight: 100, imageUrl: '/test', ingredients: [], allergens: [] }
 	const categories = [{ id: 1, name: 'Test', dishes: [dish] }]
 	const bridge = CatalogBridge({ categories })

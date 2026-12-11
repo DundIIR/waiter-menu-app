@@ -5,11 +5,12 @@ import { useDishModalStore } from '@/modules/catalog/store/dishModal'
 import { DishDetailSheet } from './dishDetailSheet'
 import type { DishWithRelations } from '../types'
 
-/** BUG-01: на время диагностики Zustand выбирает блюдо, а сеанс удерживает данные до конца выхода. */
+/** Zustand проецирует URL, а сеанс удерживает данные до конца выхода. */
 export default function DishModal() {
 	const categories = useDishModalStore(state => state.categories)
 	const isOpen = useDishModalStore(state => state.isOpen)
 	const cachedDish = useDishModalStore(state => state.dish)
+	const selection = useDishModalStore(state => state.selection)
 	const closeDish = useDishModalStore(state => state.closeDish)
 	const [session, setSession] = useState<{ key: number; item: number; dish: DishWithRelations; category?: string } | null>(null)
 	const sequence = useRef(0)
@@ -27,8 +28,8 @@ export default function DishModal() {
 		let frame = requestAnimationFrame(() => {
 			frame = requestAnimationFrame(() => {
 				if (requestedRef.current !== requested) return
-				const restart = lastSelection.current !== requested
-				lastSelection.current = requested
+				const restart = lastSelection.current !== selection
+				lastSelection.current = selection
 				const category = categories.find(group => group.dishes.some(dish => dish.id === requested))
 				const dish = category?.dishes.find(dish => dish.id === requested) ?? cachedDish
 				const next = {
@@ -38,7 +39,7 @@ export default function DishModal() {
 			})
 		})
 		return () => cancelAnimationFrame(frame)
-	}, [ready, requested, categories, cachedDish])
+	}, [ready, requested, categories, cachedDish, selection])
 
 	if (!session) return null
 	return <DishDetailSheet key={session.key} dish={session.dish} category={session.category}
