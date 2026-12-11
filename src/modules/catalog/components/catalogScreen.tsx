@@ -8,6 +8,7 @@ import type { CatalogCategory, CatalogDish } from '../catalogView'
 import { CatalogNavigation } from './catalogNavigation'
 import { CatalogEmpty } from './catalogEmpty'
 import { showUnavailableToast } from '@/components/ui/app-toast'
+import { formatDishPrice } from '../dishFormatting'
 
 export function ProductCard({ dish, onSelect }: { dish: CatalogDish; onSelect?: (id: number) => void }) {
 	const [failed, setFailed] = useState(false)
@@ -22,7 +23,7 @@ export function ProductCard({ dish, onSelect }: { dish: CatalogDish; onSelect?: 
 				<span className="line-clamp-3 break-words text-[12px] font-semibold leading-[1.16] [overflow-wrap:anywhere]">{dish.name}</span>
 				<div className="mt-auto flex flex-wrap items-center justify-between gap-[3px]">
 					{dish.portion && <span className="min-w-0 break-words text-[10px] text-muted-foreground [overflow-wrap:anywhere]">{dish.portion}</span>}
-					<Chip className="ml-auto min-h-[18px] max-w-full whitespace-normal break-all bg-card px-[9px] py-[3px] text-[10px] font-semibold leading-[12px] text-muted-foreground">{new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(dish.price / 100)} ₽</Chip>
+					<Chip className="ml-auto min-h-[18px] max-w-full whitespace-normal break-all bg-card px-[9px] py-[3px] text-[10px] font-semibold leading-[12px] text-muted-foreground">{formatDishPrice(dish.price)}</Chip>
 				</div>
 			</div>
 		</button>

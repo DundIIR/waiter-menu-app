@@ -211,8 +211,10 @@ test('catalog card selects its dish for the modal', () => {
 		'../dishNavigation': navigation,
 	})
 	const store = selector => selector ? selector(useDishModalStore.getState()) : useDishModalStore.getState()
-	const { toCatalogView } = load('src/modules/catalog/catalogAdapter.ts')
+	const formatting = load('src/modules/catalog/dishFormatting.ts')
+	const { toCatalogView } = load('src/modules/catalog/catalogAdapter.ts', { './dishFormatting': formatting })
 	const { ProductCard, CatalogScreen } = load('src/modules/catalog/components/catalogScreen.tsx', {
+		'../dishFormatting': formatting,
 		react: { useState: value => [value, () => {}], useRef: current => ({ current }) },
 		'@/components/ui/button': { Button: () => null },
 		'@/components/ui/chip': { Chip: () => null },

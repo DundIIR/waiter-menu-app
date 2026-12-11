@@ -1,9 +1,11 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { Button } from '@/components/ui/button'
+import { Chip } from '@/components/ui/chip'
+import { formatDishPortion, formatDishPrice } from '../dishFormatting'
 import type { DishWithRelations } from '../types'
 import DishIngredientCard from './dishIngredientCard'
 import { getDishPhotoSnapOffset } from './dishDetailPhotoSnap'
@@ -19,10 +21,22 @@ interface DishDetailSheetProps {
 
 const PLACEHOLDER = '/catalog/dish-placeholder.png'
 
-/** Содержимое текущего контракта; полная композиция разделов относится к 5.3.4.3. */
+/** Общий блок для текста и списков подробностей. Пустой блок не занимает места. */
+function DishDetailSection({ title, text, children }: { title?: string; text?: string | null; children?: ReactNode }) {
+	const paragraph = text?.trim()
+	if (!paragraph && !children) return null
+	const Container = title ? 'section' : 'div'
+	return (
+		<Container className={styles.section}>
+			{title && <h2>{title}</h2>}
+			{paragraph && <p className={title ? styles.sectionText : styles.description}>{paragraph}</p>}
+			{children}
+		</Container>
+	)
+}
+
 export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: DishDetailSheetProps) {
-	const [failed, setFailed] = useState(false)
-	const description = dish?.description?.trim()
+	const [failedImageSource, setFailedImageSource] = useState<string | null>(null)
 	const contentRef = useCallback((surface: HTMLDivElement | null) => {
 		const scrollport = surface?.parentElement
 		const photo = surface?.previousElementSibling
@@ -56,14 +70,17 @@ export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: D
 		scrollport.addEventListener('scroll', updateFocusability, { passive: true })
 		return () => scrollport.removeEventListener('scroll', updateFocusability)
 	}, [])
-	const image = !failed && dish?.imageUrl?.trim() ? dish.imageUrl : PLACEHOLDER
-	const metadata = dish ? [category, dish.weight ? `${dish.weight} г` : null,
-		`${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 }).format(dish.price / 100)} ₽`].filter(Boolean) : []
+	const source = dish?.imageUrl?.trim() || PLACEHOLDER
+	const image = source === failedImageSource ? PLACEHOLDER : source
+	const metadata = dish ? [category?.trim(), formatDishPortion(dish.weight), formatDishPrice(dish.price)].filter(Boolean) : []
+	const ingredients = dish?.ingredients.filter(ingredient => ingredient.name.trim()) ?? []
+	const allergens = dish?.allergens.filter(allergen => allergen.name.trim()) ?? []
 	return (
 		<BottomSheet open={open} title={dish?.name || 'Карточка блюда'} onDismiss={onDismiss} onExited={onExited}
 			getScrollSnapOffset={dish ? getDishPhotoSnapOffset : undefined}>
 			{dish && <div ref={photoRef} className={styles.photo}>
-				<img src={image} alt={dish.name} draggable={false} onError={() => setFailed(true)} />
+				<img src={image} alt={image === PLACEHOLDER ? '' : dish.name} draggable={false}
+					onError={image !== PLACEHOLDER ? () => setFailedImageSource(source) : undefined} />
 				<Button type="button" variant="catalogWhite" size="catalog36" className={styles.close} aria-label="Закрыть карточку" onClick={onDismiss}>
 					<X size={18} />
 				</Button>
@@ -75,17 +92,19 @@ export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: D
 						{metadata.length > 0 && <p className={styles.metadata}>{metadata.join(' · ')}</p>}
 					</header>
 					<div className={styles.contentBody}>
-						{description && <p className={styles.description}>{dish.description}</p>}
-						{dish.ingredients.length > 0 && <section className={styles.section}>
-							<h2>Состав</h2>
-							<div className={styles.ingredients}>{dish.ingredients.map(ingredient =>
-								<DishIngredientCard key={ingredient.id} name={ingredient.name} imageUrl={ingredient.imageUrl} />,
+						<DishDetailSection text={dish.description} />
+						{ingredients.length > 0 && <DishDetailSection title="Состав">
+							<div className={styles.ingredients}>{ingredients.map(ingredient =>
+								<DishIngredientCard key={ingredient.id} name={ingredient.name.trim()} imageUrl={ingredient.imageUrl} />,
 							)}</div>
-						</section>}
-						{dish.allergens.length > 0 && <section className={styles.section}>
-							<h2>Аллергены</h2>
-							<ul className={styles.allergens}>{dish.allergens.map(allergen => <li key={allergen.id}>{allergen.name}</li>)}</ul>
-						</section>}
+						</DishDetailSection>}
+						{allergens.length > 0 && <DishDetailSection title="Аллергены">
+							<ul className={styles.allergens} role="list">
+								{allergens.map(allergen => (
+									<li key={allergen.id}><Chip className={styles.allergen}>{allergen.name.trim()}</Chip></li>
+								))}
+							</ul>
+						</DishDetailSection>}
 					</div>
 				</> : <p role="status">Блюдо недоступно</p>}
 				<div className={styles.action}>

@@ -49,21 +49,38 @@
 	z-index: 1;
 	display: flex;
 	flex-direction: column;
-	gap: 9px;
+	gap: 3px;
 	margin-inline: calc(-1 * var(--content-inline-padding));
 	padding-inline: var(--content-inline-padding);
 	background: var(--card);
 	padding-bottom: 9px;
 }
-.heading h1 { font-size: 24px; font-weight: 800; line-height: 1.15; }
-.metadata { font-size: 12px; line-height: 1.4; color: var(--muted-foreground); }
-.description { white-space: pre-line; font-size: 14px; line-height: 1.5; }
+.heading h1 { font-size: 27px; font-weight: 700; line-height: 0.95; }
+.metadata {
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.5px;
+	color: color-mix(in srgb, var(--foreground) 60%, var(--card));
+}
+.description, .sectionText { white-space: pre-line; font-size: 14px; font-weight: 500; }
+.description { line-height: 1.4; }
+.sectionText { line-height: 1.45; color: var(--muted-foreground); }
 .section { display: flex; flex-direction: column; gap: 9px; }
-.section h2 { font-size: 18px; font-weight: 700; line-height: 1.3; }
+.section h2 { font-size: 19px; font-weight: 600; line-height: 1.3; }
 .ingredients { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
-.ingredients > div { min-width: 0; padding: 9px; }
-.ingredients img { max-width: 100%; }
-.ingredients span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .allergens { display: flex; flex-wrap: wrap; gap: 9px; }
-.allergens li { border-radius: 12px; background: var(--muted); padding: 6px 9px; font-size: 12px; }
+.allergens li { min-width: 0; max-width: 100%; }
+.allergen {
+	min-height: 27px;
+	max-width: 100%;
+	border-radius: 16px;
+	background: #e63e3ee6;
+	color: var(--card);
+	padding: 6px 9px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 15px;
+	white-space: normal;
+}
 .action { margin-top: auto; padding-top: 9px; }
