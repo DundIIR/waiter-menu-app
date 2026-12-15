@@ -6,13 +6,14 @@ import { BottomSheet } from '@/components/ui/bottom-sheet'
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import { formatDishPortion, formatDishPrice } from '../dishFormatting'
-import type { DishWithRelations } from '../types'
+import type { CatalogDishSummary, DishDetails } from '../types'
 import DishIngredientCard from './dishIngredientCard'
 import { getDishPhotoSnapOffset } from './dishDetailPhotoSnap'
 import styles from './dishDetailSheet.module.css'
 
 interface DishDetailSheetProps {
-	dish: DishWithRelations | null
+	dish: CatalogDishSummary | null
+	details: DishDetails | null
 	category?: string
 	open: boolean
 	onDismiss: () => void
@@ -35,7 +36,7 @@ function DishDetailSection({ title, text, children }: { title?: string; text?: s
 	)
 }
 
-export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: DishDetailSheetProps) {
+export function DishDetailSheet({ dish, details, category, open, onDismiss, onExited }: DishDetailSheetProps) {
 	const [failedImageSource, setFailedImageSource] = useState<string | null>(null)
 	const contentRef = useCallback((surface: HTMLDivElement | null) => {
 		const scrollport = surface?.parentElement
@@ -73,8 +74,8 @@ export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: D
 	const source = dish?.imageUrl?.trim() || PLACEHOLDER
 	const image = source === failedImageSource ? PLACEHOLDER : source
 	const metadata = dish ? [category?.trim(), formatDishPortion(dish.weight), formatDishPrice(dish.price)].filter(Boolean) : []
-	const ingredients = dish?.ingredients.filter(ingredient => ingredient.name.trim()) ?? []
-	const allergens = dish?.allergens.filter(allergen => allergen.name.trim()) ?? []
+	const ingredients = details?.ingredients.filter(ingredient => ingredient.name.trim()) ?? []
+	const allergens = details?.allergens.filter(allergen => allergen.name.trim()) ?? []
 	return (
 		<BottomSheet open={open} title={dish?.name || 'Карточка блюда'} onDismiss={onDismiss} onExited={onExited}
 			getScrollSnapOffset={dish ? getDishPhotoSnapOffset : undefined}>
@@ -92,7 +93,7 @@ export function DishDetailSheet({ dish, category, open, onDismiss, onExited }: D
 						{metadata.length > 0 && <p className={styles.metadata}>{metadata.join(' · ')}</p>}
 					</header>
 					<div className={styles.contentBody}>
-						<DishDetailSection text={dish.description} />
+						<DishDetailSection text={details?.description} />
 						{ingredients.length > 0 && <DishDetailSection title="Состав">
 							<div className={styles.ingredients}>{ingredients.map(ingredient =>
 								<DishIngredientCard key={ingredient.id} name={ingredient.name.trim()} imageUrl={ingredient.imageUrl} />,
