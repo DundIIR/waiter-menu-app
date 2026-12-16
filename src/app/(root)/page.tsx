@@ -3,6 +3,7 @@ import { findDishes } from '@/modules/catalog/server/findDishes'
 import { CatalogLoadError } from '@/modules/catalog/components/catalogLoadError'
 import { Suspense } from 'react'
 import { CatalogLoading } from '@/modules/catalog/components/catalogLoading'
+import { GikaWarmup } from '@/modules/catalog/components/gikaIllustration'
 import { parseDishId } from '@/modules/catalog/dishId'
 import { findDishDetails } from '@/modules/catalog/server/findDishDetails'
 import type { CatalogCategorySummary, InitialDishDetails } from '@/modules/catalog/types'
@@ -30,5 +31,8 @@ export default function Home({ searchParams }: { searchParams: Promise<{ item?: 
 		const id = parseDishId(item)
 		return id === null ? null : { id, result: findDishDetails(id) }
 	})
-	return <Suspense fallback={<CatalogLoading />}><CatalogContent catalog={catalog} initial={initial} /></Suspense>
+	return <>
+		<GikaWarmup />
+		<Suspense fallback={<CatalogLoading />}><CatalogContent catalog={catalog} initial={initial} /></Suspense>
+	</>
 }

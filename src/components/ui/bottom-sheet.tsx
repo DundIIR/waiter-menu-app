@@ -29,9 +29,11 @@ interface BottomSheetProps {
 	onDismiss: () => void
 	onExited: () => void
 	getScrollSnapOffset?: (scrollport: HTMLElement) => number | null
+	/** Temporarily freeze the scrollport without disabling sheet dismissal. */
+	scrollLocked?: boolean
 }
 
-export function BottomSheet({ open, title, children, onDismiss, onExited, getScrollSnapOffset }: BottomSheetProps) {
+export function BottomSheet({ open, title, children, onDismiss, onExited, getScrollSnapOffset, scrollLocked = false }: BottomSheetProps) {
 	const panelRef = useRef<HTMLDivElement>(null)
 	const scrollRef = useRef<HTMLDivElement>(null)
 	const handleRef = useRef<HTMLButtonElement>(null)
@@ -47,13 +49,18 @@ export function BottomSheet({ open, title, children, onDismiss, onExited, getScr
 	const [dragging, setDragging] = useState(false)
 	const active = useRef(false)
 	const snapFrame = useRef(0)
+	const scrollLockRef = useRef(scrollLocked)
+	scrollLockRef.current = scrollLocked
+	// Request transitions must not tear down an in-progress dismiss gesture.
+	const snapOffsetRef = useRef(getScrollSnapOffset)
+	snapOffsetRef.current = getScrollSnapOffset
 	active.current = open && phase === 'open'
 
 	useEffect(() => {
 		// Keep the background guarded for the entire mount, including the exit animation.
 		const canScrollInside = (target: EventTarget | null, deltaY: number) => {
 			const scrollport = scrollRef.current
-			if (!scrollport || !(target instanceof Node) || !scrollport.contains(target)) return false
+			if (scrollLockRef.current || !scrollport || !(target instanceof Node) || !scrollport.contains(target)) return false
 			const maxScrollTop = scrollport.scrollHeight - scrollport.clientHeight
 			if (maxScrollTop <= 0) return false
 			return deltaY < 0 ? scrollport.scrollTop > 0 : scrollport.scrollTop < maxScrollTop - 0.5
@@ -81,18 +88,41 @@ export function BottomSheet({ open, title, children, onDismiss, onExited, getScr
 				event.preventDefault()
 			}
 		}
+		const guardKeyScroll = (event: KeyboardEvent) => {
+			if (!event.cancelable || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+			const { key, target, shiftKey } = event
+			if (key === 'Tab') {
+				// Radix loops Tab inside the panel, but a removed or inert control can drop focus to body.
+				const focused = document.activeElement
+				if (panelRef.current && (!panelRef.current.contains(focused) || focused?.closest('[inert]'))) {
+					event.preventDefault()
+					handleRef.current?.focus({ preventScroll: true })
+				}
+				return
+			}
+			if (shiftKey && key !== ' ') return
+			if (target instanceof Element) {
+				if (target.closest('input, textarea, select') || (target instanceof HTMLElement && target.isContentEditable)) return
+				if (key === ' ' && target.closest('button, [role="button"]')) return
+			}
+			const up = ['ArrowUp', 'PageUp', 'Home'].includes(key) || (key === ' ' && shiftKey)
+			if (!up && !['ArrowDown', 'PageDown', 'End', ' '].includes(key)) return
+			if (!canScrollInside(target, up ? -1 : 1)) event.preventDefault()
+		}
 
 		document.addEventListener('touchstart', trackTouch, { capture: true, passive: true })
 		document.addEventListener('touchend', trackTouch, { capture: true, passive: true })
 		document.addEventListener('touchcancel', trackTouch, { capture: true, passive: true })
 		document.addEventListener('touchmove', guardTouchScroll, { capture: true, passive: false })
 		document.addEventListener('wheel', guardWheelScroll, { capture: true, passive: false })
+		document.addEventListener('keydown', guardKeyScroll)
 		return () => {
 			document.removeEventListener('touchstart', trackTouch, true)
 			document.removeEventListener('touchend', trackTouch, true)
 			document.removeEventListener('touchcancel', trackTouch, true)
 			document.removeEventListener('touchmove', guardTouchScroll, true)
 			document.removeEventListener('wheel', guardWheelScroll, true)
+			document.removeEventListener('keydown', guardKeyScroll)
 		}
 	}, [])
 
@@ -164,7 +194,7 @@ export function BottomSheet({ open, title, children, onDismiss, onExited, getScr
 			}
 			const startedAt = performance.now()
 			const animate = (now: number) => {
-				if (!active.current) return
+				if (!active.current || scrollLockRef.current) return
 				const progress = Math.min(1, (now - startedAt) / SNAP_DURATION_MS)
 				if (progress >= 1) {
 					complete()
@@ -193,7 +223,7 @@ export function BottomSheet({ open, title, children, onDismiss, onExited, getScr
 		const start = (x: number, y: number, fromHandle: boolean, target: EventTarget | null, fromTouch = false) => {
 			if (!active.current) return false
 			if (fromHandle) suppressHandleClick.current = false
-			const cover = fromTouch && !fromHandle ? getScrollSnapOffset?.(scrollport) ?? null : null
+			const cover = !scrollLockRef.current && fromTouch && !fromHandle ? snapOffsetRef.current?.(scrollport) ?? null : null
 			const interactive = !fromHandle && target instanceof Element && target.closest('button, a, input, textarea, select')
 			if (interactive && cover === null) return false
 			let collapsed = scrollport.hasAttribute(SNAP_COLLAPSED_ATTRIBUTE)
@@ -230,6 +260,7 @@ export function BottomSheet({ open, title, children, onDismiss, onExited, getScr
 				}
 			}
 			if (gesture.owner === 'snap' && gesture.snap) {
+				if (scrollLockRef.current) { cancelSnap(); gesture.owner = 'scroll'; return }
 				if (!event.cancelable) { cancelSnap(); finish(true); return }
 				// Reserve the directional touchmove before Safari commits it to native scrolling.
 				event.preventDefault()
@@ -304,7 +335,7 @@ export function BottomSheet({ open, title, children, onDismiss, onExited, getScr
 			window.removeEventListener('blur', interrupt)
 			document.removeEventListener('visibilitychange', visibility)
 		}
-	}, [phase, getScrollSnapOffset])
+	}, [phase])
 
 	const dismiss = () => { if (active.current) { active.current = false; callbacks.current.onDismiss() } }
 	const height = panelRef.current?.clientHeight || 1
@@ -325,6 +356,8 @@ export function BottomSheet({ open, title, children, onDismiss, onExited, getScr
 					onOpenAutoFocus={event => { event.preventDefault(); handleRef.current?.focus({ preventScroll: true }) }}
 					onCloseAutoFocus={event => {
 						event.preventDefault()
+						// Radix defers this callback; a replacement sheet may already own focus.
+						if (document.querySelector('[data-bottom-sheet]')) return
 						const target = returnFocus.current
 						if (target?.isConnected && target !== document.body && target !== document.documentElement && !target.closest('[inert]')) target.focus({ preventScroll: true })
 						else {
@@ -341,7 +374,7 @@ export function BottomSheet({ open, title, children, onDismiss, onExited, getScr
 					}}>
 						<span aria-hidden="true" />
 					</button>
-					<div ref={scrollRef} className={styles.scrollport} onScroll={event => syncSurfaceAtTop(event.currentTarget, panelRef.current)}>
+					<div ref={scrollRef} className={styles.scrollport} data-scroll-locked={scrollLocked ? "" : undefined} onScroll={event => syncSurfaceAtTop(event.currentTarget, panelRef.current)}>
 						{children}
 					</div>
 				</Dialog.Content>

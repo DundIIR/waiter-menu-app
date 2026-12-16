@@ -13,7 +13,7 @@ interface IProps {
 }
 
 const DESCRIPTION_COLLAPSED_LENGTH = 160
-const DISH_PLACEHOLDER = '/catalog/dish-placeholder.png'
+const DISH_PLACEHOLDER = '/catalog/dish-placeholder.webp'
 
 const DishView: FC<IProps> = ({ dish, className }): JSX.Element => {
 	const [descriptionExpanded, setDescriptionExpanded] = useState(false)

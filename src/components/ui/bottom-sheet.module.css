@@ -78,6 +78,11 @@
 }
 .scrollport::-webkit-scrollbar { display: none; }
 
+.scrollport[data-scroll-locked] {
+	overflow: hidden;
+	overflow: clip;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.panel, .overlay { transition: none; }
 }

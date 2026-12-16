@@ -3,12 +3,13 @@
 import { useEffect, useRef, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { StateScreen } from '@/components/ui/state-screen'
+import { GikaIllustration } from './gikaIllustration'
 
 /** Представление ошибки; источник данных и повтор передаются снаружи. */
 export function CatalogErrorState({ pending, onRetry }: { pending: boolean; onRetry: () => void }) {
 	return <div className="catalog-panel catalog-state-panel app-content-insets">
 		<StateScreen
-			illustration={<img src="/catalog/gika.png" alt="" width={260} height={260} className="aspect-square h-auto w-[260px] max-w-full object-contain" />}
+			illustration={<GikaIllustration size={260} />}
 			title="Ой, потеряли связь!"
 			description="Не получилось загрузить меню. Проверь подключение и попробуем ещё раз?"
 			role="alert"

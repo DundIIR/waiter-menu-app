@@ -48,6 +48,11 @@ export function getDishLocationId() {
 	return Number.isSafeInteger(id) ? id : null
 }
 
+/** До popstate адрес ещё старый: поздний ответ не должен отменять отложенное открытие. */
+export function isDishLocationActive(id: number) {
+	return !closing && getDishLocationId() === id
+}
+
 /** Некорректный выбор оставляет каталог без новой записи истории. */
 export function clearDishLocation() {
 	if (window.location.pathname !== '/' || !currentUrl().searchParams.has('item')) return

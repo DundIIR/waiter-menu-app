@@ -1,24 +1,23 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Search, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import type { CatalogCategory, CatalogDish } from '../catalogView'
 import { CatalogNavigation } from './catalogNavigation'
 import { CatalogEmpty } from './catalogEmpty'
+import { CatalogImage } from './catalogImage'
 import { showUnavailableToast } from '@/components/ui/app-toast'
 import { formatDishPrice } from '../dishFormatting'
 
 export function ProductCard({ dish, onSelect }: { dish: CatalogDish; onSelect?: (id: number) => void }) {
-	const [failed, setFailed] = useState(false)
-	const image = !failed && dish.imageUrl ? dish.imageUrl : '/catalog/dish-placeholder.png'
 	return (
 		<button type="button" onClick={() => onSelect?.(dish.id)} className="relative flex min-h-[167px] min-w-0 w-full flex-col text-left ">
 			<div className="absolute inset-x-0 bottom-0 top-[34px] rounded-[var(--catalog-radius)] bg-muted">
 				<div aria-hidden="true" className="absolute inset-x-0 top-[38px] h-[2px] bg-card" />
 			</div>
-			<img src={image} alt="" onError={() => setFailed(true)} className="relative mx-auto h-[82px] w-[calc(100%_-_20px)] object-contain" />
+			<CatalogImage src={dish.imageUrl} placeholder="dish" alt="" className="relative mx-auto h-[82px] w-[calc(100%_-_20px)] object-contain" />
 			<div className="relative -mt-[8px] flex w-full flex-1 flex-col gap-[9px] p-[9px]">
 				<span className="line-clamp-3 break-words text-[12px] font-semibold leading-[1.16] [overflow-wrap:anywhere]">{dish.name}</span>
 				<div className="mt-auto flex flex-wrap items-center justify-between gap-[3px]">
