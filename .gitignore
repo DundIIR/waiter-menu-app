@@ -12,6 +12,12 @@
 !/docs
 !AGENTS.md
 
+# Shared repo instructions and skills; leave other local agent files ignored.
+!/.agents/
+/.agents/*
+!/.agents/rules/
+!/.agents/skills/
+
 # testing
 /coverage
 

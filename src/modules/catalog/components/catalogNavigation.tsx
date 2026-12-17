@@ -14,7 +14,7 @@ export function CatalogNavigation({ categories, panelRef }: { categories: Catalo
 			<div className="catalog-navigation-surface app-content-insets">
 				<div className="catalog-home-slot" aria-hidden={!compact}>
 					<div className="catalog-home-clip">
-						<button type="button" onClick={scrollToTop} tabIndex={compact ? 0 : -1} aria-label="В начало каталога" className="flex size-[36px] items-center justify-center rounded-[9px] focus-visible:outline-2 focus-visible:outline-action-accent">
+						<button type="button" onClick={scrollToTop} tabIndex={compact ? 0 : -1} aria-label="В начало каталога" className="flex size-[36px] items-center justify-center rounded-[9px] ">
 							<Image src="/logo.svg" alt="" width={36} height={36} />
 						</button>
 					</div>
@@ -25,7 +25,7 @@ export function CatalogNavigation({ categories, panelRef }: { categories: Catalo
 							if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
 							event.preventDefault()
 							scrollToCategory(category.id)
-						}} className="shrink-0 rounded-full focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-action-accent">
+						}} className="shrink-0 rounded-full ">
 							<Chip active={activeId === category.id} className={`inline-grid px-[12px] text-foreground transition-[background-color] duration-[275ms] ease-in-out motion-reduce:transition-none ${activeId === category.id ? 'font-semibold' : 'font-medium'}`}>
 								<span aria-hidden="true" className="invisible col-start-1 row-start-1 font-medium">{category.name}</span>
 								<span aria-hidden="true" className="invisible col-start-1 row-start-1 font-semibold">{category.name}</span>

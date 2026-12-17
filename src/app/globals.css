@@ -3,6 +3,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Focus remains functional; its visual outline and ring are disabled application-wide. */
+*,
+*::before,
+*::after {
+	outline: none !important;
+}
+
+:focus,
+:focus-visible {
+	--tw-ring-shadow: 0 0 #0000 !important;
+	--tw-ring-offset-shadow: 0 0 #0000 !important;
+}
+
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -30,6 +43,9 @@
 
 :root {
 	/* Shared colors are supplied on html from src/lib/theme.ts, including Safari theme-color. */
+	--bottom-sheet-scrim: #16161688;
+	--browser-chrome-top: var(--background);
+	--browser-chrome-bottom: var(--card);
 	--shadow-soft: #201a121a;
 	--shadow-strong: #201a1224;
 	--shadow-toast: 0 6px 24px color-mix(in srgb, var(--foreground) 20%, transparent);
@@ -40,7 +56,7 @@
 	--catalog-section-gap: 27px;
 	--catalog-panel-radius: 32px;
 	--catalog-panel-bottom: 70px;
-	--catalog-actions-bottom: 36px;
+	--catalog-actions-bottom: 30px;
 	--catalog-actions-size: 54px;
 	--catalog-gap: 9px;
 	--catalog-radius: 12px;
@@ -68,6 +84,46 @@
 	--input: hsl(0 0% 90%);
 	--ring: hsl(24.6 95% 53.1%);
 	--radius: 1rem;
+}
+
+.browser-chrome-sample {
+	position: fixed;
+	left: 0;
+	right: 0;
+	height: 0;
+	z-index: 2147483647;
+	pointer-events: none;
+	border: 0;
+	box-shadow: none;
+	animation: none;
+	transition: none;
+	background-clip: text;
+	-webkit-background-clip: text;
+}
+
+.browser-chrome-sample--top {
+	top: 0;
+	background-color: var(--browser-chrome-top);
+}
+
+.browser-chrome-sample--bottom {
+	display: none;
+	bottom: 0;
+	background-color: var(--browser-chrome-bottom);
+}
+
+@supports (-webkit-touch-callout: none) {
+	@media (hover: none) and (pointer: coarse) {
+		/* Empty text clipping keeps the 11px WebKit color samples from painting. */
+		.browser-chrome-sample { height: 11px; }
+
+		:root:has([data-bottom-sheet]) {
+			/* Composite the opaque scrim RGB over the background at alpha 0x88 / 255. */
+			--browser-chrome-top: color-mix(in srgb, rgb(from var(--bottom-sheet-scrim) r g b / 1) 53.333333%, var(--background));
+
+			& .browser-chrome-sample--bottom { display: block; }
+		}
+	}
 }
 
 html,
@@ -174,6 +230,20 @@ body:has([data-catalog-loading='true']) {
 	background: var(--card);
 }
 
+/* Start at the panel edge and cover the pinned gap above scrolling dishes.
+   The negative margin keeps the categories at their original flow position. */
+.catalog-panel:has(> .catalog-navigation)::before {
+	content: '';
+	display: block;
+	position: sticky;
+	top: 0;
+	height: var(--catalog-sticky-top);
+	margin-block-end: calc(0px - var(--catalog-sticky-top));
+	z-index: 1;
+	background: var(--background);
+	pointer-events: none;
+}
+
 /* Native category links need space for the sticky inset and the 36 px rail with two paddings. */
 .catalog-panel section[id^='category-'] {
 	scroll-margin-top: calc(var(--catalog-sticky-top) + 36px + 2 * var(--catalog-padding));
@@ -211,16 +281,16 @@ body:has([data-catalog-loading='true']) {
 	background: var(--card);
 }
 
-/* Keep the in-app pinned gap and rounded corners clear of scrolling content. */
+/* Keep the background behind the rounded navigation corners. */
 .catalog-navigation::before {
 	content: '';
 	position: absolute;
 	inset-inline: 0;
 	bottom: 0;
-	height: calc(100% + var(--catalog-sticky-top));
+	height: 100%;
 	z-index: -1;
 	background: var(--background);
-	opacity: 0;
+	opacity: 1;
 }
 
 .catalog-navigation::after {
@@ -230,10 +300,6 @@ body:has([data-catalog-loading='true']) {
 	z-index: -1;
 	border-radius: inherit;
 	background: var(--muted);
-}
-
-.catalog-navigation[data-compact='true']::before {
-	opacity: 1;
 }
 
 .catalog-home-slot {
@@ -315,7 +381,7 @@ body:has([data-catalog-loading='true']) {
 	left: 50%;
 	width: min(100%, var(--app-max-width));
 	transform: translateX(-50%);
-	padding-right: max(var(--catalog-padding), var(--app-safe-right));
+	padding-right: max(30px, var(--app-safe-right));
 	bottom: calc(var(--catalog-actions-bottom) + env(safe-area-inset-bottom, 0px));
 	z-index: 10;
 	display: flex;

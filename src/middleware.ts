@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export function middleware(request: NextRequest) {
 	const path = request.nextUrl.pathname.replace(/\/+$/, '')
-	if (path === '/api/dishes' && request.method === 'GET') return NextResponse.next()
+	if (request.method === 'GET' && /^\/api\/dishes(?:\/[^/]+)?$/.test(path)) return NextResponse.next()
 	return NextResponse.json({ message: 'Маршрут недоступен' }, { status: 404 })
 }
 
