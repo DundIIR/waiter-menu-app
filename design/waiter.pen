@@ -11315,8 +11315,8 @@
         {
           "type": "frame",
           "id": "jLlxa",
-          "x": 2440,
-          "y": 2114,
+          "x": 2630,
+          "y": 2133,
           "name": "Авторизован - АДМИНИСТРАТОР",
           "width": "fill_container(4541)",
           "height": "fill_container(2195)",
@@ -11769,6 +11769,9 @@
                             },
                             "t2GEO": {
                               "enabled": true
+                            },
+                            "YGFx5": {
+                              "enabled": false
                             }
                           }
                         },
@@ -14517,9 +14520,46 @@
                         "size": "44",
                         "shadow": "off"
                       },
+                      "fill": [
+                        "$button-surface-white",
+                        {
+                          "type": "shader",
+                          "enabled": "$glass-enabled",
+                          "url": "shaders/waiter-button-glass-pill.glsl",
+                          "uniforms": {
+                            "u_background": "pencil:background"
+                          }
+                        },
+                        {
+                          "type": "gradient",
+                          "gradientType": "linear",
+                          "enabled": "$glass-enabled",
+                          "rotation": 135,
+                          "size": {
+                            "height": 1
+                          },
+                          "colors": [
+                            {
+                              "color": "#FFFFFF30",
+                              "position": 0
+                            },
+                            {
+                              "color": "#FFFFFF00",
+                              "position": 0.5
+                            },
+                            {
+                              "color": "#0000000C",
+                              "position": 1
+                            }
+                          ]
+                        }
+                      ],
+                      "context": "Отменить редактирование; закрытие без сохранения отбрасывает изменения.",
                       "descendants": {
                         "P7XRiT": {
-                          "icon": "x"
+                          "icon": "undo-2",
+                          "width": 20,
+                          "height": 20
                         }
                       }
                     }
@@ -16009,6 +16049,7 @@
                           "variant": {
                             "size": "44"
                           },
+                          "enabled": false,
                           "descendants": {
                             "P7XRiT": {
                               "width": 20,
@@ -16036,7 +16077,6 @@
                           "name": "Действия администратора в шапке",
                           "width": 354,
                           "height": 45,
-                          "justifyContent": "end",
                           "alignItems": "center",
                           "children": [
                             {
@@ -16045,18 +16085,43 @@
                               "ref": "BrCPr",
                               "name": "Редактировать блюдо",
                               "variant": {
-                                "type": "text",
-                                "size": "35",
+                                "type": "icon",
+                                "size": "44",
                                 "shadow": "off"
                               },
                               "context": "Единственное отличие от гостевой детализации. Ведёт в существующий режим редактирования W7jD2N / S36Pg с общей формой vAJC9.",
+                              "fill": [
+                                "$button-surface-accent",
+                                {
+                                  "type": "gradient",
+                                  "gradientType": "linear",
+                                  "enabled": "$glass-enabled",
+                                  "rotation": 135,
+                                  "size": {
+                                    "height": 1
+                                  },
+                                  "colors": [
+                                    {
+                                      "color": "#FFFFFF30",
+                                      "position": 0
+                                    },
+                                    {
+                                      "color": "#FFFFFF00",
+                                      "position": 0.5
+                                    },
+                                    {
+                                      "color": "#0000000C",
+                                      "position": 1
+                                    }
+                                  ]
+                                }
+                              ],
                               "descendants": {
-                                "I08A5": {
-                                  "enabled": true,
-                                  "icon": "pencil"
-                                },
-                                "Lq8wv": {
-                                  "content": "Редактировать"
+                                "P7XRiT": {
+                                  "icon": "pencil-line",
+                                  "width": 20,
+                                  "height": 20,
+                                  "fill": "$button-content-accent"
                                 }
                               }
                             }
