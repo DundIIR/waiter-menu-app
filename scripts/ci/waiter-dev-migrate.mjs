@@ -1,6 +1,6 @@
 /**
- * Release-only contract: exact operator DSN on stdin from the pinned migration-only
- * Lockbox version. Never use as an app entrypoint. No seed/reset/resolve.
+ * Release-only contract: attested DSN on stdin from the GitHub Environment secret.
+ * Never use as an app entrypoint. No seed/reset/resolve.
  * Prisma 6 CLI: https://www.prisma.io/docs/orm/v6/reference/prisma-cli-reference
  */
 import { spawnSync } from 'node:child_process'

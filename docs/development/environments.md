@@ -4,6 +4,8 @@
 
 [Постоянный HTTPS Waiter Dev](https://bbavg8ffs3t0nlqk65r7.containers.yandexcloud.net/) работает на YSC 0.1.82. Это отдельный Dev со своей Prisma Postgres (Frankfurt Free), не локальный Postgres и не Railway/Production. Runtime использует pooled strict TLS и Lockbox; миграционный шаг — отдельный прямой credential, только Dev и только согласованные pending. Seed в CI не запускается. Ревизия приложения откатывается и восстанавливается по ID без изменения БД; [проверенный порядок отката](../tasks/5.4.6-waiter-dev-ci-cd-verification.md). Подробнее [рабочая конфигурация](../tasks/5.4.4-waiter-dev-deploy.md) и [проверка CD](../tasks/5.4.6-waiter-dev-ci-cd-verification.md).
 
+С 5.4.7 прямой credential для CI хранится в GitHub Environment `waiter-dev-migrate` как `DIRECT_URL`; Yandex OIDC и Lockbox нужны для публикации/деплоя и runtime, не для migrate. [Ограничения, возврат и кандидаты на отключение](../tasks/5.4.7-dev-migration-secret.md).
+
 Раздел Railway ниже — историческая инструкция, не команда для текущего Dev. GitHub-автодеплой старого Railway Dev отключён; ресурсы и привязку не удаляли.
 
 ## Ручной seed Railway Dev (исторический)
