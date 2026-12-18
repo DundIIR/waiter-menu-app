@@ -33,16 +33,60 @@ function tool(bin, args, { input, extra = {}, soft = false, timeout = 120000 } =
   need(soft || r.status === 0, 'child-failed')
   return r
 }
-async function request(url, init = {}, limit = 2 ** 22) {
-  const r = await fetch(url, { ...init, redirect: 'error', signal: AbortSignal.timeout(45000) })
-  need(r.ok, 'http-' + r.status)
+const phases = new Set(['release', 'baseline', 'before-submit', 'candidate', 'rollback'])
+const routes = Object.freeze({
+  'github-ref':'github-api',
+  'github-oidc':'github-actions-oidc',
+  'iam-exchange':'yandex-iam-sts',
+  'migration-payload':'yandex-lockbox',
+  'container-get':'yandex-serverless-containers-api',
+  'revision-list':'yandex-serverless-containers-api',
+  'revision-get':'yandex-serverless-containers-api',
+  'revision-deploy':'yandex-serverless-containers-api',
+  'operation-get':'yandex-operation-api',
+  'catalog-html':'waiter-dev-public-https',
+  'catalog-api':'waiter-dev-public-https',
+  'catalog-asset':'waiter-dev-public-https'
+})
+function diagnostic(route, phase, code) {
+  need(Object.hasOwn(routes, route) && phases.has(phase), 'invalid-request-label')
+  return phase + '/' + routes[route] + '/' + route + ': ' + code
+}
+export async function request(url, init, route, phase = 'release', fetcher = fetch) {
+  const fail = code => new Stop(diagnostic(route, phase, code))
+  diagnostic(route, phase, '')
+  let r
+  try {
+    r = await fetcher(url, { ...init, redirect: 'error', signal: AbortSignal.timeout(45000) })
+  } catch {
+    throw fail('transport-error')
+  }
+  if (!r.ok) {
+    // Don't read/log provider error bodies or headers. Even endpoints may include sensitive identifiers.
+    throw fail(Number.isInteger(r.status) && r.status >= 100 && r.status <= 599 ? 'http-' + r.status : 'http-error')
+  }
   const parts = []; let n = 0
-  for await (const part of r.body) {
-    n += part.length; need(n <= limit, 'response-too-large'); parts.push(part)
+  try {
+    for await (const part of r.body) {
+      n += part.length
+      if (n > 2 ** 22) throw fail('response-too-large')
+      parts.push(part)
+    }
+  } catch (e) {
+    throw e instanceof Stop ? e : fail('response-read-error')
   }
   return { data: Buffer.concat(parts), type: r.headers.get('content-type') || '' }
 }
-async function json(url, init) { return JSON.parse((await request(url, init)).data.toString('utf8')) }
+async function json(url, init, route, phase = 'release') {
+  const {data} = await request(url, init, route, phase)
+  try {
+    return JSON.parse(data.toString('utf8'))
+  } catch {
+    throw new Stop(diagnostic(route, phase, 'invalid-json'))
+  }
+}
+function checkpoint(step) { console.log('Waiter Dev checkpoint: ' + step) }
+function safeCode(e) { return e instanceof Stop ? e.message : 'unverified-outcome' }
 
 export function context(e, mode, checkout) {
   need(['publish', 'migrate', 'deploy'].includes(mode), 'unknown-command')
@@ -54,7 +98,7 @@ export function context(e, mode, checkout) {
 }
 async function liveHead(sha) {
   const ref = await json('https://api.github.com/repos/' + repo + '/git/ref/heads/dev', { headers: {
-    ...bearer(env.GH_TOKEN), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } })
+    ...bearer(env.GH_TOKEN), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' } }, 'github-ref')
   need(ref.ref === branch && ref.object?.type === 'commit' && ref.object.sha === sha, 'stale-dev-head')
 }
 export function checkClaims(p, aud, ctx, now = Date.now() / 1000) {
@@ -79,13 +123,13 @@ async function iam(ctx) {
   need(sa !== runtime, 'runtime-identity-forbidden')
   const url = requestEndpoint(env.ACTIONS_ID_TOKEN_REQUEST_URL)
   url.searchParams.set('audience', aud)
-  const jwt = token((await json(url, { headers: bearer(env.ACTIONS_ID_TOKEN_REQUEST_TOKEN) })).value)
+  const jwt = token((await json(url, { headers: bearer(env.ACTIONS_ID_TOKEN_REQUEST_TOKEN) }, 'github-oidc')).value)
   const parts = jwt.split('.'); need(parts.length === 3 && parts.every(p => /^[A-Za-z0-9_-]+$/.test(p)), 'invalid-oidc-token')
   // This is a local policy check; the federation verifies the signature against the issuer's JWKS.
   checkClaims(JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')), aud, ctx)
   const result = await json('https://auth.yandex.cloud/oauth/token', { method: 'POST', body: new URLSearchParams({
     grant_type:'urn:ietf:params:oauth:grant-type:token-exchange', requested_token_type:'urn:ietf:params:oauth:token-type:access_token',
-    audience:sa, subject_token:jwt, subject_token_type:'urn:ietf:params:oauth:token-type:id_token' }) })
+    audience:sa, subject_token:jwt, subject_token_type:'urn:ietf:params:oauth:token-type:id_token' }) }, 'iam-exchange')
   need(result.token_type?.toLowerCase() === 'bearer', 'exchange-failed')
   return token(result.access_token)
 }
@@ -150,7 +194,7 @@ async function migrate(ctx) {
   const sid = id(env.WAITER_DEV_MIGRATION_LOCKBOX_ID), ver = id(env.WAITER_DEV_MIGRATION_LOCKBOX_VERSION)
   need(sid === 'e6q6s9p9ndmu9r0bqcc6' && ver === 'e6qn0ti7q610hs8igngp', 'migration-secret-pin-mismatch')
   const t = await iam(ctx)
-  const data = await json('https://payload.lockbox.api.cloud.yandex.net/lockbox/v1/secrets/' + sid + '/payload?versionId=' + ver, {headers:bearer(t)})
+  const data = await json('https://payload.lockbox.api.cloud.yandex.net/lockbox/v1/secrets/' + sid + '/payload?versionId=' + ver, {headers:bearer(t)}, 'migration-payload')
   need(data.versionId === ver && data.entries?.length === 1 && data.entries[0].key === 'DIRECT_URL' &&
     typeof data.entries[0].textValue === 'string', 'migration-secret-shape')
   await liveHead(ctx.sha)
@@ -182,86 +226,100 @@ export function compatible(rev) {
     rev.secrets?.length === refs.length && refs.every(r => rev.secrets.some(v => isDeepStrictEqual(v,r))), 'active-config-drift')
   return dig
 }
-async function active(t) {
+async function active(t,phase) {
   const opt = {headers:bearer(t)}
-  const ct = await json(api + '/containers/' + container, opt)
+  const ct = await json(api + '/containers/' + container, opt, 'container-get', phase)
   need(ct.id === container && ct.folderId === folder && ct.name === 'waiter-dev' && ct.status === 'ACTIVE' &&
     typeof ct.url === 'string' && ct.url.replace(/\/$/,'') === base, 'wrong-container')
   const rows = []; let page = ''
   for (let i=0;i<20;i++) {
     const params = new URLSearchParams({containerId:container,pageSize:'100'})
     if (page) params.set('pageToken',page)
-    const result = await json(api + '/revisions?' + params, opt)
+    const result = await json(api + '/revisions?' + params, opt, 'revision-list', phase)
     need(Array.isArray(result.revisions), 'revision-list-invalid')
     need(!result.revisions.some(r=>r.status==='PROVISIONING' || r.status==='CREATING'), 'another-operation-running')
     rows.push(...result.revisions.filter(r=>r.status==='ACTIVE')); page = result.nextPageToken || ''
     if (!page) break
   }
   need(!page && rows.length===1, 'ambiguous-active-revision')
-  return json(api + '/revisions/' + id(rows[0].id),opt)
+  const rev = await json(api + '/revisions/' + id(rows[0].id),opt,'revision-get',phase)
+  checkpoint(phase + ': ysc-container-and-active-revision-read')
+  return rev
 }
-async function activate(t,dig) {
+async function activate(t,dig,phase) {
   // Mutation is issued once. Timeout/ambiguous completion requires manual reconciliation.
-  const op = await json(api + '/revisions:deploy',{method:'POST',headers:{...bearer(t),'Content-Type':'application/json'},body:JSON.stringify(spec(dig))})
+  const op = await json(api + '/revisions:deploy',{method:'POST',headers:{...bearer(t),'Content-Type':'application/json'},body:JSON.stringify(spec(dig))}, 'revision-deploy', phase)
   const opId = id(op.id)
+  checkpoint(phase + ': ysc-revision-submission-accepted')
   for (let i=0;i<60;i++) {
-    const state = await json('https://operation.api.cloud.yandex.net/operations/' + opId,{headers:bearer(t)})
+    const state = await json('https://operation.api.cloud.yandex.net/operations/' + opId,{headers:bearer(t)},'operation-get',phase)
     need(state.id === opId, 'unexpected-operation')
     if (state.done) {
-      need(!state.error && state.response?.containerId === container, 'operation-not-successful')
-      return id(state.response.id)
+      if (state.error) {
+        const c = state.error.code
+        const safe = Number.isInteger(c) && c >= 1 && c <= 16 ? 'operation-grpc-' + c : 'operation-error'
+        throw new Stop(diagnostic('operation-get',phase,safe))
+      }
+      need(state.response?.containerId === container, diagnostic('operation-get',phase,'operation-response-mismatch'))
+      const revisionId = id(state.response.id)
+      checkpoint(phase + ': ysc-revision-operation-completed')
+      return revisionId
     }
     await sleep(2500)
   }
   throw new Stop('operation-outcome-unknown')
 }
-async function smoke() {
-  const home = await request(base + '/')
+async function smoke(phase) {
+  const home = await request(base + '/',undefined,'catalog-html',phase)
   const body = home.data.toString('utf8')
   need(home.type.includes('text/html') && /id="category-[^"]+"/.test(body) && /\/_next\/static\//.test(body), 'catalog-smoke')
-  const dishes = await json(base + '/api/dishes')
+  const dishes = await json(base + '/api/dishes',undefined,'catalog-api',phase)
   need(Array.isArray(dishes) && dishes.some(d => typeof d.name === 'string' && d.name.length > 0 && d.isPublished === true), 'db-api-smoke')
-  const asset = await request(base + '/catalog/gika.webp')
+  const asset = await request(base + '/catalog/gika.webp',undefined,'catalog-asset',phase)
   need(asset.type.includes('image/webp') && asset.data.subarray(0,4).toString()==='RIFF' &&
     asset.data.subarray(8,12).toString()==='WEBP', 'asset-smoke')
+  checkpoint(phase + ': public-smoke-ok')
 }
 
 // Dependencies are injected for deterministic failure/rollback tests. Production calls only the fixed Dev APIs above.
 export async function rollForward(digest, ops) {
-  const prior = await ops.active()
+  const prior = await ops.active('baseline')
   const old = compatible(prior)
   await ops.verifyOld(prior, old)
-  await ops.smoke()
+  await ops.smoke('baseline')
   if (old === digest) return 'already-active-and-healthy'
   await ops.head()
-  const unchanged = await ops.active()
+  const unchanged = await ops.active('before-submit')
   need(unchanged.id === prior.id && compatible(unchanged) === old, 'baseline-changed')
-  const candidate = await ops.activate(digest)
+  const candidate = await ops.activate(digest,'candidate')
   // Never guess the revision ID or retry a mutation after an unknown operation result.
-  let current = await ops.active()
+  let current = await ops.active('candidate')
   need(current.id === candidate, 'candidate-not-active')
   try {
     need(compatible(current) === digest, 'candidate-digest-drift')
-    await ops.smoke()
-    current = await ops.active()
+    await ops.smoke('candidate')
+    current = await ops.active('candidate')
     need(current.id === candidate && compatible(current) === digest, 'candidate-changed')
     return 'deployed-and-healthy'
-  } catch {
+  } catch (e) {
+    ops.note?.('candidate failed: ' + safeCode(e))
     // Requires an exclusively managed container; external writes are not CAS-protected by YSC.
     // A newer Git head is not a newer serving revision. Never leave a broken candidate solely for that reason.
-    current = await ops.active()
+    current = await ops.active('rollback')
     need(current.id === candidate && current.status === 'ACTIVE' && current.image?.imageUrl === image + '@' + digest, 'manual-reconciliation-required')
-    const restored = await ops.activate(old)
-    const actual = await ops.active()
+    const restored = await ops.activate(old,'rollback')
+    const actual = await ops.active('rollback')
     need(actual.id === restored && compatible(actual) === old, 'rollback-not-confirmed')
-    await ops.smoke()
+    await ops.smoke('rollback')
     throw new Stop('smoke-failed-prior-image-restored')
   }
 }
 async function deploy(ctx) {
   const digest = checkedDigest(env.WAITER_PUBLISHED_DIGEST), t = await iam(ctx)
+  checkpoint('deploy-identity-exchanged')
   await registry(t, async auth => {
     verifyRegistry(auth,ctx.sha,digest)
+    checkpoint('candidate-registry-digest-and-revision-label-verified')
     const verifyOld = async (rev, old) => {
       if (rev.id === bootstrapId) need(old === bootstrapDigest, 'bootstrap-image-mismatch')
       if (old === bootstrapDigest) {
@@ -272,8 +330,9 @@ async function deploy(ctx) {
         need(previous.digest === old && shaRx.test(previous.sha), 'previous-image-not-traceable')
         verifyRegistry(auth,previous.sha,old)
       }
+      checkpoint('baseline-registry-digest-verified')
     }
-    const result = await rollForward(digest,{active:()=>active(t),verifyOld,smoke,head:()=>liveHead(ctx.sha),activate:d=>activate(t,d)})
+    const result = await rollForward(digest,{active:phase=>active(t,phase),verifyOld,smoke,head:()=>liveHead(ctx.sha),activate:(d,phase)=>activate(t,d,phase),note:checkpoint})
     console.log('Waiter Dev: ' + result + '; verified commit=' + ctx.sha + ' digest=' + digest)
   })
 }
@@ -287,5 +346,5 @@ async function main(mode) {
   console.log('Waiter Dev ' + mode + ': verified.')
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main(process.argv[2]).catch(e => { console.error('Waiter Dev release stopped: ' + (e instanceof Stop ? e.message : 'unverified-outcome')); process.exitCode = 1 })
+  main(process.argv[2]).catch(e => { console.error('Waiter Dev release stopped: ' + safeCode(e)); process.exitCode = 1 })
 }

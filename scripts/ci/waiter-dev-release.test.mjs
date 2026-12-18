@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { checkClaims, checkedImage, compatible, context, requestEndpoint, rollForward, spec } from './waiter-dev-release.mjs'
+import { checkClaims, checkedImage, compatible, context, request, requestEndpoint, rollForward, spec } from './waiter-dev-release.mjs'
 
 const sha = '9'.repeat(40), old = 'sha256:' + 'd'.repeat(64), next = 'sha256:' + 'a'.repeat(64)
 const push = { GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'DundIIR/waiter-menu-app',GITHUB_REPOSITORY_ID:'1303114442',
@@ -86,4 +86,27 @@ test('OCI: binds SHA label and linux/amd64 config blob digest to the unmodified 
   assert.throws(()=>checkedImage(manifest,config,'1'.repeat(40)),/label-or-platform/)
   assert.throws(()=>checkedImage(manifest,Buffer.concat([config,Buffer.from('\n')]),sha),/config-digest-mismatch/)
   assert.throws(()=>checkedImage(Buffer.from('{"schemaVersion":2,"manifests":[]}'),config,sha),/single-oci/)
+})
+
+test('HTTP diagnostics report only fixed phase, domain category, route category and status',async()=>{
+  const fakeUrl='https://cloud.example/secret-id?token=fake-request-token'
+  await assert.rejects(request(fakeUrl,{headers:{Authorization:'Bearer fake-authorization'}},'revision-deploy','candidate',async (seen, options)=>{
+    assert.equal(seen,fakeUrl)
+    assert.equal(options.redirect,'error')
+    return {
+      ok:false,status:403,
+      get body() { throw new Error('redacted-response') },
+      get headers() { throw new Error('redacted-headers') }
+    }
+  }), {message:'candidate/yandex-serverless-containers-api/revision-deploy: http-403'})
+  await assert.rejects(request(fakeUrl,{},'operation-get','rollback',async()=>{
+    throw new Error('wrapped fake-request-token')
+  }), {message:'rollback/yandex-operation-api/operation-get: transport-error'})
+  await assert.rejects(request(fakeUrl,{},'catalog-html','baseline',async()=>new Response('private response body',{status:403})),
+    {message:'baseline/waiter-dev-public-https/catalog-html: http-403'})
+})
+test('unrecognized diagnostic labels are rejected before reaching transport',async()=>{
+  await assert.rejects(request('https://cloud.example',{},'arbitrary-query','release',async()=>{
+    assert.fail('transport was invoked')
+  }), {message:'invalid-request-label'})
 })
