@@ -1,0 +1,67 @@
+# Review template only: do not deploy without separate approval and explicit verified IDs.
+openapi: 3.0.0
+info:
+  title: Waiter temporary transport probe
+  version: 1.0.0
+# Public client access is intentional only for the approved short test window.
+security: []
+paths:
+  /:
+    get:
+      responses:
+        '200':
+          description: Uncached HTML stream
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: '__VERIFIED_PROBE_CONTAINER_ID__'
+        service_account_id: '__VERIFIED_PROBE_GATEWAY_SA_ID__'
+  /status:
+    get:
+      responses:
+        '409':
+          description: Synthetic conflict
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: '__VERIFIED_PROBE_CONTAINER_ID__'
+        service_account_id: '__VERIFIED_PROBE_GATEWAY_SA_ID__'
+  /redirect:
+    get:
+      responses:
+        '307':
+          description: Relative redirect
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: '__VERIFIED_PROBE_CONTAINER_ID__'
+        service_account_id: '__VERIFIED_PROBE_GATEWAY_SA_ID__'
+  /session:
+    get:
+      responses:
+        '200':
+          description: Synthetic session
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: '__VERIFIED_PROBE_CONTAINER_ID__'
+        service_account_id: '__VERIFIED_PROBE_GATEWAY_SA_ID__'
+    post:
+      responses:
+        '200':
+          description: Create or clear synthetic cookie
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: '__VERIFIED_PROBE_CONTAINER_ID__'
+        service_account_id: '__VERIFIED_PROBE_GATEWAY_SA_ID__'
+  /_next/static/{file+}:
+    get:
+      parameters:
+        - name: file
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Next.js build asset
+      x-yc-apigateway-integration:
+        type: serverless_containers
+        container_id: '__VERIFIED_PROBE_CONTAINER_ID__'
+        service_account_id: '__VERIFIED_PROBE_GATEWAY_SA_ID__'
