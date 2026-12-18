@@ -52,6 +52,78 @@ function diagnostic(route, phase, code) {
   need(Object.hasOwn(routes, route) && phases.has(phase), 'invalid-request-label')
   return phase + '/' + routes[route] + '/' + route + ': ' + code
 }
+const uuidRx = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
+const errorReasons = new Map([
+  ['PERMISSION_DENIED','permission-denied'], ['ACCESS_DENIED','access-denied'],
+  ['IAM_PERMISSION_DENIED','iam-permission-denied'], ['IAM_PERMISSION_MISSING','iam-permission-missing'],
+  ['RESOURCE_NOT_FOUND','resource-not-found'], ['SECURITY_POLICY_VIOLATION','security-policy'],
+  ['SERVICE_DISABLED','service-disabled'], ['BILLING_ACCOUNT_INACTIVE','billing-inactive']
+])
+const errorResources = new Map([
+  ['serviceAccount','service-account'], ['iam.serviceAccount','service-account'],
+  ['yandex.cloud.iam.v1.ServiceAccount','service-account'],
+  ['yandex.cloud.serverless.containers.v1.Container','serverless-container'],
+  ['yandex.cloud.resourcemanager.v1.Folder','folder'],
+  ['yandex.cloud.lockbox.v1.Secret','lockbox-secret'],
+  ['yandex.cloud.cloudregistry.v1.Registry','registry'],
+  ['yandex.cloud.containerregistry.v1.Registry','registry']
+])
+function correlationId(value) { return typeof value === 'string' && value.length === 36 && uuidRx.test(value) ? value : undefined }
+async function boundedStatus(r) {
+  const maxBytes = 16 * 1024
+  const type = r.headers.get('content-type')?.split(';',1)[0].trim().toLowerCase()
+  if (!r.body) return null
+  if (type && type !== 'application/json' && type !== 'application/problem+json') {
+    void r.body.cancel().catch(() => {})
+    return null
+  }
+  const reader = r.body.getReader()
+  let complete = false
+  let size = 0
+  const chunks = []
+  try {
+    for (;;) {
+      const {done,value} = await reader.read()
+      if (done) { complete = true; break }
+      size += value.byteLength
+      if (size > maxBytes) return null
+      chunks.push(value)
+    }
+    const result = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+    return result && typeof result === 'object' && !Array.isArray(result) ? result : null
+  } finally {
+    if (!complete) void reader.cancel().catch(() => {})
+    reader.releaseLock()
+  }
+}
+async function revisionDenial(r) {
+  let cid
+  try { cid = correlationId(r.headers.get('x-request-id')) } catch { /* Missing diagnostic header. */ }
+  let detail = []
+  try {
+    // Official REST errors use google.rpc.Status. Never emit message, arbitrary strings, or resource IDs.
+    const status = await boundedStatus(r)
+    if (Number.isInteger(status?.code) && status.code >= 1 && status.code <= 16) detail.push('grpc=' + status.code)
+    const reasons = new Set(), resources = new Set()
+    for (const info of Array.isArray(status?.details) ? status.details.slice(0,16) : []) {
+      if (info?.['@type'] === 'type.googleapis.com/google.rpc.RequestInfo') cid ??= correlationId(info.requestId)
+      if (info?.['@type'] === 'type.googleapis.com/google.rpc.ErrorInfo') {
+        if (errorReasons.has(info.reason)) reasons.add(errorReasons.get(info.reason))
+        if (errorResources.has(info.metadata?.resourceType)) resources.add(errorResources.get(info.metadata.resourceType))
+      }
+      if (info?.['@type'] === 'type.googleapis.com/google.rpc.ResourceInfo' && errorResources.has(info.resourceType)) {
+        resources.add(errorResources.get(info.resourceType))
+      }
+    }
+    if (reasons.size === 1) detail.push('reason=' + [...reasons][0])
+    if (resources.size === 1) detail.push('resource-type=' + [...resources][0])
+  } catch {
+    // Best-effort diagnostics must not hide the original HTTP failure.
+    detail = []
+  }
+  if (cid) detail.push('request-id=' + cid)
+  return detail.length ? ' [' + detail.join(', ') + ']' : ''
+}
 export async function request(url, init, route, phase = 'release', fetcher = fetch) {
   const fail = code => new Stop(diagnostic(route, phase, code))
   diagnostic(route, phase, '')
@@ -62,8 +134,10 @@ export async function request(url, init, route, phase = 'release', fetcher = fet
     throw fail('transport-error')
   }
   if (!r.ok) {
-    // Don't read/log provider error bodies or headers. Even endpoints may include sensitive identifiers.
-    throw fail(Number.isInteger(r.status) && r.status >= 100 && r.status <= 599 ? 'http-' + r.status : 'http-error')
+    const code = Number.isInteger(r.status) && r.status >= 100 && r.status <= 599 ? 'http-' + r.status : 'http-error'
+    const details = r.status === 403 && url === api + '/revisions:deploy' && init?.method === 'POST' &&
+      route === 'revision-deploy' && (phase === 'candidate' || phase === 'rollback') ? await revisionDenial(r) : ''
+    throw fail(code + details)
   }
   const parts = []; let n = 0
   try {

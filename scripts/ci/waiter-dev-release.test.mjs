@@ -110,3 +110,45 @@ test('unrecognized diagnostic labels are rejected before reaching transport',asy
     assert.fail('transport was invoked')
   }), {message:'invalid-request-label'})
 })
+
+const deployApi='https://serverless-containers.api.cloud.yandex.net/containers/v1/revisions:deploy'
+const correlation='e38e71c3-adc6-4584-98a4-b0f103d55f61'
+const denialPrefix='candidate/yandex-serverless-containers-api/revision-deploy: http-403'
+const providerError=(details,headers={},code=7)=>new Response(JSON.stringify({
+  code, message:'Bearer something only the provider may see https://internal.example/secret', details
+}),{status:403,headers:{'content-type':'application/json',...headers}})
+const errorInfo = 'type.googleapis.com/google.rpc.ErrorInfo'
+const requestInfo = 'type.googleapis.com/google.rpc.RequestInfo'
+test('only exact YSC revision POST 403 can expose a validated request id and mapped diagnostics',async()=>{
+  const rsp=providerError([
+    {'@type':errorInfo,reason:'IAM_PERMISSION_DENIED',domain:'never-log-this.example',metadata:{resourceType:'iam.serviceAccount',resourceId:'never-log-this-resource'}},
+    {'@type':requestInfo, requestId:'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'}
+  ],{'x-request-id':correlation,'x-token':'never-log-this-token'})
+  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>rsp),
+    {message:denialPrefix + ' [grpc=7, reason=iam-permission-denied, resource-type=service-account, request-id=' + correlation + ']'})
+  const reconstructed=providerError([{'@type':requestInfo,requestId:correlation},
+    {'@type':errorInfo,reason:'SENSITIVE_UNKNOWN_DETAIL',metadata:{resourceType:'arbitrary-secret'}}],
+  {'x-request-id':'opaque-name-or-secret-ignored'})
+  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>reconstructed),
+    {message:denialPrefix + ' [grpc=7, request-id=' + correlation + ']'})
+})
+test('unallowlisted payload, forged request id and non-deploy status never enter diagnostics',async()=>{
+  const unknown=providerError([{'@type':requestInfo,requestId:correlation + '\n'},
+    {'@type':errorInfo,reason:'::error::not-a-known-reason',metadata:{resourceType:'unknown'}}],{},777)
+  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>unknown),{message:denialPrefix})
+  const unreadable=(status)=>({ok:false,status,get body(){assert.fail('error body inspected')},get headers(){assert.fail('error headers inspected')}})
+  await assert.rejects(request(deployApi,{method:'GET'},'revision-deploy','candidate',async()=>unreadable(403)),{message:denialPrefix})
+  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>unreadable(500)),
+    {message:'candidate/yandex-serverless-containers-api/revision-deploy: http-500'})
+})
+test('oversize 403 stream is cancelled without reading or reflecting whole payload',async()=>{
+  let cancelled=false
+  const stream=new ReadableStream({
+    start(c){ c.enqueue(new Uint8Array(16*1024+1)); },
+    cancel(){ cancelled=true }
+  })
+  const rsp=new Response(stream,{status:403,headers:{'content-type':'application/json','x-request-id':correlation}})
+  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>rsp),
+    {message:denialPrefix + ' [request-id=' + correlation + ']'})
+  assert.equal(cancelled,true)
+})
