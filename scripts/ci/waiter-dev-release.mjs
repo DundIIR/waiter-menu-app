@@ -38,7 +38,6 @@ const routes = Object.freeze({
   'github-ref':'github-api',
   'github-oidc':'github-actions-oidc',
   'iam-exchange':'yandex-iam-sts',
-  'migration-payload':'yandex-lockbox',
   'container-get':'yandex-serverless-containers-api',
   'revision-list':'yandex-serverless-containers-api',
   'revision-get':'yandex-serverless-containers-api',
@@ -193,7 +192,8 @@ export function requestEndpoint(input) {
 async function iam(ctx) {
   const aud = env.WAITER_YC_OIDC_AUDIENCE
   need(aud === 'https://github.com/' + repo + '/actions/' + ctx.stage, 'invalid-audience')
-  const sa = id(ctx.stage === 'waiter-dev-migrate' ? env.WAITER_YC_MIGRATION_SA_ID : env.WAITER_YC_DEPLOY_SA_ID)
+  need(ctx.stage === 'waiter-dev', 'non-deploy-identity-forbidden')
+  const sa = id(env.WAITER_YC_DEPLOY_SA_ID)
   need(sa !== runtime, 'runtime-identity-forbidden')
   const url = requestEndpoint(env.ACTIONS_ID_TOKEN_REQUEST_URL)
   url.searchParams.set('audience', aud)
@@ -264,18 +264,18 @@ async function publish(ctx) {
   })
   await appendFile(env.GITHUB_OUTPUT, 'published_digest=' + digest + '\n')
 }
-async function migrate(ctx) {
-  const sid = id(env.WAITER_DEV_MIGRATION_LOCKBOX_ID), ver = id(env.WAITER_DEV_MIGRATION_LOCKBOX_VERSION)
-  need(sid === 'e6q6s9p9ndmu9r0bqcc6' && ver === 'e6qn0ti7q610hs8igngp', 'migration-secret-pin-mismatch')
-  const t = await iam(ctx)
-  const data = await json('https://payload.lockbox.api.cloud.yandex.net/lockbox/v1/secrets/' + sid + '/payload?versionId=' + ver, {headers:bearer(t)}, 'migration-payload')
-  need(data.versionId === ver && data.entries?.length === 1 && data.entries[0].key === 'DIRECT_URL' &&
-    typeof data.entries[0].textValue === 'string', 'migration-secret-shape')
+async function migrate(ctx, direct) {
+  need(typeof direct === 'string' && direct.length > 0 && direct.length <= 4096, 'missing-or-invalid-direct-url')
   await liveHead(ctx.sha)
-  tool(process.execPath,['scripts/ci/waiter-dev-migrate.mjs'], {input:data.entries[0].textValue, timeout:200000, extra:{
+  const result = tool(process.execPath,['scripts/ci/waiter-dev-migrate.mjs'], {input:direct, timeout:200000, extra:{
     GITHUB_ACTIONS:'true', GITHUB_REF:branch, WAITER_DEV_PROJECT_ID:'proj_s8lz2pyv0csxggxmn32yvz9q',
     WAITER_DEV_DATABASE_ID:'db_j6gqc0ivigqfkqzku75tw4ix', WAITER_DEV_MARKER_UUID:env.WAITER_DEV_MARKER_UUID,
     WAITER_DEV_DIRECT_SHA256:env.WAITER_DEV_DIRECT_SHA256 }})
+  // Only print an allowlisted result, never arbitrary Prisma or child process output.
+  const summary = result.stdout.toString('utf8').trim()
+  const prefix = 'Waiter Dev: target, ledger and Prisma schema verified; '
+  need([prefix + 'checked-no-op.', prefix + 'deployed.'].includes(summary), 'unexpected-migration-result')
+  console.log(summary)
 }
 const refs = ['NEXTAUTH_SECRET','POSTGRES_URL'].map(key => ({id:runtimeSecret,versionId:secretVersion,key,environmentVariable:key}))
 const fixedEnv = {NEXTAUTH_URL:base,SSL_CERT_FILE:'/etc/ssl/certs/ca-certificates.crt'}
@@ -413,10 +413,13 @@ async function deploy(ctx) {
 async function main(mode) {
   // Local execution always stops before token acquisition/network, even in a developer checkout.
   need(process.platform === 'linux' && env.GITHUB_ACTIONS === 'true' && process.argv.length === 3,'github-linux-runner-required')
+  const direct = mode === 'migrate' ? env.DIRECT_URL : undefined
+  if (mode === 'migrate') delete env.DIRECT_URL
   const checkout = tool('git',['rev-parse','--verify','HEAD']).stdout.toString().trim()
   const ctx = context(env,mode,checkout)
   await liveHead(ctx.sha)
-  await ({publish,migrate,deploy})[mode](ctx)
+  if (mode === 'migrate') await migrate(ctx, direct)
+  else await ({publish,deploy})[mode](ctx)
   console.log('Waiter Dev ' + mode + ': verified.')
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

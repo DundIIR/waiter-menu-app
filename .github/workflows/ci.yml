@@ -145,13 +145,12 @@ jobs:
 
   migrate:
     needs: publish
-    if: ${{ success() && vars.WAITER_DEV_CD_ENABLED == 'true' && needs.publish.outputs.published_digest != '' }}
+    if: ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/dev' && vars.WAITER_DEV_CD_ENABLED == 'true' && needs.publish.outputs.published_digest != '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: waiter-dev-migrate
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -172,11 +171,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           WAITER_DEPLOY_SHA: ${{ github.sha }}
-          WAITER_YC_FEDERATION_ID: ${{ vars.WAITER_YC_FEDERATION_ID }}
-          WAITER_YC_OIDC_AUDIENCE: ${{ vars.WAITER_YC_OIDC_AUDIENCE }}
-          WAITER_YC_MIGRATION_SA_ID: ${{ vars.WAITER_YC_MIGRATION_SA_ID }}
-          WAITER_DEV_MIGRATION_LOCKBOX_ID: ${{ vars.WAITER_DEV_MIGRATION_LOCKBOX_ID }}
-          WAITER_DEV_MIGRATION_LOCKBOX_VERSION: ${{ vars.WAITER_DEV_MIGRATION_LOCKBOX_VERSION }}
+          DIRECT_URL: ${{ secrets.DIRECT_URL }}
           WAITER_DEV_DIRECT_SHA256: ${{ vars.WAITER_DEV_DIRECT_SHA256 }}
           WAITER_DEV_MARKER_UUID: ${{ vars.WAITER_DEV_MARKER_UUID }}
         run: node scripts/ci/waiter-dev-release.mjs migrate
