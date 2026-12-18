@@ -3,30 +3,208 @@ name: CI
 on:
   push:
     branches: [dev]
+    paths-ignore:
+      - 'docs/**'
   pull_request:
     branches: [dev]
+
+# Isolate every PR run; serialize the entire push pipeline (including DB work).
+concurrency:
+  group: waiter-dev-ci-${{ github.event_name == 'push' && 'dev-push' || github.run_id }}
+  queue: max
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
   checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      checked_sha: ${{ steps.verify.outputs.checked_sha }}
+      archive_sha256: ${{ steps.verify.outputs.archive_sha256 }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: '24'
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
           cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Generate Prisma Client
         env:
           POSTGRES_URL: postgresql://ci:ci@127.0.0.1:5432/ci
-        run: npx prisma generate
+        run: npx --no-install prisma generate
       - name: Lint
         run: npm run lint
       - name: Check types
-        run: npx tsc --noEmit --incremental false
+        run: npx --no-install tsc --noEmit --incremental false
       - name: Run tests
-        run: node --test tests/*.test.cjs
+        run: node --test tests/*.test.cjs scripts/ci/*.test.mjs
+
+      # The production Next.js build runs inside this Dockerfile. No second
+      # application build and no registry login/publication, including on PRs.
+      - name: Build the release image into a single-platform OCI archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          command -v skopeo >/dev/null
+          mkdir -p "$RUNNER_TEMP/waiter-release"
+          docker buildx create --name ci-builder --driver docker-container
+          docker buildx build --builder ci-builder --platform linux/amd64 \
+            --build-arg WAITER_YSC_DEV=1 --build-arg WAITER_DEFAULT_PORT=8080 \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --provenance=false --sbom=false --tag "waiter-ci:$GITHUB_SHA" \
+            --output "type=oci,dest=$RUNNER_TEMP/waiter-release/waiter.oci.tar" .
+      - name: Smoke-test the image read from that archive and record its checksum
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/waiter-release/waiter.oci.tar"
+          tag="waiter-ci:$GITHUB_SHA"
+          skopeo copy "oci-archive:$archive" "docker-daemon:$tag"
+          test "$(docker image inspect --format='{{index .Config.Labels "org.opencontainers.image.revision"}}' "$tag")" = "$GITHUB_SHA"
+          docker image inspect --format='{{range .Config.Env}}{{println .}}{{end}}' "$tag" | grep -Fx 'PORT=8080'
+          node scripts/docker-smoke.mjs "$tag" --ysc
+          echo "checked_sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "archive_sha256=$(sha256sum "$archive" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Hand off only the checked dev push artifact
+        id: upload
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev' && github.repository_id == '1303114442' && vars.WAITER_DEV_CD_ENABLED == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: waiter-dev-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/waiter-release/waiter.oci.tar
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+
+  # Credentials are available only in these dev-push jobs, never during CI.
+  # Each helper mode checks the live dev ref again before changing its target.
+  publish:
+    needs: checks
+    if: >-
+      ${{ success() && github.event_name == 'push' && github.ref == 'refs/heads/dev' &&
+          github.repository == 'DundIIR/waiter-menu-app' && github.repository_id == '1303114442' &&
+          vars.WAITER_DEV_CD_ENABLED == 'true' && needs.checks.outputs.checked_sha == github.sha &&
+          needs.checks.outputs.artifact_id != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: waiter-dev
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      published_digest: ${{ steps.publish.outputs.published_digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Fetch only this run's immutable image artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.checks.outputs.artifact_id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/waiter-release
+          digest-mismatch: error
+      - name: Verify the tested bytes and publish only the current dev HEAD
+        id: publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAITER_DEPLOY_SHA: ${{ github.sha }}
+          WAITER_YC_FEDERATION_ID: ${{ vars.WAITER_YC_FEDERATION_ID }}
+          WAITER_YC_OIDC_AUDIENCE: ${{ vars.WAITER_YC_OIDC_AUDIENCE }}
+          WAITER_OCI_ARCHIVE: ${{ runner.temp }}/waiter-release/waiter.oci.tar
+          WAITER_IMAGE_SHA256: ${{ needs.checks.outputs.archive_sha256 }}
+          WAITER_YC_DEPLOY_SA_ID: ${{ vars.WAITER_YC_DEPLOY_SA_ID }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          [[ "$WAITER_IMAGE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' "$WAITER_IMAGE_SHA256" "$WAITER_OCI_ARCHIVE" | sha256sum --check --strict
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/dev" --jq .object.sha)
+          [[ "$head_sha" =~ ^[0-9a-f]{40}$ ]]
+          if [[ "$head_sha" != "$GITHUB_SHA" ]]; then
+            echo "Not publishing: dev has moved past this push." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node scripts/ci/waiter-dev-release.mjs publish
+
+  migrate:
+    needs: publish
+    if: ${{ success() && vars.WAITER_DEV_CD_ENABLED == 'true' && needs.publish.outputs.published_digest != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: waiter-dev-migrate
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Prepare the locked Prisma CLI without npm lifecycle scripts
+        env:
+          POSTGRES_URL: postgresql://build@127.0.0.1:1/build
+          PRISMA_GENERATE_SKIP_AUTOINSTALL: '1'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/prisma generate
+      - name: Attest the Dev database and handle only pending migrations
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAITER_DEPLOY_SHA: ${{ github.sha }}
+          WAITER_YC_FEDERATION_ID: ${{ vars.WAITER_YC_FEDERATION_ID }}
+          WAITER_YC_OIDC_AUDIENCE: ${{ vars.WAITER_YC_OIDC_AUDIENCE }}
+          WAITER_YC_MIGRATION_SA_ID: ${{ vars.WAITER_YC_MIGRATION_SA_ID }}
+          WAITER_DEV_MIGRATION_LOCKBOX_ID: ${{ vars.WAITER_DEV_MIGRATION_LOCKBOX_ID }}
+          WAITER_DEV_MIGRATION_LOCKBOX_VERSION: ${{ vars.WAITER_DEV_MIGRATION_LOCKBOX_VERSION }}
+          WAITER_DEV_DIRECT_SHA256: ${{ vars.WAITER_DEV_DIRECT_SHA256 }}
+          WAITER_DEV_MARKER_UUID: ${{ vars.WAITER_DEV_MARKER_UUID }}
+        run: node scripts/ci/waiter-dev-release.mjs migrate
+
+  deploy:
+    needs: [publish, migrate]
+    if: ${{ success() && vars.WAITER_DEV_CD_ENABLED == 'true' && needs.publish.outputs.published_digest != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: waiter-dev
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Recheck the live ref and registry digest, deploy and smoke-test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAITER_DEPLOY_SHA: ${{ github.sha }}
+          WAITER_YC_FEDERATION_ID: ${{ vars.WAITER_YC_FEDERATION_ID }}
+          WAITER_YC_OIDC_AUDIENCE: ${{ vars.WAITER_YC_OIDC_AUDIENCE }}
+          WAITER_PUBLISHED_DIGEST: ${{ needs.publish.outputs.published_digest }}
+          WAITER_YC_DEPLOY_SA_ID: ${{ vars.WAITER_YC_DEPLOY_SA_ID }}
+        run: node scripts/ci/waiter-dev-release.mjs deploy
