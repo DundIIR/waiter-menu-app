@@ -1,0 +1,31 @@
+# Deny by default. Allow files, never whole directories: Docker normalizes
+# trailing slashes, so a directory exception would also expose its contents.
+# New public assets and binary source assets must be listed explicitly.
+**
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!eslint.config.mjs
+!postcss.config.mjs
+!prisma/schema.prisma
+!src/**/*.ts
+!src/**/*.tsx
+!src/**/*.css
+!src/app/apple-icon.png
+!src/app/favicon.ico
+!src/app/fonts/OFL.txt
+!src/app/fonts/nunito-variable.woff2
+!public/catalog/dato.webp
+!public/catalog/dish-placeholder.webp
+!public/catalog/gika.webp
+!public/catalog/ingredient-placeholder.webp
+!public/catalog/tati.webp
+!public/icons/icon-192.png
+!public/icons/icon-512.png
+!public/logo.svg
+**/.*
+**/.*/**
+**/*.test.*
+**/*.spec.*
+**/*.local.*

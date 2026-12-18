@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!next.config.mjs
+!app/layout.jsx
+!app/page.jsx
+!app/session/route.js
+!app/status/route.js
+!app/redirect/route.js
