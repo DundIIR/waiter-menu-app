@@ -4,13 +4,13 @@
 
 ## Облачное окружение Dev
 
-> На 19 декабря 2026 года публичный [Waiter Dev](https://bbavg8ffs3t0nlqk65r7.containers.yandexcloud.net/) работает на 0.1.82 в `waiter-dev` Yandex Serverless Containers. Далее приведён исторический срез поведения приложения 0.1.76; работа интерфейса и модель данных в 5.4 существенно не менялись.
+> На 19 декабря 2026 года публичный [Waiter Dev](https://bbavg8ffs3t0nlqk65r7.containers.yandexcloud.net/) использует `waiter-dev` Yandex Serverless Containers. Далее приведён исторический срез поведения приложения 0.1.76; работа интерфейса и модель данных в 5.4 существенно не менялись.
 
-- Docker standalone по неизменяемому digest; 1 vCPU (100%), 256 МиБ RAM, 0 прогретых, прямой HTTPS. Секреты приложения хранит Yandex Lockbox, `POSTGRES_URL` pooled к отдельной PostgreSQL 17 (Prisma Postgres, Free, Frankfurt). Содержимое Dev синтетическое. Клиенту секреты не передаются.
-- CI на PR в dev работает без облачных полномочий. CD по фактическому push в dev проверяет SHA, публикует неизменяемый digest, читает Dev migration gate и создаёт ревизию. Раздельные временные OIDC-аккаунты, только runtime-аккаунт читает runtime Lockbox. Подтверждён рабочий возврат на 0.1.81 и восстановление той же ревизии 0.1.82 без изменений БД. [Результаты 5.4.6](../tasks/5.4.6-waiter-dev-ci-cd-verification.md).
+- Docker standalone по неизменяемому digest; 1 vCPU (100%), 256 МиБ RAM, 0 прогретых, прямой HTTPS. С 5.4.8 runtime-секреты хранятся в GitHub Environment и в конфигурации ревизии, `POSTGRES_URL` pooled к отдельной PostgreSQL 17 (Prisma Postgres, Free, Frankfurt). Содержимое Dev синтетическое. Клиенту секреты не передаются.
+- CI на PR в dev работает без облачных полномочий. CD по фактическому push в dev проверяет SHA, публикует неизменяемый digest, читает Dev migration gate и создаёт ревизию. OIDC применяется только к публикации и деплою. Подтверждён рабочий возврат на 0.1.81 и восстановление той же ревизии 0.1.82 без изменений БД. [Результаты 5.4.6](../tasks/5.4.6-waiter-dev-ci-cd-verification.md).
 - Автодеплой старого Railway Dev выключен, сервис и привязка сохранены. Production не изменялась. SSR-буферизация YSC и малый запас памяти описаны в [техническом долге](decisions.md#технический-долг). API Gateway, новый домен, Object Storage и уведомления о расходах не настроены.
 
-С 5.4.7 миграционный job получает прямую строку из GitHub Environment, а не из Yandex. [Границы доступа и план удаления старых ресурсов](../tasks/5.4.7-dev-migration-secret.md).
+Миграционный job получает прямую строку из отдельного GitHub Environment. [Как обновлять секреты Dev и откатывать приложение](../tasks/5.4.8-dev-runtime-secrets.md).
 
 ## Структура и потоки
 

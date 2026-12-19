@@ -201,5 +201,7 @@ jobs:
           WAITER_YC_FEDERATION_ID: ${{ vars.WAITER_YC_FEDERATION_ID }}
           WAITER_YC_OIDC_AUDIENCE: ${{ vars.WAITER_YC_OIDC_AUDIENCE }}
           WAITER_PUBLISHED_DIGEST: ${{ needs.publish.outputs.published_digest }}
+          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+          NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
           WAITER_YC_DEPLOY_SA_ID: ${{ vars.WAITER_YC_DEPLOY_SA_ID }}
         run: node scripts/ci/waiter-dev-release.mjs deploy

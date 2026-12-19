@@ -11,13 +11,11 @@ import { setTimeout as sleep } from 'node:timers/promises'
 
 const repo = 'DundIIR/waiter-menu-app', branch = 'refs/heads/dev'
 const container = 'bbavg8ffs3t0nlqk65r7', folder = 'b1greb4ettllmbmv3no4'
-const runtime = 'ajeq32ec1lodpbk1vndk', runtimeSecret = 'e6qu5pqimi6nclveolgf'
-const secretVersion = 'e6qn3s3ee1bl01bcqtqk'
+const runtime = 'ajeq32ec1lodpbk1vndk'
 const base = 'https://' + container + '.containers.yandexcloud.net'
 const api = 'https://serverless-containers.api.cloud.yandex.net/containers/v1'
 const host = 'registry.yandexcloud.net', image = host + '/cn1amum386pau9k1oftv/waiter-dev-app'
 const idRx = /^[a-z0-9]{20}$/, shaRx = /^[a-f0-9]{40}$/, digestRx = /^sha256:[0-9a-f]{64}$/
-const bootstrapId = 'bba98srq6lko2jf6r3vj', bootstrapDigest = 'sha256:b215370d50e71ff0f57c753dd268edc39eb9a0265426bee587faee06ab7d45a2'
 const env = process.env
 class Stop extends Error {}
 function need(test, code) { if (!test) throw new Stop(code) }
@@ -42,6 +40,7 @@ const routes = Object.freeze({
   'revision-list':'yandex-serverless-containers-api',
   'revision-get':'yandex-serverless-containers-api',
   'revision-deploy':'yandex-serverless-containers-api',
+  'revision-rollback':'yandex-serverless-containers-api',
   'operation-get':'yandex-operation-api',
   'catalog-html':'waiter-dev-public-https',
   'catalog-api':'waiter-dev-public-https',
@@ -50,78 +49,6 @@ const routes = Object.freeze({
 function diagnostic(route, phase, code) {
   need(Object.hasOwn(routes, route) && phases.has(phase), 'invalid-request-label')
   return phase + '/' + routes[route] + '/' + route + ': ' + code
-}
-const uuidRx = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
-const errorReasons = new Map([
-  ['PERMISSION_DENIED','permission-denied'], ['ACCESS_DENIED','access-denied'],
-  ['IAM_PERMISSION_DENIED','iam-permission-denied'], ['IAM_PERMISSION_MISSING','iam-permission-missing'],
-  ['RESOURCE_NOT_FOUND','resource-not-found'], ['SECURITY_POLICY_VIOLATION','security-policy'],
-  ['SERVICE_DISABLED','service-disabled'], ['BILLING_ACCOUNT_INACTIVE','billing-inactive']
-])
-const errorResources = new Map([
-  ['serviceAccount','service-account'], ['iam.serviceAccount','service-account'],
-  ['yandex.cloud.iam.v1.ServiceAccount','service-account'],
-  ['yandex.cloud.serverless.containers.v1.Container','serverless-container'],
-  ['yandex.cloud.resourcemanager.v1.Folder','folder'],
-  ['yandex.cloud.lockbox.v1.Secret','lockbox-secret'],
-  ['yandex.cloud.cloudregistry.v1.Registry','registry'],
-  ['yandex.cloud.containerregistry.v1.Registry','registry']
-])
-function correlationId(value) { return typeof value === 'string' && value.length === 36 && uuidRx.test(value) ? value : undefined }
-async function boundedStatus(r) {
-  const maxBytes = 16 * 1024
-  const type = r.headers.get('content-type')?.split(';',1)[0].trim().toLowerCase()
-  if (!r.body) return null
-  if (type && type !== 'application/json' && type !== 'application/problem+json') {
-    void r.body.cancel().catch(() => {})
-    return null
-  }
-  const reader = r.body.getReader()
-  let complete = false
-  let size = 0
-  const chunks = []
-  try {
-    for (;;) {
-      const {done,value} = await reader.read()
-      if (done) { complete = true; break }
-      size += value.byteLength
-      if (size > maxBytes) return null
-      chunks.push(value)
-    }
-    const result = JSON.parse(Buffer.concat(chunks).toString('utf8'))
-    return result && typeof result === 'object' && !Array.isArray(result) ? result : null
-  } finally {
-    if (!complete) void reader.cancel().catch(() => {})
-    reader.releaseLock()
-  }
-}
-async function revisionDenial(r) {
-  let cid
-  try { cid = correlationId(r.headers.get('x-request-id')) } catch { /* Missing diagnostic header. */ }
-  let detail = []
-  try {
-    // Official REST errors use google.rpc.Status. Never emit message, arbitrary strings, or resource IDs.
-    const status = await boundedStatus(r)
-    if (Number.isInteger(status?.code) && status.code >= 1 && status.code <= 16) detail.push('grpc=' + status.code)
-    const reasons = new Set(), resources = new Set()
-    for (const info of Array.isArray(status?.details) ? status.details.slice(0,16) : []) {
-      if (info?.['@type'] === 'type.googleapis.com/google.rpc.RequestInfo') cid ??= correlationId(info.requestId)
-      if (info?.['@type'] === 'type.googleapis.com/google.rpc.ErrorInfo') {
-        if (errorReasons.has(info.reason)) reasons.add(errorReasons.get(info.reason))
-        if (errorResources.has(info.metadata?.resourceType)) resources.add(errorResources.get(info.metadata.resourceType))
-      }
-      if (info?.['@type'] === 'type.googleapis.com/google.rpc.ResourceInfo' && errorResources.has(info.resourceType)) {
-        resources.add(errorResources.get(info.resourceType))
-      }
-    }
-    if (reasons.size === 1) detail.push('reason=' + [...reasons][0])
-    if (resources.size === 1) detail.push('resource-type=' + [...resources][0])
-  } catch {
-    // Best-effort diagnostics must not hide the original HTTP failure.
-    detail = []
-  }
-  if (cid) detail.push('request-id=' + cid)
-  return detail.length ? ' [' + detail.join(', ') + ']' : ''
 }
 export async function request(url, init, route, phase = 'release', fetcher = fetch) {
   const fail = code => new Stop(diagnostic(route, phase, code))
@@ -134,9 +61,8 @@ export async function request(url, init, route, phase = 'release', fetcher = fet
   }
   if (!r.ok) {
     const code = Number.isInteger(r.status) && r.status >= 100 && r.status <= 599 ? 'http-' + r.status : 'http-error'
-    const details = r.status === 403 && url === api + '/revisions:deploy' && init?.method === 'POST' &&
-      route === 'revision-deploy' && (phase === 'candidate' || phase === 'rollback') ? await revisionDenial(r) : ''
-    throw fail(code + details)
+    // Provider errors can echo revision environment. Never inspect or propagate payloads/headers.
+    throw fail(code)
   }
   const parts = []; let n = 0
   try {
@@ -277,27 +203,47 @@ async function migrate(ctx, direct) {
   need([prefix + 'checked-no-op.', prefix + 'deployed.'].includes(summary), 'unexpected-migration-result')
   console.log(summary)
 }
-const refs = ['NEXTAUTH_SECRET','POSTGRES_URL'].map(key => ({id:runtimeSecret,versionId:secretVersion,key,environmentVariable:key}))
+const secretKeys = ['NEXTAUTH_SECRET', 'POSTGRES_URL']
+function runtimeValues(input) {
+  need(input && secretKeys.every(k => typeof input[k] === 'string' && input[k].length > 0 &&
+    input[k].length <= 4096 && !/[\r\n\0]/.test(input[k])), 'missing-or-invalid-runtime-secret')
+  let u
+  try { u = new URL(input.POSTGRES_URL) } catch { throw new Stop('invalid-runtime-database-url') }
+  need(['postgres:', 'postgresql:'].includes(u.protocol) && u.hostname === 'pooled.db.prisma.io' &&
+    u.port === '5432' && u.pathname === '/postgres' && u.username && u.password &&
+    u.searchParams.getAll('sslmode').join(',') === 'require' && u.searchParams.getAll('sslaccept').join(',') === 'strict',
+    'unexpected-runtime-database-target')
+  return {POSTGRES_URL:input.POSTGRES_URL,NEXTAUTH_SECRET:input.NEXTAUTH_SECRET}
+}
 const fixedEnv = {NEXTAUTH_URL:base,SSL_CERT_FILE:'/etc/ssl/certs/ca-certificates.crt'}
 const metadata = {gceHttpEndpoint:'DISABLED',awsV1HttpEndpoint:'DISABLED',awsV2HttpEndpoint:'DISABLED'}
-export function spec(dig) {
+function baseSpec(dig) {
   return {containerId:container, description:'Waiter Dev release by verified digest', serviceAccountId:runtime,
     imageSpec:{imageUrl:image + '@' + checkedDigest(dig),environment:{...fixedEnv}}, resources:{memory:'268435456',cores:'1',coreFraction:'100'},
-    executionTimeout:'40s',concurrency:'4',provisionPolicy:{minInstances:'0'},secrets:refs.map(r => ({...r})),
+    executionTimeout:'40s',concurrency:'4',provisionPolicy:{minInstances:'0'},
     logOptions:{disabled:true},scalingPolicy:{zoneInstancesLimit:'1',zoneRequestsLimit:'8'},metadataOptions:{...metadata}}
 }
-export function compatible(rev) {
+export function spec(dig, desired) {
+  const s = baseSpec(dig)
+  Object.assign(s.imageSpec.environment, runtimeValues(desired))
+  return s
+}
+// With no desired values this validates a healthy baseline, including older credentials during rotation.
+// With desired values only a direct-env revision matching both current GitHub secrets can pass.
+export function compatible(rev, desired) {
   const dig = checkedDigest(rev.image?.imageUrl?.split('@')[1])
-  const s = spec(dig)
+  const s = baseSpec(dig)
+  const vars = rev.image.environment
+  need(rev.secrets === undefined || (Array.isArray(rev.secrets) && rev.secrets.length === 0), 'unexpected-secret-references')
+  need(isDeepStrictEqual(vars, {...fixedEnv, ...runtimeValues(desired ?? vars)}), 'active-runtime-env-drift')
   need(rev.containerId === container && rev.status === 'ACTIVE' && rev.serviceAccountId === runtime &&
     rev.image.imageUrl === s.imageSpec.imageUrl && (!rev.image.imageDigest || rev.image.imageDigest === dig) &&
-    idRx.test(rev.id) && isDeepStrictEqual(rev.image.environment, fixedEnv) &&
+    idRx.test(rev.id) &&
     !rev.image.command?.length && !rev.image.args?.length && !rev.mounts?.length && !rev.connectivity?.networkId &&
     rev.logOptions?.disabled === true && rev.executionTimeout === '40s' && String(rev.concurrency) === '4' &&
     String(rev.provisionPolicy?.minInstances ?? 0) === '0' && Object.entries(s.resources).every(([k,v])=>String(rev.resources?.[k])===v) &&
     Object.entries(s.scalingPolicy).every(([k,v])=>String(rev.scalingPolicy?.[k])===v) &&
-    Object.entries(metadata).every(([k,v])=>rev.metadataOptions?.[k]===v) &&
-    rev.secrets?.length === refs.length && refs.every(r => rev.secrets.some(v => isDeepStrictEqual(v,r))), 'active-config-drift')
+    Object.entries(metadata).every(([k,v])=>rev.metadataOptions?.[k]===v), 'active-config-drift')
   return dig
 }
 async function active(t,phase) {
@@ -320,9 +266,18 @@ async function active(t,phase) {
   checkpoint(phase + ': ysc-container-and-active-revision-read')
   return rev
 }
-async function activate(t,dig,phase) {
-  // Mutation is issued once. Timeout/ambiguous completion requires manual reconciliation.
-  const op = await json(api + '/revisions:deploy',{method:'POST',headers:{...bearer(t),'Content-Type':'application/json'},body:JSON.stringify(spec(dig))}, 'revision-deploy', phase)
+async function activate(t,dig,desired) {
+  const op = await json(api + '/revisions:deploy',{method:'POST',headers:{...bearer(t),'Content-Type':'application/json'},
+    body:JSON.stringify(spec(dig,desired))}, 'revision-deploy', 'candidate')
+  return waitOperation(t,op,'candidate')
+}
+export async function rollback(t,priorId) {
+  const op = await json(api + '/containers/' + container + ':rollback',{method:'POST',headers:{...bearer(t),'Content-Type':'application/json'},
+    body:JSON.stringify({revisionId:id(priorId)})}, 'revision-rollback', 'rollback')
+  await waitOperation(t,op,'rollback')
+}
+// Neither mutation is retried after ambiguous submission or completion.
+async function waitOperation(t,op,phase) {
   const opId = id(op.id)
   checkpoint(phase + ': ysc-revision-submission-accepted')
   for (let i=0;i<60;i++) {
@@ -333,6 +288,10 @@ async function activate(t,dig,phase) {
         const c = state.error.code
         const safe = Number.isInteger(c) && c >= 1 && c <= 16 ? 'operation-grpc-' + c : 'operation-error'
         throw new Stop(diagnostic('operation-get',phase,safe))
+      }
+      if (phase === 'rollback') {
+        need(state.response?.id === container && state.response.folderId === folder, diagnostic('operation-get',phase,'operation-response-mismatch'))
+        return
       }
       need(state.response?.containerId === container, diagnostic('operation-get',phase,'operation-response-mismatch'))
       const revisionId = id(state.response.id)
@@ -356,24 +315,28 @@ async function smoke(phase) {
 }
 
 // Dependencies are injected for deterministic failure/rollback tests. Production calls only the fixed Dev APIs above.
-export async function rollForward(digest, ops) {
+export async function rollForward(digest, ops, desired) {
+  const values = runtimeValues(desired)
   const prior = await ops.active('baseline')
   const old = compatible(prior)
-  await ops.verifyOld(prior, old)
+  await ops.verifyOld(old)
   await ops.smoke('baseline')
-  if (old === digest) return 'already-active-and-healthy'
+  if (old === digest && isDeepStrictEqual(prior.image.environment, spec(digest,values).imageSpec.environment)) {
+    compatible(prior, values)
+    return 'already-active-and-healthy'
+  }
   await ops.head()
   const unchanged = await ops.active('before-submit')
   need(unchanged.id === prior.id && compatible(unchanged) === old, 'baseline-changed')
-  const candidate = await ops.activate(digest,'candidate')
+  const candidate = await ops.activate(digest,values)
   // Never guess the revision ID or retry a mutation after an unknown operation result.
   let current = await ops.active('candidate')
   need(current.id === candidate, 'candidate-not-active')
   try {
-    need(compatible(current) === digest, 'candidate-digest-drift')
+    need(compatible(current,values) === digest, 'candidate-digest-drift')
     await ops.smoke('candidate')
     current = await ops.active('candidate')
-    need(current.id === candidate && compatible(current) === digest, 'candidate-changed')
+    need(current.id === candidate && compatible(current,values) === digest, 'candidate-changed')
     return 'deployed-and-healthy'
   } catch (e) {
     ops.note?.('candidate failed: ' + safeCode(e))
@@ -381,45 +344,44 @@ export async function rollForward(digest, ops) {
     // A newer Git head is not a newer serving revision. Never leave a broken candidate solely for that reason.
     current = await ops.active('rollback')
     need(current.id === candidate && current.status === 'ACTIVE' && current.image?.imageUrl === image + '@' + digest, 'manual-reconciliation-required')
-    const restored = await ops.activate(old,'rollback')
+    // Reactivate the exact immutable revision, including its original environment on secret rotation.
+    await ops.rollback(prior.id)
     const actual = await ops.active('rollback')
-    need(actual.id === restored && compatible(actual) === old, 'rollback-not-confirmed')
+    need(actual.id === prior.id && compatible(actual) === old && isDeepStrictEqual(actual.image.environment, prior.image.environment),
+      'rollback-not-confirmed')
     await ops.smoke('rollback')
     throw new Stop('smoke-failed-prior-image-restored')
   }
 }
-async function deploy(ctx) {
+async function deploy(ctx, desired) {
   const digest = checkedDigest(env.WAITER_PUBLISHED_DIGEST), t = await iam(ctx)
   checkpoint('deploy-identity-exchanged')
   await registry(t, async auth => {
     verifyRegistry(auth,ctx.sha,digest)
     checkpoint('candidate-registry-digest-and-revision-label-verified')
-    const verifyOld = async (rev, old) => {
-      if (rev.id === bootstrapId) need(old === bootstrapDigest, 'bootstrap-image-mismatch')
-      if (old === bootstrapDigest) {
-        const raw = tool('skopeo',['inspect','--authfile',auth,'--raw','docker://' + image + '@' + old]).stdout
-        need('sha256:' + hash(raw) === old, 'prior-image-not-retained')
-      } else {
-        const previous = inspect('docker://' + image + '@' + old,auth)
-        need(previous.digest === old && shaRx.test(previous.sha), 'previous-image-not-traceable')
-        verifyRegistry(auth,previous.sha,old)
-      }
+    const verifyOld = async old => {
+      const previous = inspect('docker://' + image + '@' + old,auth)
+      need(previous.digest === old && shaRx.test(previous.sha), 'previous-image-not-traceable')
+      verifyRegistry(auth,previous.sha,old)
       checkpoint('baseline-registry-digest-verified')
     }
-    const result = await rollForward(digest,{active:phase=>active(t,phase),verifyOld,smoke,head:()=>liveHead(ctx.sha),activate:(d,phase)=>activate(t,d,phase),note:checkpoint})
+    const result = await rollForward(digest,{active:phase=>active(t,phase),verifyOld,smoke,head:()=>liveHead(ctx.sha),activate:(d,v)=>activate(t,d,v),rollback:id=>rollback(t,id),note:checkpoint},desired)
     console.log('Waiter Dev: ' + result + '; verified commit=' + ctx.sha + ' digest=' + digest)
   })
 }
 async function main(mode) {
   // Local execution always stops before token acquisition/network, even in a developer checkout.
   need(process.platform === 'linux' && env.GITHUB_ACTIONS === 'true' && process.argv.length === 3,'github-linux-runner-required')
+  const desired = mode === 'deploy' ? runtimeValues(env) : undefined
+  if (mode === 'deploy') { delete env.POSTGRES_URL; delete env.NEXTAUTH_SECRET }
   const direct = mode === 'migrate' ? env.DIRECT_URL : undefined
   if (mode === 'migrate') delete env.DIRECT_URL
   const checkout = tool('git',['rev-parse','--verify','HEAD']).stdout.toString().trim()
   const ctx = context(env,mode,checkout)
   await liveHead(ctx.sha)
   if (mode === 'migrate') await migrate(ctx, direct)
-  else await ({publish,deploy})[mode](ctx)
+  else if (mode === 'deploy') await deploy(ctx, desired)
+  else await publish(ctx)
   console.log('Waiter Dev ' + mode + ': verified.')
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
