@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { checkClaims, checkedImage, compatible, context, request, requestEndpoint, rollForward, spec } from './waiter-dev-release.mjs'
+import { checkClaims, checkedImage, compatible, context, request, requestEndpoint, rollback, rollForward, spec } from './waiter-dev-release.mjs'
 
 const sha = '9'.repeat(40), old = 'sha256:' + 'd'.repeat(64), next = 'sha256:' + 'a'.repeat(64)
 const push = { GITHUB_ACTIONS:'true',GITHUB_REPOSITORY:'DundIIR/waiter-menu-app',GITHUB_REPOSITORY_ID:'1303114442',
@@ -25,41 +25,68 @@ test('environment-bound tokens are not interchangeable',()=>{
     assert.throws(()=>checkClaims({...c,[k]:v},aud,ctx,10))
   }
 })
-function revision(dig,n) {
-  const {imageSpec,...v}=spec(dig)
+// Synthetic placeholders only. Tests never inspect GitHub secrets or a real YSC revision.
+const values = {NEXTAUTH_SECRET:'fixture-a',POSTGRES_URL:'postgresql://test:test@pooled.db.prisma.io:5432/postgres?sslmode=require&sslaccept=strict'}
+const rotated = {...values,NEXTAUTH_SECRET:'fixture-b'}
+function revision(dig,n,credentials=values) {
+  const {imageSpec,...v}=spec(dig,credentials)
   return {...v,id:String(n).padStart(20,'b'),status:'ACTIVE',image:{...imageSpec,imageDigest:dig}}
 }
-test('checks resource, metadata, runtime secret pins and rejects additional runtime env',()=>{
+test('candidate has exact environment and no Lockbox; reject unexpected references, destinations or config',()=>{
   const ok=revision(old,1)
-  assert.equal(compatible(ok),old)
-  for(const patch of [{secrets:[]},{metadataOptions:{}},{image:{...ok.image,environment:{...ok.image.environment,DIRECT_URL:'forbidden'}}},
+  assert.equal(compatible(ok,values),old)
+  assert.equal(Object.hasOwn(ok,'secrets'),false)
+  for(const patch of [{secrets:[{}]},{secrets:'bad'},{metadataOptions:{}},{image:{...ok.image,environment:{...ok.image.environment,DIRECT_URL:'forbidden'}}},
     {containerId:'arbitrary'},{serviceAccountId:'arbitrary'},{provisionPolicy:{minInstances:'1'}},{logOptions:{disabled:false}}]) {
-    assert.throws(()=>compatible({...ok,...patch}))
+    assert.throws(()=>compatible({...ok,...patch},values))
+  }
+  assert.throws(()=>compatible(ok,rotated))
+  for (const bad of [values.POSTGRES_URL.replace('pooled.',''), values.POSTGRES_URL.replace('require','disable'), 'malformed-test-value']) {
+    assert.throws(()=>spec(old,{...values,POSTGRES_URL:bad}), /runtime-database/)
+  }
+  assert.throws(()=>spec(old,{}),/invalid-runtime-secret/)
+})
+test('a baseline with missing runtime values or secret references cannot be used for rollback',async()=>{
+  for (const patch of [
+    {secrets:[{key:'POSTGRES_URL'}]},
+    {image:{...revision(old,1).image,environment:{}}}
+  ]) {
+    const {ops,written}=scenario({prior:{...revision(old,1),...patch}})
+    await assert.rejects(rollForward(next,ops,values),/unexpected-secret-references|missing-or-invalid-runtime-secret/)
+    assert.deepEqual(written,[])
   }
 })
-function scenario({breakSmoke=false,newer=false,ambiguous=false,stale=false}={}) {
-  let current=revision(old,1), checks=0; const written=[]
+function scenario({breakSmoke=false,newer=false,ambiguous=false,stale=false,prior=revision(old,1),badCandidate=false}={}) {
+  let current=prior, checks=0; const written=[]
   return {written,ops:{
     active: async()=>current, verifyOld:async()=>{}, head:async()=>{if(stale)throw Error('stale')},
-    activate:async d=>{written.push(d); if(ambiguous)throw Error('outcome-unknown'); current=revision(d,written.length+1); return current.id},
+    activate:async (d,v)=>{written.push(d); if(ambiguous)throw Error('outcome-unknown'); current=revision(d,written.length+1,badCandidate?values:v); return current.id},
+    rollback:async id=>{assert.equal(id,prior.id);written.push('restore:'+id);current=prior},
     smoke:async()=>{if(++checks===2 && breakSmoke){if(newer)current=revision(next,9); throw Error('smoke')}}}}
 }
-test('known active digest is a no-op; healthy release mutates once',async()=>{
-  const {ops,written}=scenario()
-  assert.equal(await rollForward(old,ops),'already-active-and-healthy'); assert.deepEqual(written,[])
-  assert.equal(await rollForward(next,ops),'deployed-and-healthy'); assert.deepEqual(written,[next])
+test('known active digest AND exact runtime values are required for a no-op',async()=>{
+  for (const [digest,creds,baseline,expected,writes] of [
+    [old,values,revision(old,1),'already-active-and-healthy',[]],[next,values,revision(old,1),'deployed-and-healthy',[next]],
+    [old,rotated,revision(old,1),'deployed-and-healthy',[old]]]) {
+    const {ops,written}=scenario({prior:baseline})
+    assert.equal(await rollForward(digest,ops,creds),expected);assert.deepEqual(written,writes)
+  }
 })
-test('new failed candidate is restored by previous healthy pinned image only',async()=>{
-  const {ops,written}=scenario({breakSmoke:true})
-  await assert.rejects(rollForward(next,ops),/prior-image-restored/); assert.deepEqual(written,[next,old])
+test('failed candidates restore the exact previous direct-env revision, even on same-image credential rotation',async()=>{
+  for (const [digest,flags] of [[old,{breakSmoke:true}],[next,{badCandidate:true}]]) {
+    const prior=revision(old,1)
+    const {ops,written}=scenario({...flags,prior})
+    await assert.rejects(rollForward(digest,ops,rotated),/prior-image-restored/)
+    assert.deepEqual(written,[digest,'restore:'+prior.id])
+  }
 })
 test('no rollback over a newer revision; indeterminate submission is never retried',async()=>{
   for(const [flags,msg] of [[{breakSmoke:true,newer:true},/reconciliation/],[{ambiguous:true},/outcome-unknown/]]) {
-    const {ops,written}=scenario(flags); await assert.rejects(rollForward(next,ops),msg);assert.deepEqual(written,[next])
+    const {ops,written}=scenario(flags); await assert.rejects(rollForward(next,ops,values),msg);assert.deepEqual(written,[next])
   }
 })
 test('superseded push cannot deploy',async()=>{
-  const {ops,written}=scenario({stale:true}); await assert.rejects(rollForward(next,ops),/stale/);assert.deepEqual(written,[])
+  const {ops,written}=scenario({stale:true}); await assert.rejects(rollForward(next,ops,values),/stale/);assert.deepEqual(written,[])
 })
 test('OIDC request bearer never goes to suffix impostors, insecure schemes or arbitrary ports',()=>{
   const domain='pipelines.actions.githubusercontent.com'
@@ -74,8 +101,8 @@ test('OIDC request bearer never goes to suffix impostors, insecure schemes or ar
 test('a later push alone cannot strand the same broken serving revision',async()=>{
   const {ops,written}=scenario({breakSmoke:true})
   let headReads=0; ops.head=async()=>{if(++headReads>1)throw Error('newer git head')}
-  await assert.rejects(rollForward(next,ops),/prior-image-restored/)
-  assert.equal(headReads,1);assert.deepEqual(written,[next,old])
+  await assert.rejects(rollForward(next,ops,values),/prior-image-restored/)
+  assert.equal(headReads,1);assert.deepEqual(written,[next,'restore:'+revision(old,1).id])
 })
 test('OCI: binds SHA label and linux/amd64 config blob digest to the unmodified manifest bytes',()=>{
   const digest = b => 'sha256:' + createHash('sha256').update(b).digest('hex')
@@ -111,44 +138,26 @@ test('unrecognized diagnostic labels are rejected before reaching transport',asy
   }), {message:'invalid-request-label'})
 })
 
-const deployApi='https://serverless-containers.api.cloud.yandex.net/containers/v1/revisions:deploy'
-const correlation='e38e71c3-adc6-4584-98a4-b0f103d55f61'
-const denialPrefix='candidate/yandex-serverless-containers-api/revision-deploy: http-403'
-const providerError=(details,headers={},code=7)=>new Response(JSON.stringify({
-  code, message:'Bearer something only the provider may see https://internal.example/secret', details
-}),{status:403,headers:{'content-type':'application/json',...headers}})
-const errorInfo = 'type.googleapis.com/google.rpc.ErrorInfo'
-const requestInfo = 'type.googleapis.com/google.rpc.RequestInfo'
-test('only exact YSC revision POST 403 can expose a validated request id and mapped diagnostics',async()=>{
-  const rsp=providerError([
-    {'@type':errorInfo,reason:'IAM_PERMISSION_DENIED',domain:'never-log-this.example',metadata:{resourceType:'iam.serviceAccount',resourceId:'never-log-this-resource'}},
-    {'@type':requestInfo, requestId:'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'}
-  ],{'x-request-id':correlation,'x-token':'never-log-this-token'})
-  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>rsp),
-    {message:denialPrefix + ' [grpc=7, reason=iam-permission-denied, resource-type=service-account, request-id=' + correlation + ']'})
-  const reconstructed=providerError([{'@type':requestInfo,requestId:correlation},
-    {'@type':errorInfo,reason:'SENSITIVE_UNKNOWN_DETAIL',metadata:{resourceType:'arbitrary-secret'}}],
-  {'x-request-id':'opaque-name-or-secret-ignored'})
-  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>reconstructed),
-    {message:denialPrefix + ' [grpc=7, request-id=' + correlation + ']'})
-})
-test('unallowlisted payload, forged request id and non-deploy status never enter diagnostics',async()=>{
-  const unknown=providerError([{'@type':requestInfo,requestId:correlation + '\n'},
-    {'@type':errorInfo,reason:'::error::not-a-known-reason',metadata:{resourceType:'unknown'}}],{},777)
-  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>unknown),{message:denialPrefix})
-  const unreadable=(status)=>({ok:false,status,get body(){assert.fail('error body inspected')},get headers(){assert.fail('error headers inspected')}})
-  await assert.rejects(request(deployApi,{method:'GET'},'revision-deploy','candidate',async()=>unreadable(403)),{message:denialPrefix})
-  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>unreadable(500)),
-    {message:'candidate/yandex-serverless-containers-api/revision-deploy: http-500'})
-})
-test('oversize 403 stream is cancelled without reading or reflecting whole payload',async()=>{
-  let cancelled=false
-  const stream=new ReadableStream({
-    start(c){ c.enqueue(new Uint8Array(16*1024+1)); },
-    cancel(){ cancelled=true }
+test('native rollback posts only the exact prior ID and waits for Container, not Revision, response',async t=>{
+  const target='bbavg8ffs3t0nlqk65r7', prior=revision(old,1).id, op='a'.repeat(20)
+  let calls=0
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    if(++calls===1) {
+      assert.equal(url,'https://serverless-containers.api.cloud.yandex.net/containers/v1/containers/'+target+':rollback')
+      assert.equal(options.method,'POST')
+      assert.deepEqual(JSON.parse(options.body),{revisionId:prior})
+      return Response.json({id:op})
+    }
+    assert.equal(url,'https://operation.api.cloud.yandex.net/operations/'+op)
+    return Response.json({id:op,done:true,response:{id:target,folderId:'b1greb4ettllmbmv3no4'}})
   })
-  const rsp=new Response(stream,{status:403,headers:{'content-type':'application/json','x-request-id':correlation}})
-  await assert.rejects(request(deployApi,{method:'POST'},'revision-deploy','candidate',async()=>rsp),
-    {message:denialPrefix + ' [request-id=' + correlation + ']'})
-  assert.equal(cancelled,true)
+  await rollback('fixture-token-only',prior);assert.equal(calls,2)
+})
+test('deploy and rollback never inspect provider error payload, headers or correlated IDs',async()=>{
+  const root='https://serverless-containers.api.cloud.yandex.net/containers/v1'
+  for(const [path,route,phase] of [['/revisions:deploy','revision-deploy','candidate'],['/containers/bbavg8ffs3t0nlqk65r7:rollback','revision-rollback','rollback']]) {
+    const unreadable={ok:false,status:403,get headers(){throw Error('unexpected-header-read')},get body(){throw Error('unexpected-body-read')}}
+    await assert.rejects(request(root+path,{method:'POST'},route,phase,async()=>unreadable),
+      {message:phase+'/yandex-serverless-containers-api/'+route+': http-403'})
+  }
 })
